@@ -1,0 +1,28 @@
+{
+  "name": "makeup",
+  "version": "3.0.0",
+  "private": true,
+  "description": "小美妆主 V3 独立小程序",
+  "scripts": {
+    "admin": "node --env-file-if-exists=.env scripts/template-library-server.js",
+    "with-env": "node --env-file=.env",
+    "config:check": "node --env-file=.env scripts/check-local-config.js",
+    "templates:import": "node scripts/import-template-library.js",
+    "templates:snapshot": "node -e \"require('./scripts/template-library-store').createStore().refreshSnapshot()\"",
+    "templates:check": "node scripts/check-template-library.js",
+    "test": "node --test test/*.test.js",
+    "mp:check": "node scripts/check-beauty-v3.js",
+    "mp:open": "/Applications/wechatwebdevtools.app/Contents/MacOS/cli open --project \"$PWD\"",
+    "templates:build": "node scripts/build-miniprogram-templates.js",
+    "payments:package": "python3 scripts/package-payment-integration.py",
+    "admin:online": "node --env-file-if-exists=.env.admin admin/server.js",
+    "admin:password": "node admin/set-password.js",
+    "admin:migration:preview": "node admin/migrate.js",
+    "admin:package": "node scripts/package-online-admin.js"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.80",
+    "@tensorflow-models/face-landmarks-detection": "1.0.6",
+    "@tensorflow/tfjs": "4.22.0"
+  }
+}

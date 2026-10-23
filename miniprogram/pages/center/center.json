@@ -1,0 +1,4 @@
+{
+  "navigationBarTitleText": "我的",
+  "usingComponents": { "template-card": "/components/template-card/index" }
+}

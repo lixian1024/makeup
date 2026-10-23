@@ -1,0 +1,11 @@
+[
+  {
+    "id": "p100",
+    "name": "100积分",
+    "points": 100,
+    "amountFen": 1000
+  },
+  { "id": "p200", "name": "200积分", "points": 200, "amountFen": 2000 },
+  { "id": "p500", "name": "500积分", "points": 500, "amountFen": 5000 },
+  { "id": "p1000", "name": "1000积分", "points": 1000, "amountFen": 10000 }
+]

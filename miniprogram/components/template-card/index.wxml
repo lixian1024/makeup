@@ -1,0 +1,14 @@
+<view class="template {{compact ? 'compact' : ''}}" bindtap="open">
+  <view class="cover">
+    <image class="cover-image" src="{{item.cover}}" mode="aspectFill" lazy-load />
+    <text wx:if="{{item.sample}}" class="reference">{{item.pendingReview ? '实图待审核' : '设计参考'}}</text>
+    <button wx:else class="heart" catchtap="favorite" aria-label="收藏模板">
+      <image class="heart-image" src="/assets/organic/{{item.favorited ? 'heart-filled' : 'heart'}}.svg" />
+    </button>
+  </view>
+  <text class="name">{{item.name}}</text>
+  <view class="meta">
+    <text>{{item.category}}</text>
+    <text class="cost">{{item.sample ? '待上架' : item.cost + ' 积分'}}</text>
+  </view>
+</view>

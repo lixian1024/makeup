@@ -1,0 +1,191 @@
+<import src="../../templates/share-preview.wxml" />
+<template wx:if="{{sharePreview}}" is="share-preview" />
+<block wx:else>
+<view class="page">
+  <view wx:if="{{error}}" class="error" bindtap="load">{{error}} · 点击重试</view>
+  <text wx:if="{{refreshing}}" class="tiny block">正在更新…</text>
+  <view wx:if="{{loading}}" class="empty">正在读取…</view>
+  <block wx:else>
+    <block wx:if="{{view === 'profile'}}">
+      <text class="eyebrow">A little about you</text>
+      <text class="title block center-title">让灵感更贴近你。</text>
+      <text class="muted">资料由你主动填写，不通过照片推断。</text>
+      <view class="field">
+        <text class="field-label">昵称</text>
+        <input type="nickname" value="{{profile.nickname}}" data-key="nickname" bindinput="input" maxlength="24" placeholder="填写昵称" />
+      </view>
+      <view class="field">
+        <text class="field-label">服务范围</text>
+        <view class="segmented">
+          <button class="{{profile.gender === '女' ? 'active' : ''}}" data-value="女" bindtap="gender">女</button>
+          <button class="{{profile.gender === '其他' ? 'active' : ''}}" data-value="其他" bindtap="gender">其他</button>
+        </view>
+        <text class="tiny">目前服务女性用户。其他用户可浏览灵感，暂不能发起任务。</text>
+      </view>
+      <view class="measurement-row">
+        <view class="field grow">
+          <text class="field-label">身高（cm，可选）</text>
+          <input type="digit" value="{{profile.heightCm}}" data-key="heightCm" bindinput="input" placeholder="例如 165" />
+        </view>
+        <view class="field grow">
+          <text class="field-label">体重（kg，可选）</text>
+          <input type="digit" value="{{profile.weightKg}}" data-key="weightKg" bindinput="input" placeholder="例如 50" />
+        </view>
+      </view>
+      <view class="field">
+        <text class="field-label">妆造偏好</text>
+        <view class="pref-wrap">
+          <button wx:for="{{prefItems}}" wx:key="label" class="chip {{item.selected ? 'active' : ''}}" data-value="{{item.label}}" bindtap="pref">
+            {{item.label}}
+          </button>
+        </view>
+      </view>
+      <button class="dark-button" bindtap="saveProfile">{{saved ? '资料已保存' : '保存资料'}}</button>
+    </block>
+    <block wx:elif="{{view === 'points'}}">
+  <view class="wallet-card">
+    <view class="wallet-heading"><text class="wallet-title">我的积分</text><text wx:if="{{walletLoading}}" class="wallet-loading-note">{{wallet ? '更新中…' : '正在读取余额…'}}</text></view>
+    <view class="wallet-stats">
+      <view class="wallet-stat wallet-stat-available"><text class="wallet-stat-label">可用积分</text><text class="wallet-stat-number">{{wallet ? wallet.available : '—'}}</text></view>
+      <view class="wallet-stat"><text class="wallet-stat-label">已使用</text><text class="wallet-stat-number">{{wallet ? wallet.spent : '—'}}</text></view>
+      <view class="wallet-stat"><text class="wallet-stat-label">预占</text><text class="wallet-stat-number">{{wallet ? wallet.held : '—'}}</text></view>
+    </view>
+    <view class="wallet-purchase">
+      <view wx:if="{{purchaseLoading && !settings.packs.length}}" class="wallet-loading">正在读取积分包…</view>
+      <block wx:elif="{{settings.paymentEnabled}}">
+        <text class="wallet-recharge-title">补充积分</text>
+        <view class="wallet-pack-options">
+          <button wx:for="{{settings.packs}}" wx:key="id" class="wallet-pack-option {{selectedPack.id === item.id ? 'selected' : ''}}" data-id="{{item.id}}" bindtap="selectPack" disabled="{{paying || purchaseLoading}}">
+            <text class="wallet-pack-amount"><text>¥</text>{{item.amountLabel}}</text>
+            <text class="wallet-pack-points">{{item.points}} 积分</text>
+          </button>
+        </view>
+        <button class="dark-button wallet-buy" bindtap="buySelectedPack" disabled="{{paying || purchaseLoading || !selectedPack}}" loading="{{paying}}">{{paying ? '处理中…' : '购买'}}</button>
+        <text class="wallet-payment-note">微信支付 · 支付成功自动到账</text>
+      </block>
+      <view wx:else class="wallet-unavailable"><text>{{settings.paymentMessage}}</text><button class="text-link" bindtap="load">重新加载 ↻</button></view>
+      <view wx:if="{{paymentNotice}}" class="notice wallet-payment-notice">{{paymentNotice}}</view>
+      <view wx:if="{{pendingOrderNo}}" class="wallet-pending-actions"><button class="secondary" bindtap="refreshPayment" disabled="{{paying}}">查询到账</button><button class="secondary" bindtap="resumePayment" disabled="{{paying || !settings.paymentEnabled}}">继续支付</button></view>
+      <button wx:if="{{hasPendingPayment}}" class="text-link wallet-close-payment" bindtap="closePayment" disabled="{{paying}}">关闭未支付订单</button>
+    </view>
+  </view>
+      <text class="footer-note block">注册赠送100积分，每个账号仅一次。任务提交前预占积分，完成后核销；失败或排队中取消自动返还。</text>
+      <view class="section-head">
+        <view>
+          <text class="heading">积分明细</text>
+          <text class="en">Activity</text>
+        </view>
+      </view>
+      <view wx:if="{{ledgerLoading && !ledger.length}}" class="ledger-loading">正在读取积分明细…</view>
+      <view wx:elif="{{ledgerError}}" class="error" bindtap="load">{{ledgerError}} · 点击重试</view>
+      <view wx:elif="{{!ledger.length}}" class="empty">暂无积分明细</view>
+      <text wx:if="{{ledgerLoading && ledger.length}}" class="tiny block">正在更新明细…</text>
+      <view wx:for="{{ledger}}" wx:key="createdAt" class="ledger-row">
+        <view class="grow">
+          <text class="block">{{item.label}}</text>
+          <text class="tiny">{{item.timeText}}</text>
+        </view>
+        <text class="ledger-amount">{{item.amount > 0 ? '+' : ''}}{{item.amount}}</text>
+      </view>
+    </block>
+    <block wx:elif="{{view === 'orders'}}">
+      <text class="eyebrow">Your orders</text>
+      <text class="title block center-title">每一笔，都清清楚楚。</text>
+      <view wx:if="{{!orders.length}}" class="empty">
+        <image class="empty-icon" src="/assets/organic/order.svg" />
+        <text class="empty-title">还没有购买记录</text>
+        <text class="muted">成功购买的积分包会显示在这里</text>
+      </view>
+      <view wx:for="{{orders}}" wx:key="id" class="card">
+        <view class="between">
+          <text class="field-label">{{item.productName}}</text>
+          <text>¥{{item.amountText}}</text>
+        </view>
+        <text class="muted block">{{item.orderNo}}</text>
+        <text class="muted">{{item.timeText}} · {{item.statusText}}</text>
+        <button wx:if="{{item.status === 'created' || item.status === 'paying'}}" class="text-link" data-order-no="{{item.orderNo}}" bindtap="refreshPayment" disabled="{{paying}}">查询支付结果</button>
+        <button wx:if="{{item.status === 'created' || item.status === 'paying'}}" class="text-link" data-order-no="{{item.orderNo}}" bindtap="closePayment" disabled="{{paying}}">关闭未支付订单</button>
+      </view>
+    </block>
+    <block wx:elif="{{view === 'favorites'}}">
+      <text class="eyebrow">Saved for later</text>
+      <text class="title block center-title">心动的风格，留给下一次。</text>
+      <view wx:if="{{!favorites.length}}" class="empty">
+        <image class="empty-icon" src="/assets/organic/heart.svg" />
+        <text class="empty-title">收藏你的第一份灵感</text>
+        <text class="muted">在灵感卡片上点爱心，就能留在这里</text>
+      </view>
+      <view class="grid">
+        <view wx:for="{{favorites}}" wx:key="id" class="grid-item">
+          <template-card item="{{item}}" bind:open="openTemplate" bind:favorite="favorite" />
+          <text wx:if="{{item.status !== 'published'}}" class="tiny">模板已下架，暂不可使用</text>
+        </view>
+      </view>
+    </block>
+    <block wx:elif="{{view === 'feedback'}}">
+      <text class="eyebrow">We're listening</text>
+      <text class="title block center-title">把你的想法，告诉我们。</text>
+      <text class="muted">功能建议、模板内容或生成效果，都欢迎反馈。</text>
+      <view wx:if="{{saved}}" class="notice">已收到你的反馈，感谢帮助我们改进。</view>
+      <view class="field">
+        <text class="field-label">反馈类型</text>
+        <picker range="{{categories}}" bindchange="category">
+          <view class="picker-value">
+            {{category}}
+            <text>⌄</text>
+          </view>
+        </picker>
+      </view>
+      <view class="field">
+        <text class="field-label">你的建议</text>
+        <textarea value="{{message}}" bindinput="text" maxlength="1000" placeholder="请描述你遇到的问题，或希望增加的功能…" />
+      </view>
+      <text wx:if="{{taskId}}" class="tiny">已关联本次任务</text>
+      <button class="dark-button" disabled="{{!message}}" bindtap="feedback">提交反馈</button>
+    </block>
+    <block wx:elif="{{view === 'invite'}}">
+      <view class="invite-art">
+        <image src="/assets/organic/leaf.svg" />
+        <text class="eyebrow">Good things are better shared</text>
+      </view>
+      <text class="title block center-title">{{invite.enabled ? '邀好友注册，得' + invite.reward + '积分' : '一起发现，更多可能。'}}</text>
+      <text class="body-copy">把小美妆主分享给朋友，一起寻找适合自己的妆发风格。</text>
+      <view wx:if="{{invite.enabled}}" class="invite-stats">
+        <view><text class="invite-stat-number">{{invite.acceptedCount}}</text><text class="muted">已邀请注册</text></view>
+        <view><text class="invite-stat-number">{{invite.earnedPoints}}</text><text class="muted">累计奖励积分</text></view>
+      </view>
+      <view class="notice">{{invite.message}}</view>
+      <button class="dark-button" open-type="share" disabled="{{!invite.enabled}}">{{invite.enabled ? '邀请好友 · 每人得' + invite.reward + '积分' : '邀请奖励暂未开放'}}</button>
+    </block>
+    <block wx:elif="{{view === 'privacy'}}">
+      <text class="eyebrow">Your photo, your choice</text>
+      <text class="title block center-title">你的照片，由你掌握。</text>
+      <view class="card">
+        <text class="field-label">照片如何使用</text>
+        <text class="body-copy">
+          你主动选择并确认用途后，照片才会上传，用于检查和本次分析、生成。原图不会作为公开头像，也不会自动成为灵感模板。任务处理结束后清理服务端输入照片。
+        </text>
+      </view>
+      <view class="card">
+        <text class="field-label">报告与生成结果</text>
+        <text class="body-copy">结果保存在你的私人任务中。可从任务详情保存或删除；分享小程序不会公开私人报告。</text>
+        <button class="text-link privacy-link" bindtap="tasks">管理我的任务 →</button>
+      </view>
+      <button class="menu-row" bindtap="clearPhoto">
+        <text class="grow name">清除本机选图引用</text>
+        <image class="chevron" src="/assets/organic/chevron.svg" />
+      </button>
+      <button class="menu-row" data-type="privacy" bindtap="legal">
+        <text class="grow name">隐私政策</text>
+        <image class="chevron" src="/assets/organic/chevron.svg" />
+      </button>
+      <button class="menu-row" data-type="terms" bindtap="legal">
+        <text class="grow name">服务条款</text>
+        <image class="chevron" src="/assets/organic/chevron.svg" />
+      </button>
+      <text class="footer-note block">选图保留在微信临时目录，由系统清理。清除引用不等于删除你手机相册中的原照片。</text>
+    </block>
+  </block>
+</view>
+
+</block>

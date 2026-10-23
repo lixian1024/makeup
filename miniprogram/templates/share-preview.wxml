@@ -1,0 +1,9 @@
+<template name="share-preview">
+  <view class="page">
+    <image style="width:100%;height:600rpx;border-radius:36rpx" src="/assets/organic/hero-peach.jpg" mode="aspectFill" />
+    <text class="eyebrow block">小美妆主</text>
+    <text class="title block">为自己，发现适合的妆发。</text>
+    <text class="body-copy block">探索妆容、发型与写真灵感，寻找适合自己的新风格。</text>
+    <view class="notice">点击「前往小程序」，进入首页开始体验。</view>
+  </view>
+</template>

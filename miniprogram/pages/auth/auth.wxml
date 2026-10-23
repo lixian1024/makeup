@@ -1,0 +1,32 @@
+<import src="../../templates/share-preview.wxml" />
+<template wx:if="{{sharePreview}}" is="share-preview" />
+<block wx:else>
+<view class="page login-page" style="padding-top:{{statusBarHeight}}px;">
+  <view class="login-brand">
+    <image class="brand-mark" src="/assets/organic/avatar.svg" />
+    <text>小美妆主</text>
+  </view>
+  <view class="login-hero">
+    <view class="hero-copy">
+      <view class="hero-title"><text>发现适合你的</text><text class="hero-title-accent">每一种风格。</text></view>
+      <text class="hero-caption">妆容 · 发型 · 写真</text>
+    </view>
+    <view class="portrait-halo" />
+    <view class="hero-portrait"><image src="/assets/organic/hero-peach.jpg" mode="aspectFill" /></view>
+  </view>
+  <view class="login-card">
+    <text class="login-title">登录小美妆主</text>
+    <text class="login-description">保存你的灵感，开启新的妆发体验。</text>
+    <view class="welcome-gift"><image src="/assets/organic/coin.svg"/><text>新用户赠100积分</text></view>
+    <view class="privacy-row" bindtap="toggleAgree">
+      <view class="check {{agreed ? 'checked' : ''}}"><image wx:if="{{agreed}}" src="/assets/organic/check.svg" /></view>
+      <text class="agreement-copy">已阅读并同意<text class="agreement-link" data-type="terms" catchtap="openLegal">《服务条款》</text>与<text class="agreement-link" data-type="privacy" catchtap="openLegal">《隐私政策》</text></text>
+    </view>
+    <view wx:if="{{error}}" class="error login-error">{{error}}</view>
+    <button class="dark-button phone-login" open-type="{{agreed ? 'getPhoneNumber' : ''}}" bindgetphonenumber="onPhoneNumber" loading="{{busy}}" disabled="{{!agreed || busy}}">{{busy ? '正在登录…' : '微信手机号登录'}}</button>
+  </view>
+  <button class="guest" bindtap="browse">先逛逛<image src="/assets/organic/arrow.svg"/></button>
+  <view class="login-privacy-note"><image src="/assets/organic/shield.svg"/><text>手机号仅用于账户登录，不会公开展示</text></view>
+</view>
+
+</block>

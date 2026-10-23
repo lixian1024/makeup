@@ -1,0 +1,4 @@
+{
+  "navigationBarTitleText": "小美妆主",
+  "usingComponents": { "template-card": "/components/template-card/index" }
+}

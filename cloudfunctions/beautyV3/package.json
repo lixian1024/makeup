@@ -1,0 +1,11 @@
+{
+  "name": "beauty-v3",
+  "version": "3.0.0",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest",
+    "@napi-rs/canvas": "0.1.80",
+    "@tensorflow/tfjs": "4.22.0",
+    "@tensorflow-models/face-landmarks-detection": "1.0.6"
+  }
+}

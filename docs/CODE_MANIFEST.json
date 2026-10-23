@@ -1,0 +1,648 @@
+{
+  "sourceRoot": "/Users/xianli/codex/beauty",
+  "date": "2026-10-17",
+  "files": [
+    {
+      "file": "miniprogram/pages/index/index.js",
+      "source": "miniprogram/pages/index/index.js",
+      "sha256": "b71b5f1d7204ca2a86911feca8ab2c203c1d5b49e880e486f1f23bf2504128b9",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/index/index.json",
+      "source": "miniprogram/pages/index/index.json",
+      "sha256": "f08ae37df79d0edf4716d72d660dd3f2126bef6d07d640b15597b02ad74d88f0",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/index/index.wxml",
+      "source": "miniprogram/pages/index/index.wxml",
+      "sha256": "46119815b0aa0cdf5dce97afe9df583036288f22adf299ba917552dfa27fde3c",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/index/index.wxss",
+      "source": "miniprogram/pages/index/index.wxss",
+      "sha256": "db19ea8da69eb68e37a015661d8b93ba97fabbe052b1ea1ce05f48d3146c1b7c",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/templates/templates.js",
+      "source": "miniprogram/pages/templates/templates.js",
+      "sha256": "e6bf8d42fd9e3b71a8bb28d07c679942e932808c60cc978223202c3749d2a4d5",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/templates/templates.json",
+      "source": "miniprogram/pages/templates/templates.json",
+      "sha256": "59fbc7a55c1a93868e9ea6327e1d8888d0314d8a20c3f98b5de9c7f97ec11321",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/templates/templates.wxml",
+      "source": "miniprogram/pages/templates/templates.wxml",
+      "sha256": "5f6311112e04c7b0365cc5d9e1ff68dac641c4879b9d9ba2edbaf09d2dc74c6c",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/templates/templates.wxss",
+      "source": "miniprogram/pages/templates/templates.wxss",
+      "sha256": "08abecb8daef2b4786ce249634eb4f8ca3cfaaaa38427c6074f7a6acab11ebba",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/tasks/tasks.js",
+      "source": "miniprogram/pages/tasks/tasks.js",
+      "sha256": "eb5c2d767d18ac9631558e81f3061ea74ab94036af9492d36c1cbc9056379186",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/tasks/tasks.json",
+      "source": "miniprogram/pages/tasks/tasks.json",
+      "sha256": "307a7a2763f49fee42f4db8fa67cb224692936a0314fc93248ffee857c72a02b",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/tasks/tasks.wxml",
+      "source": "miniprogram/pages/tasks/tasks.wxml",
+      "sha256": "fde1329f031f10d0e80772257cbaa4bc842199e2662cc087fdc3b62fe089f6bc",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/tasks/tasks.wxss",
+      "source": "miniprogram/pages/tasks/tasks.wxss",
+      "sha256": "355cfdedb2301344820228b9a31b9dbf8154463ed9ec23c284318bbd514d1888",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/mine/mine.js",
+      "source": "miniprogram/pages/mine/mine.js",
+      "sha256": "e7e15cade5502d269ccdf06832906eb9144d3b4c6bdac449af1caebd63a084c9",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/mine/mine.json",
+      "source": "miniprogram/pages/mine/mine.json",
+      "sha256": "a465281f644c1694ebbe3d38aade68e78a16b5a63e7a3e11c28cda4b7103b543",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/mine/mine.wxml",
+      "source": "miniprogram/pages/mine/mine.wxml",
+      "sha256": "99723d172b490cee687ec5a848b40af1ae0795f56d33b7e7cd378fab851407b3",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/mine/mine.wxss",
+      "source": "miniprogram/pages/mine/mine.wxss",
+      "sha256": "0e213f0165ee5b35b2331dab81be5786e9c678837c261d8fe98e9cc997a72701",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/flow/flow.js",
+      "source": "miniprogram/pages/flow/flow.js",
+      "sha256": "3103534428a35c72ea025c5a3d444cad2942206aeee5de479fe4c8777faf62ba",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/flow/flow.json",
+      "source": "miniprogram/pages/flow/flow.json",
+      "sha256": "8d07c5233734cd8bcdac75241e732c15e11358a3571169d410dd86a560bb92a5",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/flow/flow.wxml",
+      "source": "miniprogram/pages/flow/flow.wxml",
+      "sha256": "d3e1bfff5cdc4a09ea989ab7629612acbdca89e7995e3b8afb78db67358c8dbf",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/flow/flow.wxss",
+      "source": "miniprogram/pages/flow/flow.wxss",
+      "sha256": "1ca0510e2bbbcdc901cbebb0c18927c740646f05dfe16f548181506ef9895b85",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/template/template.js",
+      "source": "miniprogram/pages/template/template.js",
+      "sha256": "9c28fd728bb9b3347d6963bf21e00466a52de0fde919f39741a56e09646025d2",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/template/template.json",
+      "source": "miniprogram/pages/template/template.json",
+      "sha256": "52260647b65b26de0219c02f10672db7807ed592add3e58fc4eb3cbc3c4c619f",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/template/template.wxml",
+      "source": "miniprogram/pages/template/template.wxml",
+      "sha256": "26255078454769c4aae50cee5801bedb38899e0b112630348b65870a347bdf40",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/template/template.wxss",
+      "source": "miniprogram/pages/template/template.wxss",
+      "sha256": "a88130cc284d9be72611009a52c4b98d20cf79c869023da32198cdef5b2fd072",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/task/task.js",
+      "source": "miniprogram/pages/task/task.js",
+      "sha256": "25c1fd73a72c4cf943ce2a301712694867017d09de460b069e7e4e8a7b5a61ff",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/task/task.json",
+      "source": "miniprogram/pages/task/task.json",
+      "sha256": "242fed9252f47c9a7ffde9cae2eaa8ddba7e3153deedf7182d6dafbf3800cf0e",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/task/task.wxml",
+      "source": "miniprogram/pages/task/task.wxml",
+      "sha256": "d45000205e8662338cbf5c377345002f18dd0b1005c5fe55a847db20adc14b17",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/task/task.wxss",
+      "source": "miniprogram/pages/task/task.wxss",
+      "sha256": "e2bd172f091422ab90fc4bd9e4a221f0233ddd513f0cf1448a4586ba6931deb9",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/center/center.js",
+      "source": "miniprogram/pages/center/center.js",
+      "sha256": "46ea839e7fb3748a706b1550a3338fb8a8332119b2c92d60287947dbd5dd0911",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/center/center.json",
+      "source": "miniprogram/pages/center/center.json",
+      "sha256": "d0cb298a9a67ff86d391e5709685edfb04c03e714c0b8cb35976c480e7f38c23",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/center/center.wxml",
+      "source": "miniprogram/pages/center/center.wxml",
+      "sha256": "494684f2bb71eaa5a89fde57b3c3404d1d34db9f4c71e5da6650eb3f864972e5",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/center/center.wxss",
+      "source": "miniprogram/pages/center/center.wxss",
+      "sha256": "bfb9b37bc64304aeccb0ea51e341384bd32c8f87ff3b256bd91b309d0830e199",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/auth/auth.js",
+      "source": "miniprogram/pages/auth/auth.js",
+      "sha256": "e086c799a113b1843114aaa456cde7608bfa502b8353613f3b303de6bf8571d5",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/auth/auth.json",
+      "source": "miniprogram/pages/auth/auth.json",
+      "sha256": "ee29d7e47ea708cc023368fa9d84276ce47ea7ae8ec888d33f674227cd03a571",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/auth/auth.wxml",
+      "source": "miniprogram/pages/auth/auth.wxml",
+      "sha256": "157fe8f0d5d6d817b939fe75e4acac3d083118da637af638b51d6531f3113a2c",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/auth/auth.wxss",
+      "source": "miniprogram/pages/auth/auth.wxss",
+      "sha256": "2d53d1c47fdc7e13a007fa349774dbd76c79d2d4679ca1b762b9edd81a879127",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/legal/legal.js",
+      "source": "miniprogram/pages/legal/legal.js",
+      "sha256": "8bb2af5b63e7fc89c5d2fd436806c7f97bfd1ad5b97b346956b1bf47bad7a296",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/legal/legal.json",
+      "source": "miniprogram/pages/legal/legal.json",
+      "sha256": "a79aaa72b8e1bbcf00dd056d3115bca9c4b774638bac9f5c31278a2fca18ef16",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/legal/legal.wxml",
+      "source": "miniprogram/pages/legal/legal.wxml",
+      "sha256": "bc9d77baeb5db43594a50aefc398628f3d0f81c2ee4c2547c94cecfa6dc5a439",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/pages/legal/legal.wxss",
+      "source": "miniprogram/pages/legal/legal.wxss",
+      "sha256": "a03a30ee2ac402113f62f3a65a803c3fe74745a77e4febc6d12162846c3bd1a5",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/app.js",
+      "source": "miniprogram/app.js",
+      "sha256": "7ba36c66f3d544a8eb0f31a54456b54dbcc6935e65fad4307c5807c7a77bc5d2",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/app.wxss",
+      "source": "miniprogram/app.wxss",
+      "sha256": "70b60a392ce34d9fafc08430acaa2ee6cfe5dec58c186a3a2dd62d12af483520",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/app.json",
+      "source": "miniprogram/app.json",
+      "sha256": "b5900f642eff7bea53dec10eb476e8d6752f3a082f73b19d832830e5c4929f4f",
+      "copiedUnchanged": false
+    },
+    {
+      "file": "miniprogram/sitemap.json",
+      "source": "miniprogram/sitemap.json",
+      "sha256": "3552173b6e45a4127d0377edd9262bbbac300490f9af3dca75f22029f0b120be",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/custom-tab-bar/index.js",
+      "source": "miniprogram/custom-tab-bar/index.js",
+      "sha256": "19394176e820d33884efa6076750e685ab93a57cdc68780722877dd0bd0fcf6e",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/custom-tab-bar/index.json",
+      "source": "miniprogram/custom-tab-bar/index.json",
+      "sha256": "e7b657f5a4b032a68e9e084639b3a5564ce552896d269c3f8c4463bf7a7fa3b5",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/custom-tab-bar/index.wxml",
+      "source": "miniprogram/custom-tab-bar/index.wxml",
+      "sha256": "46855b836c6ec3ee24af155575162a6260ae38506c3fb02644ce5007f7507c80",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/custom-tab-bar/index.wxss",
+      "source": "miniprogram/custom-tab-bar/index.wxss",
+      "sha256": "e9fe8c14d62e2a444e8559a7d1c95d6a2aac5345b38075b5082e8b3b85af74bc",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/components/template-card/index.js",
+      "source": "miniprogram/components/template-card/index.js",
+      "sha256": "b0b7988aa308f3b6681c644b16f6cbda10d22d3ba710bc9d94ec4be709d3c5b8",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/components/template-card/index.json",
+      "source": "miniprogram/components/template-card/index.json",
+      "sha256": "e7b657f5a4b032a68e9e084639b3a5564ce552896d269c3f8c4463bf7a7fa3b5",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/components/template-card/index.wxml",
+      "source": "miniprogram/components/template-card/index.wxml",
+      "sha256": "338a5a4db6280608d07aecb7fe433137435527d9e29a8d5790852b0b1a908685",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/components/template-card/index.wxss",
+      "source": "miniprogram/components/template-card/index.wxss",
+      "sha256": "4a793fad8e64771a4ae0cce12ee6a76e5bfda4366322c920a40cd1079cf42516",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/data/catalog.js",
+      "source": "miniprogram/data/catalog.js",
+      "sha256": "e72a717618a33032a8815e0597c82bad6294e97b3e66b39b98d1a5a547411592",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/services/auth.js",
+      "source": "miniprogram/services/auth.js",
+      "sha256": "877399e219d0928f844869ff2d73c7f8fee657b5b3080a44d3128370aa8cf672",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/services/cloud.js",
+      "source": "miniprogram/services/cloud.js",
+      "sha256": "4003877dc2ba0fbba5d8dc6704a2096cd304755e112b8138161e5e54f46d66cb",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/services/beauty.js",
+      "source": "miniprogram/services/beauty.js",
+      "sha256": "5e971958e33622e9777535cd304201153192204a01526179075b618fa8520130",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/utils/config.js",
+      "source": "miniprogram/utils/config.js",
+      "sha256": "9f7d9d0d019f135791c43e4acdf7c675723339f2c249efa5f27f116a3b40531d",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/utils/beauty-view.js",
+      "source": "miniprogram/utils/beauty-view.js",
+      "sha256": "c69557cb2bda029cd1d9169096764cd5df9e62e582df86bc3a29bf9ce7646f90",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/assets/organic/arrow.svg",
+      "source": "miniprogram/assets/organic/arrow.svg",
+      "sha256": "75484398456fc7bed14eade8863803033ed4a0305fb4e89cfcf13fb21fdb0947",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/assets/organic/avatar.svg",
+      "source": "miniprogram/assets/organic/avatar.svg",
+      "sha256": "45e1b81565495bb9016471a541391a54344ec951b9417271ad51b4169e1c8cc8",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/assets/organic/camera.svg",
+      "source": "miniprogram/assets/organic/camera.svg",
+      "sha256": "92fafa50722cd48be331e531bf4b5db17f858ac29b501f9ce32eef2a24c288b5",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/assets/organic/check.svg",
+      "source": "miniprogram/assets/organic/check.svg",
+      "sha256": "3ca8c218c45404b84146ce33557b703598a8073a154d6b0fd7d3d732816d438e",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/assets/organic/chevron.svg",
+      "source": "miniprogram/assets/organic/chevron.svg",
+      "sha256": "ddc7cd97d7ce31a5b33e1e49b09f7859d3ae99fc6102aad91f5358bf483a08d9",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/assets/organic/close.svg",
+      "source": "miniprogram/assets/organic/close.svg",
+      "sha256": "39b3acd1d2f7a7815c5957207fbfa63579c42769d1310d7a9f4d20b8fd3bf8c0",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/assets/organic/coin.svg",
+      "source": "miniprogram/assets/organic/coin.svg",
+      "sha256": "7a8a112c78a53c9c29660d3d9802cbdff128cd3537d1dc2dfca82748b9b4e35f",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/assets/organic/download.svg",
+      "source": "miniprogram/assets/organic/download.svg",
+      "sha256": "b31234d9741796fe6fcde5ed488ebdbb895ecfd4646f8e9ec65189c9cba685d4",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/assets/organic/editorial.jpg",
+      "source": "miniprogram/assets/organic/editorial.jpg",
+      "sha256": "d9a7b6f2f675d30cf65b9620755c4ef1e2bce2c5dcf85696d7f63b999dd5f1f8",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/assets/organic/face.svg",
+      "source": "miniprogram/assets/organic/face.svg",
+      "sha256": "ba0596b8176380a11f0553c63241c0165915b330a8d489e8a7e09c5790820cd7",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/assets/organic/feedback.svg",
+      "source": "miniprogram/assets/organic/feedback.svg",
+      "sha256": "ee79ead82c63a6f76238531c5e6a475fb75191e8d2c8ebfd090b423afe6b2e45",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/assets/organic/fresh.jpg",
+      "source": "miniprogram/assets/organic/fresh.jpg",
+      "sha256": "11d4b7961bb1677bfa90eba6c4df4e17cfe5e5dd43a202213bfff5f0610e3069",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/assets/organic/hair.svg",
+      "source": "miniprogram/assets/organic/hair.svg",
+      "sha256": "9321369c585bfcdec54846e16779956f923d3570322aa9756304e26d32833f3b",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/assets/organic/heart-filled.svg",
+      "source": "miniprogram/assets/organic/heart-filled.svg",
+      "sha256": "79c6269e0f9f7041cd8840cada5d9f8546d4f5f43922332220065b9c1b162210",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/assets/organic/heart.svg",
+      "source": "miniprogram/assets/organic/heart.svg",
+      "sha256": "f860a85d27f280a91389dd42756cdd7337c7e80fccb394c11e9b3663817a0bae",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/assets/organic/hero.png",
+      "source": "miniprogram/assets/organic/hero.png",
+      "sha256": "1f726af1e4753cf1dbf9785910204b5e4a326a19759430979a12a55c189675a5",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/assets/organic/home-active.svg",
+      "source": "miniprogram/assets/organic/home-active.svg",
+      "sha256": "f14ea17054a47b001643dcffcc63c17262474c6f1391d462ec684cee19e3a375",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/assets/organic/home.svg",
+      "source": "miniprogram/assets/organic/home.svg",
+      "sha256": "0634d39e0b228db86f74fc98407a0cc884a5c2b57d535aa262f2cd67a3df0cf1",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/assets/organic/leaf-active.svg",
+      "source": "miniprogram/assets/organic/leaf-active.svg",
+      "sha256": "4d8a879a51bd5be2d329a263303fedc5634cbb9c57ec014dd1553c09012de4f2",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/assets/organic/leaf.svg",
+      "source": "miniprogram/assets/organic/leaf.svg",
+      "sha256": "eef3978df55d80621a6ddb445069f3c41589ae96123c782cb9d81e2ec99375b8",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/assets/organic/makeup.svg",
+      "source": "miniprogram/assets/organic/makeup.svg",
+      "sha256": "dde832dd380b641863c45ae9a6963ebb763e41b848f95870adb932b7fd1c74a4",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/assets/organic/natural.webp",
+      "source": "miniprogram/assets/organic/natural.webp",
+      "sha256": "182729eea326cd816e0f6c4bfd91d2aff5a880673553485fd9897700525661ee",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/assets/organic/order.svg",
+      "source": "miniprogram/assets/organic/order.svg",
+      "sha256": "731b59b2e1faaab99e69b8aa812c856c49e1720282839642231de946dfdd84bb",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/assets/organic/portrait.svg",
+      "source": "miniprogram/assets/organic/portrait.svg",
+      "sha256": "5b711775afc0da7697ef01b89d378804c70eafd059d9eaa6f906da67d7484f1a",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/assets/organic/search.svg",
+      "source": "miniprogram/assets/organic/search.svg",
+      "sha256": "a85a0915f1990464889b6e1eaf514f61ec29703fc9f33b6ce8c3b68e4dd8a90e",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/assets/organic/share.svg",
+      "source": "miniprogram/assets/organic/share.svg",
+      "sha256": "e228c1c11e82f4d268385e4649781eff4b1f8e1ede2a5b477251d0fae0cb1d9a",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/assets/organic/shield.svg",
+      "source": "miniprogram/assets/organic/shield.svg",
+      "sha256": "3a27c1b09972ca10ef20a32f4f305db9d6dd6d75d35c9816944c79d61d11e63c",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/assets/organic/spark.svg",
+      "source": "miniprogram/assets/organic/spark.svg",
+      "sha256": "8732f8e6aaa12c5f9b17543a689bc432f27c272e2c4ea513fa13f21e8abbd4e5",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/assets/organic/task-active.svg",
+      "source": "miniprogram/assets/organic/task-active.svg",
+      "sha256": "48b5ecc34b9b9b5d2a1a0bc5f1ac299280669cc4b6ddfbaf271d0abce9806984",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/assets/organic/task.svg",
+      "source": "miniprogram/assets/organic/task.svg",
+      "sha256": "3114df9ad9cf9bd045866dc5851507bf5ea31a8fbe3b324a1cff76f1886382cd",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/assets/organic/user-active.svg",
+      "source": "miniprogram/assets/organic/user-active.svg",
+      "sha256": "c2fc58d4fc32074143854ec4ac13fe09c386e6c540fa637c43b1eee8b2974649",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/assets/organic/user.svg",
+      "source": "miniprogram/assets/organic/user.svg",
+      "sha256": "b9ceba93ec4e4d3b1220b11788310a81efd82f273fda878baf7fe69eed1f8da7",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "miniprogram/assets/makeup-templates/bridal-soft-glow.webp",
+      "source": "miniprogram/assets/makeup-templates/bridal-soft-glow.webp",
+      "sha256": "ff5fb53451145196352fb1033278b1973184da37498c933fc9c32eb20cd33df2",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "cloudfunctions/beautyV3/config.json",
+      "source": "cloudfunctions/beautyV3/config.json",
+      "sha256": "5ec3e4de209f50023ad4bdbadf29e9994a5965f92268af4d5e68654a66a78a8b",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "cloudfunctions/beautyV3/contracts.js",
+      "source": "cloudfunctions/beautyV3/contracts.js",
+      "sha256": "d0f45ebaaccf0bd5b12eca9123574c479d342eff45c649e33046d36ae3991235",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "cloudfunctions/beautyV3/domain.js",
+      "source": "cloudfunctions/beautyV3/domain.js",
+      "sha256": "66fa4d2f7589f3129b412834194a955fa50f9028123a4a8a4d61211a2a62fdf0",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "cloudfunctions/beautyV3/index.js",
+      "source": "cloudfunctions/beautyV3/index.js",
+      "sha256": "d1dc351ebb0d2752ee82717a8c29ef9de2840698de657dc2260086ad72bbf9aa",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "cloudfunctions/beautyV3/package.json",
+      "source": "cloudfunctions/beautyV3/package.json",
+      "sha256": "347333ff1acc9564becaa72c12c3ae325acf50f675f95ea28ed95a05bffd5410",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "cloudfunctions/beautyV3/provider.js",
+      "source": "cloudfunctions/beautyV3/provider.js",
+      "sha256": "b55d75ec802ac36fd7864fffba8271b0057e78dcae89ff02fa96c1bce4e91e2f",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "cloudfunctions/beautyV3/repository.js",
+      "source": "cloudfunctions/beautyV3/repository.js",
+      "sha256": "2437074b9bb800c87c9f7de841be1099648f14834164e85bc1665528d1132391",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "cloudfunctions/appData/entitlements.js",
+      "source": "cloudfunctions/appData/entitlements.js",
+      "sha256": "30adcc712d122c54584f9a4bd5a7c30a5f84f3023b820efd75248d76eb462d86",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "cloudfunctions/appData/index.js",
+      "source": "cloudfunctions/appData/index.js",
+      "sha256": "10233d6f1fa84bf59facc91413494e3263e11ec225ec599e2d2d4af6fb8838ea",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "cloudfunctions/appData/package.json",
+      "source": "cloudfunctions/appData/package.json",
+      "sha256": "b3be03bad3d0721c829c0ec4f53b07af97fd2883709aef1949d90529cd8ddcf3",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "cloudfunctions/appData/payment.js",
+      "source": "cloudfunctions/appData/payment.js",
+      "sha256": "e972a3143fd15d3483c79eaa2a6c4b898806fc1a774f114815a4d5d95eda33db",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "cloudfunctions/appData/validation.js",
+      "source": "cloudfunctions/appData/validation.js",
+      "sha256": "2662ad3ee5639d60a8360053df980670feb92e357265c241814efa0f23f4a7d1",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "scripts/check-beauty-v3.js",
+      "source": "scripts/check-beauty-v3.js",
+      "sha256": "a57913e86a679af683500d5a94f16f70929aaffec53ba8ef435ee8c9c0e3e46b",
+      "copiedUnchanged": false
+    },
+    {
+      "file": "test/beauty-v3.test.js",
+      "source": "test/beauty-v3.test.js",
+      "sha256": "3de3cbc9392afcdca3cfdaaa5f8cd5e7cc33d0fcff526ca1af836f9d76887a03",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "test/beauty-pages.test.js",
+      "source": "test/beauty-pages.test.js",
+      "sha256": "20a2df05a7e7fd7abe819ce56da1484e35336b51d7b4b570810f69a5212bb780",
+      "copiedUnchanged": true
+    },
+    {
+      "file": "test/beauty-view.test.js",
+      "source": "test/beauty-view.test.js",
+      "sha256": "c413089821c7fb3621053e05f19b0c46422b1d210f6052aa35d20b94b56f639e",
+      "copiedUnchanged": true
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>小美妆主 · 模板库</title>
+  <link rel="stylesheet" href="./template-library.css">
+  <script defer src="./template-library-model.js"></script>
+  <script defer src="./template-library-data.js"></script>
+  <script defer src="./template-library.js"></script>
+</head>
+<body>
+  <div class="workspace">
+    <aside class="sidebar">
+      <a class="brand" href="#library"><span class="brand-mark">美</span><span>小美妆主<small>模板运营管理</small></span></a>
+      <div class="nav-label">已存储的模板资料</div>
+      <nav aria-label="模板类型">
+        <button data-type="all" class="nav-item active"><span>全部模板资料</span><span data-count="all">—</span></button>
+        <button data-type="portrait" class="nav-item"><span>写真</span><span data-count="portrait">—</span></button>
+        <button data-type="makeup" class="nav-item"><span>妆容</span><span data-count="makeup">—</span></button>
+        <button data-type="hair" class="nav-item"><span>发型</span><span data-count="hair">—</span></button>
+      </nav>
+      <div class="nav-label">内容整理</div>
+      <nav aria-label="资料管理">
+        <a href="#pricing" class="nav-item" data-page="pricing"><span>服务定价</span><span>积分</span></a>
+        <a href="#materials" class="nav-item" data-page="materials"><span>素材与来源</span><span id="material-count">—</span></a>
+        <a href="#storage" class="nav-item" data-page="storage"><span>存储与使用说明</span><span>↗</span></a>
+      </nav>
+      <div class="sidebar-bottom"><div class="later">云端模板管理</div><p>在此编辑资料、调整积分和上下架。<br>保存后核验云端同步结果。</p><div id="sidebar-mode" class="connection">正在读取资料…</div></div>
+    </aside>
+    <main id="main">
+      <header class="topbar"><div class="breadcrumb" id="breadcrumb">内容管理 / 模板库</div><button id="refresh" class="button subtle">刷新资料</button></header>
+      <div id="connection-banner" class="notice" role="status">正在读取已存储的模板资料…</div>
+      <div id="sync-operations" class="notice" hidden></div>
+      <div id="global-error" class="error" role="alert" hidden></div>
+      <div id="content" aria-live="polite"><div class="empty"><h1>正在读取模板库</h1><p>加载本地持久资料与素材目录。</p></div></div>
+      <noscript><p>请启用 JavaScript 以查看模板资料；数据文件为 data/template-library/catalog.json。</p></noscript>
+    </main>
+  </div>
+  <dialog id="edit-dialog" aria-labelledby="edit-title">
+    <form id="edit-form">
+      <div class="dialog-header"><div><span class="eyebrow">EDIT DETAILS</span><h2 id="edit-title">编辑模板资料</h2></div><button type="button" id="cancel-edit" class="button subtle">取消</button></div>
+      <p class="muted">保存后直接同步小程序模板。下架会停止新任务使用，已有任务仍保留。</p>
+      <label>模板名称<input name="name" required maxlength="120"></label>
+      <div class="form-grid"><label>类型<select name="type"><option value="portrait">写真</option><option value="makeup">妆容</option><option value="hair">发型</option></select></label><label>分类<input name="category" maxlength="80" placeholder="例如：通勤、婚纱、锁骨发"></label></div>
+      <div class="form-grid" id="publication-fields"><label>上架状态<select name="status"><option value="published">上架 · 小程序可使用</option><option value="draft">下架 · 暂停新任务</option></select></label><label>积分价格<input name="cost" type="number" min="1" max="100000" step="1" required inputmode="numeric"><span class="field-help">每次生成消耗的积分，须为正整数</span></label></div>
+      <label>简介<textarea name="description" rows="3" maxlength="6000"></textarea></label>
+      <label>标签<span class="field-help">用中文逗号或英文逗号分隔，最多 12 个</span><input name="tags"></label>
+      <label>整理备注<textarea name="notes" rows="3" maxlength="4000" placeholder="记录待补充内容、素材核对或整理进度"></textarea></label>
+      <div id="edit-error" class="error" role="alert" hidden></div>
+      <div class="dialog-footer"><span class="muted" id="edit-revision"></span><button id="save-edit" class="button primary" type="submit">保存并同步小程序</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

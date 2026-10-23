@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小美妆主 · 运营后台</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./organic.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<script src="./image-slot.js"></script>
+<style>body{margin:0;background:var(--color-bg)} a{color:var(--color-accent-700)} a:hover{color:var(--color-accent-800)} button,input,textarea,select{font-family:inherit}.plan-card{background:var(--color-neutral-100);border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:16px}.plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.plan-button{border:1px solid var(--color-divider);border-radius:999px;padding:9px 16px;background:transparent;color:var(--color-text);cursor:pointer;font-size:13px}.plan-label{font-size:12px;color:var(--color-neutral-700);line-height:1.7}.plan-table{width:100%;border-collapse:collapse;font-size:13px;min-width:680px}.plan-table th{font-size:12px;font-weight:400;color:var(--color-neutral-700);text-align:left}.plan-table th,.plan-table td{padding:14px 10px;border-bottom:1px solid var(--color-divider);line-height:1.6}.plan-input{box-sizing:border-box;width:100%;padding:10px 14px;border:1px solid var(--color-divider);border-radius:16px;background:var(--color-bg);color:var(--color-text);font:inherit;outline:none}.plan-rule{border-left:3px solid var(--color-accent-2-500);padding-left:14px;font-size:13px;line-height:1.8}@media(max-width:1000px){main{padding:24px 20px!important}nav{width:190px!important}}</style>
+</helmet>
+<style>@media(max-width:760px){.admin-shell{flex-direction:column!important}.admin-shell nav{width:100%!important;height:auto!important;flex-direction:row!important;align-items:center;overflow-x:auto!important;padding:12px 16px!important;z-index:20;box-shadow:0 1px 0 var(--color-divider)}.admin-shell nav>div:first-child{min-width:100px;padding:0 12px 0 0!important}.admin-shell nav>div:last-child{display:none!important}.admin-shell nav button{flex:none;white-space:nowrap}.admin-shell nav button>span:last-child{display:none}.admin-shell main{padding:24px 16px!important}}</style>
+<div class="admin-shell" style="min-height:100vh;display:flex;font-family:Figtree,'Noto Sans SC','PingFang SC',system-ui,sans-serif;color:var(--color-text);font-size:14px">
+  <nav style="width:232px;flex:none;padding:26px 16px;display:flex;flex-direction:column;gap:4px;background:var(--color-surface);position:sticky;top:0;height:100vh;box-sizing:border-box;overflow-y:auto">
+    <div style="display:flex;flex-direction:column;gap:2px;padding:0 12px 20px"><span style="font-size:19px;font-weight:700">小美妆主</span><span style="font-family:var(--font-heading);font-size:13px;color:var(--color-accent-700)">Admin Console</span></div>
+    <sc-for list="{{ nav }}" as="n" hint-placeholder-count="9">
+      <button onClick="{{ n.go }}" style="display:flex;align-items:center;gap:10px;border:none;cursor:pointer;border-radius:999px;padding:10px 14px;text-align:left;background:{{ n.bg }};color:{{ n.fg }};font-size:14px;font-weight:700" style-hover="background:var(--color-neutral-300)"><span style="flex:1">{{ n.l }}</span><span style="font-family:var(--font-heading);font-size:10px;font-weight:400;opacity:.75">{{ n.en }}</span></button>
+    </sc-for>
+    <div style="margin-top:auto;padding:16px 12px 0;display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;align-items:center;gap:10px"><div style="width:34px;height:34px;border-radius:50%;background:var(--color-accent-2-300);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--color-accent-2-900)">林</div><div style="display:flex;flex-direction:column;line-height:1.3"><span style="font-size:13px;font-weight:700">林一 · 内容运营</span><span style="font-size:11px;color:var(--color-neutral-700)">生成 / 编辑 / 提交审核</span></div></div>
+      <a href="./小美妆主 小程序原型.dc.html" style="font-size:12px">← 小程序原型</a>
+    </div>
+  </nav>
+
+  <main style="flex:1;min-width:0;padding:30px 36px 60px;display:flex;flex-direction:column;gap:22px;box-sizing:border-box">
+    <header style="display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap">
+      <div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:var(--font-heading);font-size:14px;color:var(--color-accent-700)">{{ pageEn }}</span><span style="font-size:28px;font-weight:700">{{ pageTitle }}</span></div>
+      <span style="font-size:13px;color:var(--color-neutral-700);padding-bottom:6px;max-width:520px;text-wrap:pretty">{{ pageDesc }}</span>
+    </header>
+    <div class="plan-label" style="align-self:flex-start;background:var(--color-accent-2-100);padding:6px 14px;border-radius:999px">交互原型 · 数据与生成结果为演示，刷新后重置 · 未连接模型、计费及线上发布</div>
+
+<sc-if value="{{ pPlan }}" hint-placeholder-val="{{ true }}">
+  <div class="plan-card" style="background:var(--color-text);color:var(--color-neutral-100);gap:20px">
+    <div style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap"><div><div style="font-family:var(--font-heading);font-size:12px;letter-spacing:.12em;opacity:.7">TEMPLATE PRODUCTION / 2026</div><div style="font-size:26px;font-weight:700;margin-top:8px">从 24 套试产，到 120 套首发</div><div style="font-size:13px;line-height:1.8;opacity:.8;margin-top:8px">写真拓展风格，妆容与发型服务日常尝试。按阶段生产，逐套验证后上架。</div></div><div style="text-align:right"><div style="font-family:var(--font-heading);font-size:48px;line-height:1.1">{{ planTotal }}<span style="font-size:14px;margin-left:8px">套</span></div><div style="font-size:12px;opacity:.7;margin-top:8px">{{ planStageLabel }} · 累计目标</div></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ planStages }}" as="c"><button onClick="{{ c.go }}" style="border:1px solid var(--color-neutral-700);border-radius:999px;padding:9px 17px;cursor:pointer;background:{{ c.bg }};color:{{ c.fg }};font-size:13px">{{ c.l }}</button></sc-for></div>
+  </div>
+  <div class="plan-grid"><sc-for list="{{ planMetrics }}" as="m"><div class="plan-card"><span class="plan-label">{{ m.l }}</span><span style="font-family:var(--font-heading);font-size:32px">{{ m.v }}</span><span class="plan-label">{{ m.note }}</span></div></sc-for></div>
+  <div class="plan-card">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div style="flex:1"><div style="font-size:18px;font-weight:700">分类配比与选题</div><div class="plan-label">阶段数字为累计目标；一套内换镜头、换角度、换发色不重复计数。</div></div><div style="display:flex;gap:6px"><sc-for list="{{ planTypes }}" as="c"><button class="plan-button" onClick="{{ c.go }}" style="background:{{ c.bg }};color:{{ c.fg }}">{{ c.l }}</button></sc-for></div></div>
+    <div style="overflow-x:auto"><table class="plan-table"><thead><tr><th>分类 / 选题方向</th><th>本阶段目标</th><th>演示生产进度</th><th>参考素材</th><th></th></tr></thead><tbody><sc-for list="{{ planRows }}" as="r"><tr><td style="max-width:330px"><strong>{{ r.label }}</strong><div class="plan-label">{{ r.note }}</div></td><td><strong>{{ r.target }} 套</strong></td><td>{{ r.published }} 已发布<div class="plan-label">{{ r.drafts }} 草稿 · {{ r.active }} 批次占用</div></td><td>{{ r.assets }} 张<div class="plan-label">每套 {{ r.refs }} 张原图</div></td><td><button class="plan-button" onClick="{{ r.go }}">{{ r.action }}</button></td></tr></sc-for></tbody></table></div>
+    <div class="plan-label">{{ planTypeNote }}</div>
+  </div>
+  <div class="plan-grid"><sc-for list="{{ assetStandards }}" as="a"><div class="plan-card"><div style="font-size:17px;font-weight:700">{{ a.title }}</div><strong style="color:var(--color-accent-700)">{{ a.count }}</strong><div style="font-size:13px;line-height:1.9">{{ a.body }}</div><div class="plan-label">{{ a.rule }}</div></div></sc-for></div>
+  <div class="plan-card"><div style="font-size:18px;font-weight:700">生产与验收流程</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px"><sc-for list="{{ productionSteps }}" as="p"><div style="background:var(--color-neutral-200);padding:16px;border-radius:20px"><span style="font-family:var(--font-heading);color:var(--color-accent-700);font-size:22px">{{ p.n }}</span><div style="font-weight:700;margin:8px 0">{{ p.title }}</div><div class="plan-label">{{ p.body }}</div></div></sc-for></div><div class="plan-rule">每套用 6 位不同人物测试，至少 5 位整体通过；出现明显换脸、严重畸形，或图文／教程冲突，必须修正复测。该门槛用于初筛，不等同于上线成功率。</div><div class="plan-label">后续每月建议新增 12 套：写真 6、妆容 3、发型 3。根据满意反馈、保存率、重复使用与每个满意结果的成本调整。</div></div>
+  <div class="plan-card"><div style="font-size:18px;font-weight:700">生产量与预算估算</div><div class="plan-grid"><div><div class="plan-label">参考原图</div><strong style="font-size:24px">{{ planAssets }} 张</strong></div><div><div class="plan-label">换人验证 · 每套 6 人各 1 张</div><strong style="font-size:24px">{{ planTrials }} 张</strong></div><div><div class="plan-label">基础生成量</div><strong style="font-size:24px">{{ planImages }} 张</strong></div><label><div class="plan-label">平均每张估算价（元，示例值）</div><input class="plan-input" type="number" min="0.01" step="0.01" value="{{ planUnit }}" onChange="{{ setPlanUnit }}"></label></div><div style="font-size:18px;font-weight:700">基础预算 {{ planEstimate }}</div><div class="plan-label">不含候选淘汰、返工、整组一致性测试及人工审核。实际成本以试产数据为准；生成费用由平台承担，不等于用户积分。</div></div>
+</sc-if>
+
+<sc-if value="{{ pOverview }}" hint-placeholder-val="{{ false }}">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px">
+    <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4"><div style="background:var(--color-neutral-100);border-radius:28px;padding:20px 22px;display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:var(--color-neutral-700)">{{ k.l }}</span><span style="font-family:var(--font-heading);font-size:32px">{{ k.v }}</span><span style="font-size:12px;color:var(--color-neutral-700)">{{ k.n }}</span></div></sc-for>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px">
+    <div style="background:var(--color-neutral-100);border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:12px">
+      <div style="font-size:16px;font-weight:700">待处理</div>
+      <sc-for list="{{ todos }}" as="t" hint-placeholder-count="4"><button onClick="{{ t.go }}" style="display:flex;align-items:center;gap:10px;border:none;cursor:pointer;background:var(--color-neutral-200);border-radius:999px;padding:11px 16px;text-align:left;font-size:13px;color:var(--color-text)" style-hover="background:var(--color-neutral-300)"><span style="min-width:26px;height:22px;border-radius:999px;background:var(--color-accent-600);color:var(--color-neutral-100);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 6px">{{ t.n }}</span><span style="flex:1">{{ t.l }}</span><span>→</span></button></sc-for>
+    </div>
+    <div style="background:var(--color-neutral-100);border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:12px">
+      <div style="font-size:16px;font-weight:700">质量预警</div>
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.6">
+        <div style="display:flex;gap:10px"><span style="font-size:11px;padding:2px 9px;border-radius:999px;background:var(--color-accent-200);color:var(--color-accent-800);height:fit-content">写真</span><span>竹林侠影：近7日成功率 71%，主要失败原因「人物辨识度不足」</span></div>
+        <div style="display:flex;gap:10px"><span style="font-size:11px;padding:2px 9px;border-radius:999px;background:var(--color-accent-200);color:var(--color-accent-800);height:fit-content">妆容</span><span>复古红唇妆：3条反馈指出「眼线方向与效果图不一致」</span></div>
+        <div style="display:flex;gap:10px"><span style="font-size:11px;padding:2px 9px;border-radius:999px;background:var(--color-neutral-300);color:var(--color-neutral-900);height:fit-content">积分</span><span>返还处理中 2 笔，已超 10 分钟，已进入补偿记录</span></div>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ pGen }}" hint-placeholder-val="{{ false }}">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;align-items:start">
+    <div style="background:var(--color-neutral-100);border-radius:30px;padding:24px;display:flex;flex-direction:column;gap:16px">
+      <div style="font-size:16px;font-weight:700">新建生成批次</div>
+      <div class="plan-label">{{ genPlanNote }} <button class="plan-button" onClick="{{ goPlan }}">查看生产计划</button></div>
+      <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:var(--color-neutral-700)">模板类型</span><div style="display:flex;gap:6px"><sc-for list="{{ genTypes }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.go }}" style="border:none;cursor:pointer;border-radius:999px;padding:8px 18px;background:{{ c.bg }};color:{{ c.fg }};font-size:13px;font-weight:700">{{ c.l }}</button></sc-for></div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:var(--color-neutral-700)">主题</span><input value="{{ g.theme }}" onChange="{{ setTheme }}" style="height:40px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-bg);padding:0 16px;font-size:14px;outline:none;color:var(--color-text)"></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:var(--color-neutral-700)">场景</span><input value="{{ g.scene }}" onChange="{{ setScene }}" style="height:40px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-bg);padding:0 16px;font-size:14px;outline:none;color:var(--color-text)"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:var(--color-neutral-700)">风格标签</span><div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ styleChips }}" as="c" hint-placeholder-count="6"><button onClick="{{ c.go }}" style="border:none;cursor:pointer;border-radius:999px;padding:6px 14px;background:{{ c.bg }};color:{{ c.fg }};font-size:12px">{{ c.l }}</button></sc-for></div></div>
+      <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:var(--color-neutral-700)">参考要求</span><textarea value="{{ g.req }}" onChange="{{ setReq }}" style="min-height:70px;border-radius:22px;border:1px solid var(--color-divider);background:var(--color-bg);padding:10px 16px;font-size:13px;resize:vertical;outline:none;color:var(--color-text)"></textarea></div>
+      <label style="display:flex;flex-direction:column;gap:6px"><span class="plan-label">结构化方案（与参考图、详情及教程共用）</span><textarea class="plan-input" style="min-height:130px;resize:vertical;line-height:1.7" value="{{ g.blueprint }}" onChange="{{ setBlueprint }}"></textarea></label>
+      <div><div class="plan-label" style="margin-bottom:8px">本批次选题（可减少套数，剩余选题下次载入）</div><div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ genSubjects }}" as="s"><span style="font-size:12px;padding:5px 10px;background:var(--color-neutral-200);border-radius:999px">{{ s.name }}</span></sc-for></div></div>
+      <div class="plan-rule">{{ genAssetNote }}</div>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="plan-label">用户每次交付</span><sc-for list="{{ outputOptions }}" as="o"><button class="plan-button" onClick="{{ o.go }}" style="background:{{ o.bg }};color:{{ o.fg }}">{{ o.l }}</button></sc-for></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+        <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:var(--color-neutral-700)">输出规格</span><div style="height:40px;border-radius:999px;background:var(--color-neutral-200);display:flex;align-items:center;padding:0 14px;font-size:13px">{{ genSpec }}</div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:var(--color-neutral-700)">模板套数（最多 20）</span><div style="display:flex;align-items:center;height:40px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-bg)"><button onClick="{{ decN }}" style="width:38px;height:38px;border:none;background:transparent;cursor:pointer;font-size:16px">−</button><span style="flex:1;text-align:center;font-weight:700">{{ g.n }}</span><button onClick="{{ incN }}" style="width:38px;height:38px;border:none;background:transparent;cursor:pointer;font-size:16px">+</button></div></div>
+        <label style="display:flex;flex-direction:column;gap:6px"><span class="plan-label">批次预算上限（元）</span><input class="plan-input" type="number" min="0.01" step="0.01" value="{{ g.budget }}" onChange="{{ setGenBudget }}"></label>
+      </div>
+      <div class="plan-label">{{ genVolume }}</div>
+      <div style="font-size:12px;line-height:1.6;color:var(--color-neutral-700)">大模型将生成参考图、名称、介绍、标签、结构化风格参数与生成方案{{ genStepsNote }}。模板生产成本由平台承担，不扣用户积分；失败项可在同一批次恢复，不会无限重试。</div>
+      <button onClick="{{ startBatch }}" style="align-self:flex-start;border:none;cursor:pointer;background:var(--color-accent-600);color:var(--color-neutral-100);border-radius:999px;padding:12px 26px;font-size:15px;font-weight:700" style-hover="background:var(--color-accent-700)">创建演示批次</button>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <sc-for list="{{ batches }}" as="b" hint-placeholder-count="2">
+        <div style="background:var(--color-neutral-100);border-radius:30px;padding:20px 22px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="font-size:15px;font-weight:700">{{ b.title }}</span><span style="font-size:12px;color:var(--color-neutral-700)">{{ b.id }}</span><span style="margin-left:auto;font-size:12px;color:var(--color-neutral-700)">成本 {{ b.costText }} / 预算 {{ b.budget }}</span></div>
+          <div style="display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--color-neutral-300)"><div style="width:{{ b.okPct }};background:var(--color-accent-2-500)"></div><div style="width:{{ b.failPct }};background:var(--color-accent-400)"></div><div style="width:{{ b.runPct }};background:var(--color-accent-2-300)"></div></div>
+          <div style="display:flex;gap:14px;font-size:12px;color:var(--color-neutral-800)"><span>成功 {{ b.ok }} 套</span><span>失败 {{ b.fail }} 套</span><span>进行中 {{ b.run }}</span><span>排队 {{ b.queue }}</span></div><div class="plan-label">{{ b.volumeNote }}</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px">
+            <sc-for list="{{ b.items }}" as="it" hint-placeholder-count="4"><div style="border-radius:16px;padding:8px 12px;background:{{ it.bg }};display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;font-weight:700">{{ it.name }}</span><span style="font-size:11px;color:var(--color-neutral-800)">{{ it.st }}</span></div></sc-for>
+          </div>
+          <sc-if value="{{ b.hasFail }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:10px;background:var(--color-accent-100);border-radius:999px;padding:8px 8px 8px 16px"><span style="font-size:12px;color:var(--color-accent-900);flex:1">失败项可在本批次恢复，不重复生成成功项</span><button onClick="{{ b.recover }}" style="border:none;cursor:pointer;background:var(--color-text);color:var(--color-neutral-100);border-radius:999px;padding:7px 14px;font-size:12px;font-weight:700">恢复失败项</button></div></sc-if>
+          <sc-if value="{{ b.allDone }}" hint-placeholder-val="{{ false }}"><button onClick="{{ b.review }}" style="align-self:flex-start;border:none;cursor:pointer;background:transparent;color:var(--color-accent-700);font-size:13px;padding:0">成功项已进入草稿库 → 去审核</button></sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ pReview }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start">
+    <div style="flex:1 1 300px;max-width:420px;display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ draftFilters }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.go }}" style="border:none;cursor:pointer;border-radius:999px;padding:6px 13px;background:{{ c.bg }};color:{{ c.fg }};font-size:12px">{{ c.l }}</button></sc-for></div>
+      <sc-for list="{{ drafts }}" as="d" hint-placeholder-count="5">
+        <button onClick="{{ d.go }}" style="display:flex;gap:12px;align-items:center;cursor:pointer;border:2px solid {{ d.bd }};background:var(--color-neutral-100);border-radius:24px;padding:10px;text-align:left;color:var(--color-text)">
+          <div style="width:48px;height:60px;flex:none;border-radius:14px;overflow:hidden;background:var(--color-surface);pointer-events:none"><image-slot id="{{ d.slot }}" shape="rect" placeholder=" "></image-slot></div>
+          <div style="display:flex;flex-direction:column;gap:3px;flex:1;min-width:0"><span style="font-size:14px;font-weight:700">{{ d.name }}</span><span style="font-size:11px;color:var(--color-neutral-700)">{{ d.type }} · {{ d.ver }} · {{ d.batch }}</span></div>
+          <span style="font-size:11px;padding:3px 10px;border-radius:999px;background:{{ d.sbg }};color:{{ d.sfg }};flex:none">{{ d.status }}</span>
+        </button>
+      </sc-for>
+    </div>
+
+    <div style="flex:3 1 480px;min-width:0;background:var(--color-neutral-100);border-radius:32px;padding:24px;display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;gap:20px;flex-wrap:wrap">
+        <div style="width:180px;height:225px;flex:none;border-radius:24px;overflow:hidden;background:var(--color-surface)"><image-slot id="{{ cur.slot }}" shape="rect" placeholder="生成的参考图"></image-slot></div>
+        <div style="flex:1;min-width:240px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:center;gap:8px"><span style="font-size:11px;padding:3px 10px;border-radius:999px;background:{{ cur.sbg }};color:{{ cur.sfg }}">{{ cur.status }}</span><span style="font-size:12px;color:var(--color-neutral-700)">{{ cur.type }} · {{ cur.ver }} · 生成成本 {{ cur.cost }}</span></div>
+          <input value="{{ cur.name }}" onChange="{{ setDraftName }}" style="font-size:22px;font-weight:700;border:none;border-bottom:1px solid var(--color-divider);background:transparent;padding:4px 0;outline:none;color:var(--color-text)">
+          <textarea value="{{ cur.desc }}" onChange="{{ setDraftDesc }}" style="min-height:60px;border-radius:18px;border:1px solid var(--color-divider);background:var(--color-bg);padding:10px 14px;font-size:13px;resize:vertical;outline:none;color:var(--color-text)"></textarea>
+          <div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ cur.tags }}" as="t" hint-placeholder-count="3"><span style="font-size:12px;padding:4px 12px;border-radius:999px;background:var(--color-accent-2-200);color:var(--color-accent-2-900)">{{ t.t }}</span></sc-for></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button onClick="{{ regen }}" style="border:1px solid var(--color-divider);background:transparent;cursor:pointer;border-radius:999px;padding:7px 14px;font-size:12px">重新生成（新版本）</button><button onClick="{{ delDraft }}" style="border:1px solid var(--color-divider);background:transparent;cursor:pointer;border-radius:999px;padding:7px 14px;font-size:12px;color:var(--color-accent-800)">删除候选</button></div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
+        <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:14px;font-weight:700">结构化方案</span>
+          <sc-for list="{{ cur.params }}" as="p" hint-placeholder-count="4"><div style="display:flex;gap:10px;font-size:13px;padding:7px 0;border-bottom:1px solid var(--color-divider)"><span style="width:76px;flex:none;color:var(--color-neutral-700)">{{ p.k }}</span><span>{{ p.v }}</span></div></sc-for>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:14px;font-weight:700">步骤草稿</span>
+          <sc-for list="{{ cur.steps }}" as="s" hint-placeholder-count="4"><div style="display:flex;gap:10px;font-size:13px;line-height:1.5"><span style="width:20px;height:20px;flex:none;border-radius:50%;background:var(--color-accent-200);color:var(--color-accent-900);font-size:11px;display:flex;align-items:center;justify-content:center">{{ s.i }}</span><span>{{ s.t }}</span></div></sc-for>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:10px"><span style="font-size:14px;font-weight:700">试生成（不同测试人物）</span><button onClick="{{ runTrial }}" style="margin-left:auto;border:none;cursor:pointer;background:var(--color-text);color:var(--color-neutral-100);border-radius:999px;padding:7px 16px;font-size:12px;font-weight:700">{{ trialLabel }}</button></div>
+        <div class="plan-rule">{{ cur.trialSummary }}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="plan-button" onClick="{{ trialIssue }}">演示：1 人未通过</button><button class="plan-button" onClick="{{ trialHardIssue }}">演示：标记换脸异常</button></div><div class="plan-label">试生成与异常标记均为交互演示；真实上线需保存输入、结果与审核证据。</div>
+        <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px;min-width:460px">
+          <thead><tr><th style="text-align:left;font-size:11px;color:var(--color-neutral-700);font-weight:400;padding:8px;border-bottom:1px solid var(--color-divider)">测试人物</th><th style="text-align:left;font-size:11px;color:var(--color-neutral-700);font-weight:400;padding:8px;border-bottom:1px solid var(--color-divider)">本人辨识度</th><th style="text-align:left;font-size:11px;color:var(--color-neutral-700);font-weight:400;padding:8px;border-bottom:1px solid var(--color-divider)">模板可复现</th><th style="text-align:left;font-size:11px;color:var(--color-neutral-700);font-weight:400;padding:8px;border-bottom:1px solid var(--color-divider)">图文/步骤一致</th></tr></thead>
+          <tbody><sc-for list="{{ cur.trials }}" as="t" hint-placeholder-count="3"><tr><td style="padding:9px 8px;border-bottom:1px solid var(--color-divider)">{{ t.who }}</td><td style="padding:9px 8px;border-bottom:1px solid var(--color-divider);color:{{ t.c1 }}">{{ t.a }}</td><td style="padding:9px 8px;border-bottom:1px solid var(--color-divider);color:{{ t.c2 }}">{{ t.b }}</td><td style="padding:9px 8px;border-bottom:1px solid var(--color-divider);color:{{ t.c3 }}">{{ t.c }}</td></tr></sc-for></tbody>
+        </table></div>
+        <sc-if value="{{ cur.noTrial }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:var(--color-neutral-700)">尚未试生成。未通过试生成的模板不能发布。</span></sc-if>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;align-items:start">
+        <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:14px;font-weight:700">发布前检查</span>
+          <sc-for list="{{ cur.checks }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.go }}" style="display:flex;align-items:center;gap:10px;border:none;background:transparent;cursor:pointer;padding:4px 0;font-size:13px;text-align:left;color:var(--color-text)"><span style="width:20px;height:20px;border-radius:7px;border:2px solid var(--color-accent-2-600);background:{{ c.bg }};color:var(--color-neutral-100);display:flex;align-items:center;justify-content:center;font-size:12px;flex:none">{{ c.mark }}</span>{{ c.l }}</button></sc-for>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:14px;font-weight:700">用户消耗积分</span><div style="display:flex;align-items:center;gap:8px"><input value="{{ cur.pts }}" onChange="{{ setDraftPts }}" style="width:90px;height:40px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-bg);padding:0 16px;font-size:15px;font-weight:700;outline:none;color:var(--color-text)"><span style="font-size:13px;color:var(--color-neutral-700)">积分 / 次</span></div><span style="font-size:12px;color:var(--color-neutral-700)">分类：{{ cur.type }} · {{ cur.sub }}　排序：推荐位 3</span></div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:4px">
+        <sc-if value="{{ cur.canPublish }}" hint-placeholder-val="{{ false }}"><button onClick="{{ publish }}" style="border:none;cursor:pointer;background:var(--color-accent-2-600);color:var(--color-neutral-100);border-radius:999px;padding:12px 26px;font-size:15px;font-weight:700" style-hover="background:var(--color-accent-2-700)">发布到灵感库</button></sc-if>
+        <sc-if value="{{ cur.cannotPublish }}" hint-placeholder-val="{{ true }}"><span style="border-radius:999px;padding:12px 22px;background:var(--color-neutral-300);color:var(--color-neutral-800);font-size:14px">不可发布</span><span style="font-size:12px;color:var(--color-accent-800)">{{ cur.blockReason }}</span></sc-if>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ pLibrary }}" hint-placeholder-val="{{ false }}">
+  <div style="background:var(--color-neutral-100);border-radius:30px;padding:10px 20px 18px;overflow-x:auto">
+    <table style="width:100%;border-collapse:collapse;font-size:13px;min-width:860px">
+      <thead><tr><sc-for list="{{ libHead }}" as="h" hint-placeholder-count="9"><th style="text-align:left;font-size:11px;letter-spacing:.06em;color:var(--color-neutral-700);font-weight:400;padding:12px 8px;border-bottom:1px solid var(--color-divider)">{{ h.t }}</th></sc-for></tr></thead>
+      <tbody><sc-for list="{{ lib }}" as="r" hint-placeholder-count="6"><tr>
+        <td style="padding:11px 8px;border-bottom:1px solid var(--color-divider);font-weight:700">{{ r.name }}</td>
+        <td style="padding:11px 8px;border-bottom:1px solid var(--color-divider)">{{ r.type }}</td>
+        <td style="padding:11px 8px;border-bottom:1px solid var(--color-divider)">{{ r.ver }}</td>
+        <td style="padding:11px 8px;border-bottom:1px solid var(--color-divider)"><input value="{{ r.pts }}" onChange="{{ r.setPts }}" style="width:56px;height:30px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-bg);padding:0 10px;font-size:13px;outline:none;color:var(--color-text)"></td>
+        <td style="padding:11px 8px;border-bottom:1px solid var(--color-divider)">{{ r.uses }}</td>
+        <td style="padding:11px 8px;border-bottom:1px solid var(--color-divider);color:{{ r.rateC }};font-weight:700">{{ r.rate }}</td>
+        <td style="padding:11px 8px;border-bottom:1px solid var(--color-divider)">{{ r.favs }}</td>
+        <td style="padding:11px 8px;border-bottom:1px solid var(--color-divider)"><span style="font-size:11px;padding:3px 10px;border-radius:999px;background:{{ r.sbg }};color:{{ r.sfg }}">{{ r.status }}</span></td>
+        <td style="padding:11px 8px;border-bottom:1px solid var(--color-divider)"><button onClick="{{ r.toggle }}" style="border:1px solid var(--color-divider);background:transparent;cursor:pointer;border-radius:999px;padding:5px 12px;font-size:12px">{{ r.action }}</button></td>
+      </tr></sc-for></tbody>
+    </table>
+  </div>
+  <div style="font-size:12px;line-height:1.7;color:var(--color-neutral-700);max-width:720px">修改积分后，新确认页显示新价格；已提交任务按原确认价格处理。下架后从公开列表移除，收藏中显示「已下架」，既有结果仍可查看。历史任务绑定原模板版本。</div>
+</sc-if>
+
+<sc-if value="{{ pColor }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="font-size:13px;padding:6px 14px;border-radius:999px;background:var(--color-accent-2-600);color:var(--color-neutral-100);font-weight:700">四季十二型 v1.2 · 生效中</span><span style="font-size:13px;color:var(--color-neutral-700)">v1.1 已归档 · 历史报告绑定原版本</span></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
+    <sc-for list="{{ seasons }}" as="s" hint-placeholder-count="4">
+      <div style="background:var(--color-neutral-100);border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:18px;font-weight:700">{{ s.n }}</span><span style="font-family:var(--font-heading);font-size:13px;color:var(--color-accent-700)">{{ s.en }}</span></div>
+        <sc-for list="{{ s.subs }}" as="u" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px">{{ u.n }}</span><div style="display:flex;gap:4px"><sc-for list="{{ u.c }}" as="c" hint-placeholder-count="5"><div style="flex:1;height:22px;border-radius:999px;background:{{ c.c }}"></div></sc-for></div></div></sc-for>
+      </div>
+    </sc-for>
+  </div>
+  <div style="font-size:12px;line-height:1.7;color:var(--color-neutral-700);max-width:720px">细分标签、色板与推荐方向在同一版本内固定，禁止混用不同体系命名。专家审核样例用于验收比对。</div>
+</sc-if>
+
+<sc-if value="{{ pIssues }}" hint-placeholder-val="{{ false }}">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px">
+    <sc-for list="{{ issues }}" as="i" hint-placeholder-count="4">
+      <div style="background:var(--color-neutral-100);border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:8px"><span style="font-size:16px;font-weight:700">{{ i.n }}</span><span style="font-size:11px;color:var(--color-neutral-700)">{{ i.mode }}</span><button onClick="{{ i.toggle }}" style="margin-left:auto;width:46px;height:26px;border:none;border-radius:999px;background:{{ i.track }};cursor:pointer;position:relative;padding:0"><span style="position:absolute;top:3px;left:{{ i.knob }};width:20px;height:20px;border-radius:50%;background:var(--color-neutral-100);transition:left .2s"></span></button></div>
+        <span style="font-size:13px;line-height:1.6;color:var(--color-neutral-800)">{{ i.d }}</span>
+        <span style="font-size:12px;color:var(--color-neutral-700)">{{ i.pts }} 积分 · {{ i.state }}</span>
+      </div>
+    </sc-for>
+  </div>
+</sc-if>
+
+<sc-if value="{{ pBiz }}" hint-placeholder-val="{{ false }}">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:18px;align-items:start">
+    <div style="background:var(--color-neutral-100);border-radius:30px;padding:22px;display:flex;flex-direction:column;gap:12px">
+      <div style="font-size:16px;font-weight:700">阶梯积分包</div>
+      <sc-for list="{{ packs }}" as="p" hint-placeholder-count="4">
+        <div style="display:flex;align-items:center;gap:10px;font-size:13px">
+          <span style="width:90px;font-weight:700">{{ p.pts }} 积分</span>
+          <span style="color:var(--color-neutral-700)">¥</span><input value="{{ p.price }}" onChange="{{ p.set }}" style="width:70px;height:34px;border-radius:999px;border:1px solid {{ p.bd }};background:var(--color-bg);padding:0 12px;font-size:13px;outline:none;color:var(--color-text)">
+          <span style="margin-left:auto;color:{{ p.uc }}">{{ p.unit }}</span>
+        </div>
+      </sc-for>
+      <sc-if value="{{ packBad }}" hint-placeholder-val="{{ false }}"><div style="background:var(--color-accent-100);border-radius:18px;padding:10px 14px;font-size:12px;color:var(--color-accent-900)">规则校验未通过：购买量更大的档位单位价格必须更低，修正前无法保存。</div></sc-if>
+      <sc-if value="{{ packOk }}" hint-placeholder-val="{{ true }}"><div style="font-size:12px;color:var(--color-accent-2-800)">校验通过：单位积分价格随购买量递减</div></sc-if>
+    </div>
+    <div style="background:var(--color-neutral-100);border-radius:30px;padding:22px;display:flex;flex-direction:column;gap:12px">
+      <div style="font-size:16px;font-weight:700">任务积分</div>
+      <sc-for list="{{ prices }}" as="p" hint-placeholder-count="4"><div style="display:flex;align-items:center;font-size:13px;padding:6px 0;border-bottom:1px solid var(--color-divider)"><span>{{ p.k }}</span><span style="margin-left:auto;font-weight:700">{{ p.v }}</span></div></sc-for>
+    </div>
+    <div style="background:var(--color-neutral-100);border-radius:30px;padding:22px;display:flex;flex-direction:column;gap:12px">
+      <div style="font-size:16px;font-weight:700">注册与邀请</div>
+      <div style="display:flex;align-items:center;font-size:13px;padding:6px 0;border-bottom:1px solid var(--color-divider)"><span>新用户注册赠送</span><span style="margin-left:auto;font-weight:700">100 积分 · 仅一次</span><span style="margin-left:8px;font-size:11px;padding:2px 8px;border-radius:999px;background:var(--color-neutral-300)">PRD 锁定</span></div>
+      <sc-for list="{{ invite }}" as="p" hint-placeholder-count="4"><div style="display:flex;align-items:center;font-size:13px;padding:6px 0;border-bottom:1px solid var(--color-divider)"><span>{{ p.k }}</span><span style="margin-left:auto;font-weight:700">{{ p.v }}</span></div></sc-for>
+    </div>
+    <div style="background:var(--color-neutral-100);border-radius:30px;padding:22px;display:flex;flex-direction:column;gap:12px">
+      <div style="font-size:16px;font-weight:700">用户等级</div>
+      <sc-for list="{{ levels }}" as="p" hint-placeholder-count="3"><div style="display:flex;align-items:center;gap:10px;font-size:13px;padding:6px 0;border-bottom:1px solid var(--color-divider)"><span style="font-weight:700;width:80px">{{ p.k }}</span><span style="flex:1;color:var(--color-neutral-800)">{{ p.v }}</span><span style="font-size:11px;color:var(--color-neutral-700)">权益：未配置</span></div></sc-for>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ pFeedback }}" hint-placeholder-val="{{ false }}">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px;align-items:start">
+    <div style="background:var(--color-neutral-100);border-radius:30px;padding:10px 20px 18px;overflow-x:auto">
+      <table style="width:100%;border-collapse:collapse;font-size:13px;min-width:560px">
+        <thead><tr><th style="text-align:left;font-size:11px;color:var(--color-neutral-700);font-weight:400;padding:12px 8px;border-bottom:1px solid var(--color-divider)">类别</th><th style="text-align:left;font-size:11px;color:var(--color-neutral-700);font-weight:400;padding:12px 8px;border-bottom:1px solid var(--color-divider)">内容</th><th style="text-align:left;font-size:11px;color:var(--color-neutral-700);font-weight:400;padding:12px 8px;border-bottom:1px solid var(--color-divider)">关联</th><th style="text-align:left;font-size:11px;color:var(--color-neutral-700);font-weight:400;padding:12px 8px;border-bottom:1px solid var(--color-divider)">状态</th></tr></thead>
+        <tbody><sc-for list="{{ fbs }}" as="f" hint-placeholder-count="5"><tr onClick="{{ f.go }}" style="cursor:pointer;background:{{ f.rowBg }}"><td style="padding:11px 8px;border-bottom:1px solid var(--color-divider)">{{ f.cat }}</td><td style="padding:11px 8px;border-bottom:1px solid var(--color-divider)">{{ f.text }}</td><td style="padding:11px 8px;border-bottom:1px solid var(--color-divider);color:var(--color-neutral-700)">{{ f.ref }}</td><td style="padding:11px 8px;border-bottom:1px solid var(--color-divider)"><span style="font-size:11px;padding:3px 10px;border-radius:999px;background:{{ f.sbg }};color:{{ f.sfg }}">{{ f.status }}</span></td></tr></sc-for></tbody>
+      </table>
+    </div>
+    <div style="background:var(--color-neutral-100);border-radius:30px;padding:22px;display:flex;flex-direction:column;gap:12px">
+      <span style="font-size:12px;color:var(--color-neutral-700)">{{ fb.cat }} · {{ fb.ref }} · {{ fb.time }}</span>
+      <span style="font-size:15px;font-weight:700;line-height:1.5">{{ fb.text }}</span>
+      <span style="font-size:12px;color:var(--color-neutral-700)">用户照片默认不展示；如需质量检查，按权限申请并记录操作。</span>
+      <textarea value="{{ reply }}" onChange="{{ setReply }}" placeholder="回复用户" style="min-height:90px;border-radius:20px;border:1px solid var(--color-divider);background:var(--color-bg);padding:12px 14px;font-size:13px;resize:vertical;outline:none;color:var(--color-text)"></textarea>
+      <div style="display:flex;gap:8px"><button onClick="{{ sendReply }}" style="border:none;cursor:pointer;background:var(--color-accent-600);color:var(--color-neutral-100);border-radius:999px;padding:10px 20px;font-size:14px;font-weight:700">回复并标记已处理</button><button onClick="{{ markProc }}" style="border:1px solid var(--color-divider);background:transparent;cursor:pointer;border-radius:999px;padding:10px 16px;font-size:13px">处理中</button></div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ pAccess }}" hint-placeholder-val="{{ false }}">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:18px;align-items:start">
+    <div style="background:var(--color-neutral-100);border-radius:30px;padding:10px 20px 18px;overflow-x:auto">
+      <table style="width:100%;border-collapse:collapse;font-size:13px;min-width:420px">
+        <thead><tr><th style="text-align:left;font-size:11px;color:var(--color-neutral-700);font-weight:400;padding:12px 8px;border-bottom:1px solid var(--color-divider)">角色</th><th style="text-align:left;font-size:11px;color:var(--color-neutral-700);font-weight:400;padding:12px 8px;border-bottom:1px solid var(--color-divider)">成员</th><th style="text-align:left;font-size:11px;color:var(--color-neutral-700);font-weight:400;padding:12px 8px;border-bottom:1px solid var(--color-divider)">权限</th></tr></thead>
+        <tbody><sc-for list="{{ roles }}" as="r" hint-placeholder-count="4"><tr><td style="padding:11px 8px;border-bottom:1px solid var(--color-divider);font-weight:700">{{ r.k }}</td><td style="padding:11px 8px;border-bottom:1px solid var(--color-divider)">{{ r.m }}</td><td style="padding:11px 8px;border-bottom:1px solid var(--color-divider);color:var(--color-neutral-800)">{{ r.p }}</td></tr></sc-for></tbody>
+      </table>
+    </div>
+    <div style="background:var(--color-neutral-100);border-radius:30px;padding:22px;display:flex;flex-direction:column;gap:4px">
+      <div style="font-size:16px;font-weight:700;margin-bottom:8px">审计日志</div>
+      <sc-for list="{{ audit }}" as="a" hint-placeholder-count="5"><div style="display:flex;gap:12px;font-size:13px;padding:9px 0;border-bottom:1px solid var(--color-divider)"><span style="width:92px;flex:none;color:var(--color-neutral-700)">{{ a.t }}</span><span style="width:60px;flex:none;font-weight:700">{{ a.who }}</span><span>{{ a.what }}</span></div></sc-for>
+    </div>
+  </div>
+</sc-if>
+  </main>
+</div>
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}"><div style="position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--color-text);color:var(--color-neutral-100);border-radius:999px;padding:11px 20px;font-size:13px;box-shadow:var(--shadow-md);font-family:Figtree,'Noto Sans SC',sans-serif">{{ toast }}</div></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.stages = [
+      { id: 'pilot', label: '试产', total: 24, counts: [12, 6, 6] },
+      { id: 'beta', label: '小范围上线', total: 60, counts: [30, 15, 15] },
+      { id: 'launch', label: '正式首发', total: 120, counts: [60, 30, 30] },
+      { id: 'expand', label: '后续扩展', total: 180, counts: [90, 45, 45] }
+    ];
+    this.catalog = [
+      ['modern', 'portrait', '现代写真', [4,9,18,27], '清新自然、校园毕业、法式复古、都市通勤、生日纪念、电影街拍，各 3 套', ['经典学士服','青春校园纪实','清新自然系','法式复古系','森林日记','湖畔晨光','毕业礼堂','法式咖啡馆','复古书店','都市通勤','窗边职场','城市漫步','生日花束','烛光纪念','生日丝绒','雨夜街拍','夕阳天台','黑白电影']],
+      ['ancient', 'portrait', '古装写真', [3,8,16,24], '汉风、唐风、宋风、明风，各 4 套；具体朝代与身份需核对服饰依据', ['汉风·庭院曲裾','唐风·花间春宴','宋风·茶院雅集','明风·园林花影','汉风·竹简书斋','汉风·灯下长袖','汉风·山间行旅','唐风·宫灯夜色','唐风·牡丹小院','唐风·乐舞长廊','宋风·雨巷撑伞','宋风·窗边读书','宋风·临水听琴','明风·雪中披风','明风·花窗团扇','明风·庭院立像']],
+      ['ethnic', 'portrait', '民族服饰写真', [2,6,12,18], '苗族、藏族、蒙古族、维吾尔族、傣族、彝族，各 2 套；逐套记录服饰来源', ['苗族·银饰盛装','藏族·高原暖阳','蒙古族·草原长风','维吾尔族·庭院花影','傣族·水畔花语','彝族·节庆盛装','苗族·村寨晨光','藏族·山间行旅','蒙古族·毡房光影','维吾尔族·花帽街景','傣族·竹楼晴日','彝族·山野立像']],
+      ['bridal', 'portrait', '单人婚纱写真', [1,4,8,12], '森系、室内光影、海边、简约棚拍，各 2 套', ['森系白纱','林间长头纱','窗边缎面','室内光影','海边晨曦','海岸落日','简约白棚','黑白婚纱']],
+      ['wuxia', 'portrait', '武侠写真', [1,2,4,6], '江湖侠客、东方剑影，各 2 套', ['竹林侠影','大漠行旅','雨夜剑影','山间白衣']],
+      ['id', 'portrait', '证件／职业头像', [1,1,2,3], '标准证件照、商务职业头像；背景与尺寸作为规格选项', ['标准证件照','商务职业头像']],
+      ['daily', 'makeup', '日常清透', [2,3,6,9], '轻薄底妆与低饱和配色，保留真实皮肤纹理', ['奶杏伪素颜','中性大地妆','清透奶茶妆','杏桃好气色','柔雾裸粉妆','自然雀斑妆']],
+      ['work', 'makeup', '通勤质感', [1,3,6,9], '干净眉眼、适度轮廓；区分冷暖与唇部质地', ['灰粉豆沙通勤','冷棕清透妆','暖棕质感妆','柔雾玫瑰妆','知性红茶妆','极简裸棕妆']],
+      ['date', 'makeup', '社交约会', [1,3,6,9], '眼、颊、唇重点明确，避免仅换名字', ['蜜桃元气妆','玫瑰约会妆','杏橘日落妆','樱粉轻甜妆','莓果微醺妆','法式慵懒妆']],
+      ['formal', 'makeup', '正式场合', [1,3,6,9], '丝绒、缎光与细腻层次，配套可操作教程', ['优雅金棕晚宴','复古红唇妆','香槟缎光妆','冷玫瑰晚宴','东方红茶妆','深棕烟熏妆']],
+      ['trend', 'makeup', '潮流个性', [1,3,6,9], '在眉眼线条、色彩与质感上建立差异', ['冷感银灰妆','橘棕雀斑妆','莓紫眼尾妆','蓝调细眼线','金属微光妆','复古猫眼妆']],
+      ['short', 'hair', '短发', [1,3,6,9], '精灵短发、波波头、短层次；发色作为变体', ['轻盈波波头','耳上精灵短发','法式短卷发','利落短直发','蓬松短层次','复古短卷波波']],
+      ['shoulder', 'hair', '齐肩发', [2,4,8,12], '内扣、外翻、直发与中卷，搭配不同刘海', ['八字刘海齐肩内扣','法式齐肩中卷','齐肩外翻发','空气刘海齐肩直发','侧分齐肩卷','轻层次齐肩发','齐刘海波波头','自然齐肩微卷']],
+      ['collar', 'hair', '锁骨发', [1,4,8,12], '层次锁骨、S 弯、大弯与自然直发', ['层次锁骨发','八字刘海锁骨大弯','法式锁骨卷','锁骨直发','锁骨外翘发','轻刘海锁骨微卷','侧分锁骨S弯','蓬松锁骨小卷']],
+      ['long', 'hair', '长发', [2,4,8,12], '长直、波浪、层次及扎发；长度、刘海、卷度交叉筛选', ['自然长直发','松弛感大波浪','法式长卷发','高层次长发','空气刘海长发','侧分长卷发','低马尾造型','慵懒半扎发']]
+    ].map(([id,type,label,targets,note,names]) => ({ id, type, label, targets, note, names }));
+    const mkItems = (names, fails) => names.map((n, i) => fails[i] ? { name: n, status: 'fail', reason: fails[i], cost: 1.2 } : { name: n, status: 'ok', cost: 1.55 });
+    this.state = {
+      page: 'plan', stage: 'pilot', planType: 'portrait', planUnit: '1.00', toast: '',
+      g: { type: 'makeup', theme: '日常清透', scene: '日常 / 通勤', req: '保留本人五官结构；效果图、色板和教程保持一致', blueprint: '底妆：轻薄，保留皮肤纹理\n眉眼：自然眉，大地色眼影，细眼线\n腮红：低饱和裸杏，颧骨轻扫\n唇妆：低饱和奶茶，薄涂\n教程：用品、颜色、落点、范围、动作与用量', n: 6, styles: ['自然'], outputs: 1, budget: '42', planKey: '' },
+      batches: [
+        { id: 'B-1014-02', title: '妆容 · 秋冬氛围', budget: '¥20', items: mkItems(['秋日枫叶妆', '酒红微醺妆', '奶茶焦糖妆', '雾面玫瑰妆', '暖棕烟熏妆', '冬日暖阳妆', '可可丝绒妆', '肉桂蜜糖妆'], { 3: '图文不一致：效果图为冷调', 6: '参考图出现多人' }) },
+        { id: 'B-1013-01', title: '写真 · 民国旗袍', budget: '¥40', items: mkItems(['海派旗袍', '书香旗袍', '霓虹旗袍', '雨巷旗袍'], {}) }
+      ],
+      drafts: [
+        { id: 'd1', name: '秋日枫叶妆', type: '妆容', sub: '约会', ver: 'v1', batch: 'B-1014-02', status: '待审核', cost: '¥1.55', pts: '20', desc: '枫叶橘棕眼影，暖调腮红，砖红唇釉，秋季氛围。', tags: ['秋冬', '暖调', '氛围感'], trial: null, checks: [false, false, false], params: [['眼影', '橘棕 + 深咖'], ['腮红', '暖杏色 · 颧骨斜扫'], ['唇妆', '砖红唇釉'], ['底妆', '奶油肌，半哑光']], steps: ['底妆：粉底液薄涂，T区定妆', '眼影：橘棕铺底，深咖加深眼尾', '腮红：暖杏色由颧骨斜扫', '唇妆：砖红唇釉点涂晕开'] },
+        { id: 'd2', name: '酒红微醺妆', type: '妆容', sub: '晚宴', ver: 'v2', batch: 'B-1014-02', status: '试生成失败', cost: '¥3.10', pts: '25', desc: '酒红眼影与微醺腮红，适合晚间场合。', tags: ['晚宴', '酒红'], trial: [[1, 1, 0], [1, 0, 0], [1, 1, 1]], checks: [true, true, false], params: [['眼影', '酒红 + 玫瑰金'], ['腮红', '眼下微醺'], ['唇妆', '酒红丝绒']], steps: ['底妆：哑光粉底', '眼影：酒红晕染至眼窝', '腮红：眼下横扫', '唇妆：酒红丝绒唇'] },
+        { id: 'd3', name: '海派旗袍', type: '写真', sub: '古装', ver: 'v1', batch: 'B-1013-01', status: '已通过', cost: '¥2.40', pts: '40', desc: '老上海弄堂与旗袍，暖黄胶片色调，单人。', tags: ['民国', '胶片'], trial: [[1, 1, 1], [1, 1, 1], [1, 1, 1]], checks: [true, true, true], params: [['服装', '短袖改良旗袍'], ['场景', '石库门弄堂'], ['画幅', '3:4 · 1张'], ['人数', '单人']], steps: ['（写真模板无用户步骤）'] },
+        { id: 'd4', name: '奶茶焦糖妆', type: '妆容', sub: '日常', ver: 'v1', batch: 'B-1014-02', status: '草稿', cost: '¥1.55', pts: '20', desc: '奶茶色系眼影，焦糖唇，温柔日常。', tags: ['日常', '奶茶色'], trial: null, checks: [false, false, false], params: [['眼影', '奶茶棕'], ['唇妆', '焦糖色']], steps: ['底妆', '眼影', '腮红', '唇妆'] }
+      ],
+      sel: 'd1', df: '全部',
+      lib: [
+        { name: '韩系空气刘海长发', type: '发型', ver: 'v3', pts: '20', uses: 1284, rate: 96, favs: 412, on: true },
+        { name: '蜜桃元气妆', type: '妆容', ver: 'v2', pts: '20', uses: 2210, rate: 97, favs: 830, on: true },
+        { name: '冷调通勤妆', type: '妆容', ver: 'v1', pts: '20', uses: 980, rate: 95, favs: 301, on: true },
+        { name: '复古红唇妆', type: '妆容', ver: 'v2', pts: '25', uses: 420, rate: 89, favs: 156, on: true },
+        { name: '竹林侠影', type: '写真', ver: 'v1', pts: '40', uses: 640, rate: 71, favs: 220, on: true },
+        { name: '蓝底一寸证件照', type: '写真', ver: 'v4', pts: '15', uses: 3102, rate: 99, favs: 95, on: true },
+        { name: '樱花粉晕妆', type: '妆容', ver: 'v1', pts: '20', uses: 210, rate: 82, favs: 64, on: false }
+      ],
+      issues: [
+        { n: '黑眼圈修饰', mode: '素颜 · 针对问题', d: '遮瑕与视觉修饰方案，不诊断病因。', pts: 10, on: true },
+        { n: '底妆方案', mode: '素颜 · 针对问题', d: '底妆准备与上妆方法，不断言照片中不存在的底妆问题。', pts: 10, on: true },
+        { n: '妆后点评', mode: '妆后点评', d: '做得好的地方与按优先级排序的可改进项。', pts: 10, on: true },
+        { n: '眉形修饰', mode: '素颜 · 针对问题', d: '根据眉骨与眼型给出眉形与画法建议。', pts: 10, on: false }
+      ],
+      packs: [{ pts: 60, price: '6' }, { pts: 200, price: '18' }, { pts: 500, price: '40' }, { pts: 1200, price: '84' }],
+      fbs: [
+        { cat: '生成效果', text: '复古红唇妆的眼线和效果图方向不一样', ref: '任务 T-88213 · 复古红唇妆 v2', status: '待处理', time: '10-14 10:22' },
+        { cat: '积分或支付', text: '付款成功了但积分过了几分钟才到', ref: '订单 XM2026101309', status: '处理中', time: '10-13 22:10' },
+        { cat: '报告或步骤', text: '三庭显示无法测量，怎么补拍？', ref: '任务 T-88102 · 整体诊断', status: '已回复', time: '10-13 18:40' },
+        { cat: '功能建议', text: '希望增加男友视角的写真模板', ref: '—', status: '待处理', time: '10-12 09:15' },
+        { cat: '生成效果', text: '竹林侠影生成失败了，希望能再试一次', ref: '任务 T-87990 · 竹林侠影 v1', status: '已回复', time: '10-13 21:55' }
+      ],
+      fsel: 0, reply: ''
+    };
+  }
+  componentDidMount() { this.timer = setInterval(() => this.tick(), 900); }
+  componentWillUnmount() { clearInterval(this.timer); clearTimeout(this.tt); }
+  refs(type) { return type === 'portrait' ? 4 : type === 'hair' ? 3 : 1; }
+  loadPlan(row) {
+    const stageIndex = this.stages.findIndex(x => x.id === this.state.stage);
+    const reserved = new Set(this.state.batches.filter(b => b.planKey === row.id).flatMap(b => b.items.map(x => x.name)));
+    const quota = row.targets[stageIndex];
+    const names = Array.from({ length: quota }, (_, i) => row.names[i] || row.label + '·扩展选题 ' + (i + 1)).filter(n => !reserved.has(n));
+    if (!names.length) { this.toast('本阶段选题已进入生产，请查看批次、草稿或审核结果'); return; }
+    const n = Math.min(20, names.length);
+    const defaults = {
+      portrait: '服装：按选题确认款式、材质与配饰\n妆发：与服装风格统一\n场景与光线：每镜头分别定义\n镜头：环境全身、半身、面部近景、动态或坐姿\n画幅：3:4；单人；保持本人辨识度',
+      makeup: '底妆：定义遮盖度与妆面质地\n眉眼：定义眉形、眼影配色、眼线方向与范围\n腮红修容：定义颜色、位置与强度\n唇妆：定义色系、边界与质地\n色板：4—6 色；教程包含用品、位置、动作、用量',
+      hair: '长度：' + row.label + '\n刘海：定义长度、厚薄与分缝\n卷度与层次：逐套定义卷径、起卷点与层次\n发色：作为变体，不增加模板套数\n教程：区分日常造型、剪发、烫染；说明工具与打理难度'
+    };
+    const g = { type: row.type, theme: row.label, scene: row.type === 'portrait' ? '按选题分镜配置' : '日常 / 按模板场景', req: row.note, blueprint: defaults[row.type], styles: [], n, outputs: 1, planKey: row.id, names, budget: String(n * (this.refs(row.type) + 6) * Number(this.state.planUnit || 1)) };
+    this.setState({ page: 'gen', g });
+  }
+  tick() {
+    let ch = false;
+    const newDrafts = [];
+    const batches = this.state.batches.map(b => {
+      const i = b.items.findIndex(x => x.status === 'run'); const q = b.items.findIndex(x => x.status === 'queue');
+      if (i < 0 && q < 0) return b; ch = true;
+      const items = b.items.map((x, k) => {
+        if (k === i) {
+          const ok = x.retry || !x.willFail;
+          const cost = (x.cost || 0) + (b.config ? this.refs(b.config.type) * b.unit : 1.55);
+          if (ok && b.config) {
+            const id = b.id + '-' + k;
+            if (!this.state.drafts.some(d => d.id === id)) {
+              const g = b.config;
+              const params = g.blueprint.split('\n').filter(Boolean).map(line => { const p = line.indexOf('：'); return p < 0 ? ['方案', line] : [line.slice(0,p),line.slice(p+1)]; });
+              newDrafts.push({ id, name: x.name, type: { hair: '发型', makeup: '妆容', portrait: '写真' }[g.type], sub: g.theme, planKey: g.planKey, ver: 'v1', batch: b.id, status: '草稿', cost: '¥' + cost.toFixed(2), pts: g.type === 'portrait' ? '40' : '20', desc: g.req, tags: [...g.styles, g.theme], trial: null, hardIssue: false, checks: [false,false,false], params: [...params, ['参考素材', this.refs(g.type) + ' 张原图 / 套'], ['用户交付', g.outputs + ' 张' + (g.type === 'portrait' ? '' : '效果图 + 步骤')]], steps: g.type === 'portrait' ? ['写真不提供用户操作教程；按分镜方案生成。'] : ['演示步骤草稿：由结构化方案派生，待专业审核补全用品、位置、动作与用量。'] });
+            }
+          }
+          return { ...x, status: ok ? 'ok' : 'fail', cost, reason: ok ? '' : x.willFail };
+        }
+        if (i < 0 && k === q) return { ...x, status: 'run' };
+        return x;
+      });
+      return { ...b, items };
+    });
+    if (ch) this.setState(st => ({ batches, drafts: [...newDrafts, ...st.drafts] }));
+  }
+  toast(m) { clearTimeout(this.tt); this.setState({ toast: m }); this.tt = setTimeout(() => this.setState({ toast: '' }), 2200); }
+  upDraft(fn) { this.setState(s => ({ drafts: s.drafts.map(d => d.id === s.sel ? fn(d) : d) })); }
+  editDraft(fn) { this.upDraft(d => ({ ...fn(d), ver: d.status === '已发布' ? 'v' + (parseInt(d.ver.slice(1)) + 1) : d.ver, trial: null, hardIssue: false, checks: [false,false,false], status: '草稿' })); }
+
+  renderVals() {
+    const s = this.state; const chip = a => ({ bg: a ? 'var(--color-text)' : 'var(--color-neutral-200)', fg: a ? 'var(--color-neutral-100)' : 'var(--color-text)' });
+    const PAGES = [['overview', '概览', 'Overview', '今日运营数据与待处理事项。'], ['plan', '模板生产计划', 'Production', '阶段目标、分类配比、素材标准与预算估算，按选题创建生成批次。'], ['gen', '模板生成', 'Generate', '配置参数后批量演示发型、妆容、写真模板生产，成功项进入草稿库。'], ['review', '草稿与审核', 'Review', '编辑候选、用不同测试人物试生成，完成教学与素材检查后发布。'], ['library', '模板库', 'Library', '已发布模板的使用、成功率与收藏；调整积分或下架。'], ['color', '色彩体系', 'Color System', '韩式个人色彩统一分类体系、标签与色板版本。'], ['issues', '诊断问题', 'Q&A Topics', '问题诊断的模式与问题列表。'], ['biz', '业务配置', 'Business', '任务积分、阶梯积分包、注册与邀请奖励、等级规则；用户端同步显示有效配置。'], ['feedback', '反馈处理', 'Feedback', '按类别、任务和模板查看反馈，记录处理状态与回复。'], ['access', '权限与审计', 'Access', '管理账号与角色；发布与价格变更均有记录。普通用户无法访问后台。']];
+    const pg = PAGES.find(p => p[0] === s.page);
+    const ST = { '待审核': ['var(--color-accent-2-200)', 'var(--color-accent-2-900)'], '试生成失败': ['var(--color-accent-200)', 'var(--color-accent-800)'], '已通过': ['var(--color-accent-2-600)', 'var(--color-neutral-100)'], '草稿': ['var(--color-neutral-300)', 'var(--color-neutral-900)'], '已发布': ['var(--color-accent-2-600)', 'var(--color-neutral-100)'] };
+    const g = s.g; const tName = { hair: '发型', makeup: '妆容', portrait: '写真' };
+    const stageIndex = this.stages.findIndex(x => x.id === s.stage), stage = this.stages[stageIndex];
+    const planAssets = stage.counts[0] * 4 + stage.counts[1] + stage.counts[2] * 3;
+    const unit = Number(s.planUnit), unitValid = Number.isFinite(unit) && unit > 0;
+    const genRefCount = g.n * this.refs(g.type);
+    const genEstimate = unitValid ? (genRefCount + g.n * 6) * unit : null;
+
+    const batches = s.batches.map(b => {
+      const c = k => b.items.filter(x => x.status === k).length; const n = b.items.length; const cost = b.items.reduce((a, x) => a + (x.cost || 0), 0);
+      return { ...b, ok: c('ok'), fail: c('fail'), run: c('run'), queue: c('queue'), okPct: c('ok') / n * 100 + '%', failPct: c('fail') / n * 100 + '%', runPct: c('run') / n * 100 + '%', costText: '¥' + cost.toFixed(2), hasFail: c('fail') > 0 && c('run') === 0 && c('queue') === 0, allDone: c('run') === 0 && c('queue') === 0 && c('ok') > 0,
+        volumeNote: b.config ? b.items.length + ' 套 · 参考原图 ' + b.items.length * this.refs(b.config.type) + ' 张 · 每套验证 6 人 · 用户每次交付 ' + b.config.outputs + ' 张' : '历史演示批次 · 未纳入本次生产计划',
+        review: () => { const first = this.state.drafts.find(d => d.batch === b.id); this.setState({ page: 'review', df: '全部', sel: first ? first.id : this.state.sel }); },
+        items: b.items.map(x => ({ name: x.name, st: x.status === 'ok' ? '成功' : x.status === 'fail' ? '失败 · ' + x.reason : x.status === 'run' ? '生成中…' : '排队', bg: x.status === 'ok' ? 'var(--color-accent-2-100)' : x.status === 'fail' ? 'var(--color-accent-100)' : x.status === 'run' ? 'var(--color-accent-2-200)' : 'var(--color-neutral-200)' })),
+        recover: () => {
+          const current = this.state.batches.find(x => x.id === b.id);
+          const failed = current.items.filter(i => i.status === 'fail');
+          if (!failed.length || current.items.some(i => i.status === 'run' || i.status === 'queue')) return;
+          if (failed.some(i => (i.retries || 0) >= 2)) { this.toast('已达到最多 2 次恢复，请调整方案后新建批次'); return; }
+          if (current.config && current.items.reduce((a,x) => a + (x.cost || 0),0) + failed.length * this.refs(current.config.type) * current.unit > Number(current.budget.slice(1))) { this.toast('剩余批次预算不足，无法恢复'); return; }
+          this.setState(st => ({ batches: st.batches.map(x => x.id === b.id ? { ...x, items: x.items.map(i => i.status === 'fail' ? { ...i, status: 'queue', retry: true, retries: (i.retries || 0) + 1 } : i) } : x) })); this.toast('仅恢复失败项，成功项不重复生成；最多恢复 2 次');
+        } };
+    });
+
+    const dl = s.drafts.filter(d => s.df === '全部' || d.status === s.df);
+    const d = s.drafts.find(x => x.id === s.sel) || s.drafts[0];
+    let cur = {};
+    if (d) {
+      const who = ['测试人物 A · 圆形轮廓 · 中性光', '测试人物 B · 长形轮廓 · 中性光', '测试人物 C · 方形轮廓 · 中性光', '测试人物 D · 较深肤色 · 中性光', '测试人物 E · 较浅肤色 · 中性光', '测试人物 F · 不同眼型与原始发型 · 中性光'];
+      const passed = (d.trial || []).filter(r => r.every(Boolean)).length;
+      const trialPass = d.trial && d.trial.length === 6 && passed >= 5 && d.trial.every(r => r[2]) && !d.hardIssue; const checksPass = d.checks.every(Boolean);
+      const checkL = d.type === '写真' ? ['内容与安全检查', '素材使用权确认', '输出规格核对（单人 · 画幅 · 张数）'] : ['教学内容检查（专业化妆师 / 发型师）', '内容与安全检查', '素材使用权确认'];
+      cur = { ...d, slot: 'draft-' + d.id, sbg: (ST[d.status] || ST['草稿'])[0], sfg: (ST[d.status] || ST['草稿'])[1], tags: d.tags.map(t => ({ t })), params: d.params.map(p => ({ k: p[0], v: p[1] })), steps: d.steps.map((t, i) => ({ t, i: i + 1 })),
+        trialSummary: d.hardIssue ? '存在换脸／畸形等严重异常，修正后重新验证。' : '已验证 ' + (d.trial || []).length + ' / 6 人，整体通过 ' + passed + ' 人。发布要求：6 人完成、至少 5 人通过，且无换脸、严重畸形、图文或教程冲突。',
+        trials: (d.trial || []).map((r, i) => ({ who: who[i], a: r[0] ? '通过' : '未通过', b: r[1] ? '通过' : '未通过', c: r[2] ? '通过' : '未通过', c1: r[0] ? 'var(--color-accent-2-700)' : 'var(--color-accent-700)', c2: r[1] ? 'var(--color-accent-2-700)' : 'var(--color-accent-700)', c3: r[2] ? 'var(--color-accent-2-700)' : 'var(--color-accent-700)' })), noTrial: !d.trial,
+        checks: checkL.map((l, i) => ({ l, bg: d.checks[i] ? 'var(--color-accent-2-600)' : 'transparent', mark: d.checks[i] ? '✓' : '', go: () => this.upDraft(x => ({ ...x, checks: x.checks.map((v, k) => k === i ? !v : v) })) })),
+        canPublish: !!trialPass && checksPass && d.status !== '已发布', cannotPublish: !(trialPass && checksPass) || d.status === '已发布',
+        blockReason: d.status === '已发布' ? '已发布' : !d.trial ? '需先完成 6 人试生成' : !trialPass ? '未达到 6 人验证与质量要求，请修正后复测' : '请完成全部发布前检查' };
+    }
+
+    const fb = s.fbs[s.fsel] || {};
+    const prices = s.packs.map(p => parseFloat(p.price) / p.pts);
+    const bad = prices.map((u, i) => i > 0 && !(u < prices[i - 1]));
+
+    return {
+      nav: PAGES.map(p => ({ l: p[1], en: p[2], ...(s.page === p[0] ? { bg: 'var(--color-text)', fg: 'var(--color-neutral-100)' } : { bg: 'transparent', fg: 'var(--color-text)' }), go: () => this.setState({ page: p[0] }) })),
+      pageTitle: pg[1], pageEn: pg[2], pageDesc: pg[3],
+      pPlan: s.page === 'plan', goPlan: () => this.setState({ page: 'plan' }),
+      planTotal: stage.total, planStageLabel: stage.label, planAssets, planTrials: stage.total * 6, planImages: planAssets + stage.total * 6,
+      planUnit: s.planUnit, setPlanUnit: e => this.setState({ planUnit: e.target.value }), planEstimate: unitValid ? '¥' + ((planAssets + stage.total * 6) * unit).toFixed(2) : '请输入有效的正数单价',
+      planStages: this.stages.map(x => ({ l: x.label + ' ' + x.total + ' 套', bg: x.id === s.stage ? 'var(--color-accent-2-300)' : 'transparent', fg: x.id === s.stage ? 'var(--color-text)' : 'var(--color-neutral-100)', go: () => this.setState({ stage: x.id }) })),
+      planMetrics: [{ l: '写真', v: stage.counts[0] + ' 套', note: '6 个类别 · 每套 4 张参考图' }, { l: '妆容', v: stage.counts[1] + ' 套', note: '5 类场景 · 1 张主图 + 局部裁切' }, { l: '发型', v: stage.counts[2] + ' 套', note: '4 类长度 · 正面 / 侧面 / 背面' }, { l: '参考素材总量', v: planAssets + ' 张', note: '原始参考图，不含裁切与缩略图' }],
+      planTypes: ['portrait','makeup','hair'].map(k => ({ l: tName[k], ...chip(s.planType === k), go: () => this.setState({ planType: k }) })),
+      planRows: this.catalog.filter(r => r.type === s.planType).map(r => {
+        const relatedDrafts = s.drafts.filter(d => d.planKey === r.id);
+        const published = s.lib.filter(d => d.planKey === r.id && d.on).length;
+        const drafts = relatedDrafts.filter(d => d.status !== '已发布').length;
+        const active = s.batches.filter(b => b.planKey === r.id).reduce((n,b) => n + b.items.filter(x => x.status !== 'ok').length,0);
+        const target = r.targets[stageIndex];
+        const reserved = new Set(s.batches.filter(b => b.planKey === r.id).flatMap(b => b.items.map(x => x.name))).size;
+        return { ...r, target, published, drafts, active, refs: this.refs(r.type), assets: target * this.refs(r.type), action: reserved >= target ? '查看生产批次' : '载入生成配置', go: () => reserved >= target ? this.setState({ page: 'gen' }) : this.loadPlan(r) };
+      }),
+      planTypeNote: s.planType === 'portrait' ? '族别不替代具体服饰依据；证件照按用途配置尺寸与背景，不承诺受理方必然接受。' : s.planType === 'makeup' ? '同一份结构化方案驱动效果图、眼颊唇局部、色板与教程。肤色和妆效浓淡适配不增加套数。' : '长度、卷度、刘海、风格、打理难度是交叉筛选标签；多角度必须对应同一造型。',
+      assetStandards: [
+        { title: '写真 · 一组主题', count: '4 张原图 / 套', body: '环境全身、半身、面部近景、动态或坐姿。服装、妆发、场景、光线与逐镜头方案完整。', rule: '四宫格封面由单图合成；用户默认选 1 个镜头，整套 4 张单独配置。' },
+        { title: '妆容 · 一套方案', count: '1 张主图 + 3 张局部裁切', body: '眼妆、眼颊、唇妆直接裁切主图。配套 4—6 色色板、分步教程、用品类型、难度与时间。', rule: '保留面部结构、发型、服装与背景；教程标注落点、动作与用量。' },
+        { title: '发型 · 一组参数', count: '3 张原图 / 套', body: '正面、侧面、背面。记录长度、刘海、卷度、层次与发色，逐视角核对造型一致性。', rule: '保留本人五官与妆容；区分日常造型与需要剪发、烫染的部分。' }
+      ],
+      productionSteps: [
+        ['选题去重','先确定核心识别点，区分主题与变体。'], ['结构化方案','定义妆发参数、场景和镜头，再派生提示词。'], ['代表图与系列','每题先出 2 张候选，再扩展镜头或视角。'], ['文案与教程','从同一方案生成详情、色板及操作步骤。'], ['6 人验证','检查本人辨识度、复现性与图文一致性。'], ['审核与发布','专业审核、素材来源和规格核对，保留版本。']
+      ].map(([title,body],i) => ({ title, body, n: '0' + (i+1) })),
+      pOverview: s.page === 'overview', pGen: s.page === 'gen', pReview: s.page === 'review', pLibrary: s.page === 'library', pColor: s.page === 'color', pIssues: s.page === 'issues', pBiz: s.page === 'biz', pFeedback: s.page === 'feedback', pAccess: s.page === 'access',
+      kpis: [{ l: '今日用户任务', v: '1,284', n: '完成 1,201 · 失败 38 · 进行中 45' }, { l: '任务成功率', v: '96.9%', n: '失败任务积分已全部返还' }, { l: '今日积分核销', v: '28,460', n: '返还 1,120 · 处理中 2 笔' }, { l: '新注册用户', v: '312', n: '其中邀请注册 74' }],
+      todos: [{ n: s.drafts.filter(x => x.status === '待审核').length, l: '草稿待审核', go: () => this.setState({ page: 'review', df: '待审核' }) }, { n: s.drafts.filter(x => x.status === '试生成失败').length, l: '试生成失败需处理', go: () => this.setState({ page: 'review', df: '试生成失败' }) }, { n: s.fbs.filter(x => x.status === '待处理').length, l: '反馈待处理', go: () => this.setState({ page: 'feedback' }) }, { n: 1, l: '批次存在失败项', go: () => this.setState({ page: 'gen' }) }],
+      genTypes: ['hair', 'makeup', 'portrait'].map(k => ({ l: tName[k], ...chip(g.type === k), go: () => { const row = this.catalog.find(r => r.type === k); this.loadPlan(row); } })),
+      g, setTheme: e => this.setState({ g: { ...g, theme: e.target.value } }), setScene: e => this.setState({ g: { ...g, scene: e.target.value } }), setReq: e => this.setState({ g: { ...g, req: e.target.value } }),
+      setBlueprint: e => this.setState({ g: { ...g, blueprint: e.target.value } }), setGenBudget: e => this.setState({ g: { ...g, budget: e.target.value } }),
+      genSubjects: Array.from({ length: g.n }, (_,i) => ({ name: g.names ? g.names[i] : g.theme + ' #' + (i+1) })),
+      genRefCount, genPlanNote: g.planKey ? '来自阶段计划 · ' + g.theme + '；选题已预填，创建批次后占用对应配额。' : '自定义批次 · 可从生产计划载入分类与选题。',
+      genAssetNote: g.type === 'portrait' ? '每套 4 张参考原图，合成列表封面；逐镜头保持同一人物、服装与风格。' : g.type === 'hair' ? '每套 3 张参考原图：正面、侧面、背面；多视图必须保持发长、分缝与卷度一致。' : '每套 1 张主图，眼妆、眼颊与唇妆裁切自主图；同时生成色板与教程草稿。',
+      outputOptions: (g.type === 'portrait' ? [1,4] : [1]).map(n => ({ l: n + ' 张' + (g.type === 'portrait' ? (n === 1 ? ' · 单镜头' : ' · 整套') : '效果图 + 步骤'), ...chip(g.outputs === n), go: () => this.setState({ g: { ...g, outputs: n } }) })),
+      styleChips: ['自然', '韩系', '法式', '复古', '氛围感', '甜美', '清冷'].map(l => ({ l, ...chip(g.styles.includes(l)), go: () => this.setState({ g: { ...g, styles: g.styles.includes(l) ? g.styles.filter(x => x !== l) : [...g.styles, l] } }) })),
+      genSpec: g.type === 'portrait' ? '单人 · 3:4' : '单人 · 效果图与步骤', genStepsNote: g.type === 'portrait' ? '' : '，并同时生成对应步骤草稿',
+      genVolume: g.n + ' 套 = ' + genRefCount + ' 张参考原图 + ' + g.n * 6 + ' 张验证图；基础估算 ' + (genEstimate === null ? '需填写有效单价' : '¥' + genEstimate.toFixed(2)) + '，含 6 人验证预留，不含候选淘汰与返工。',
+      decN: () => this.setState({ g: { ...g, n: Math.max(1, g.n - 1) } }), incN: () => this.setState({ g: { ...g, n: Math.min(g.names ? g.names.length : 20, 20, g.n + 1) } }),
+      startBatch: () => {
+        const current = this.state.g;
+        const price = Number(this.state.planUnit), budget = Number(current.budget);
+        const estimate = current.n * (this.refs(current.type) + 6) * price;
+        if (!current.theme.trim() || !current.blueprint.trim() || !current.req.trim()) { this.toast('请填写主题、参考要求与结构化方案'); return; }
+        if (!Number.isFinite(price) || price <= 0 || !Number.isFinite(budget) || budget < estimate) { this.toast('单价须为正数，预算须覆盖参考原图与 6 人验证的基础估算'); return; }
+        const names = Array.from({ length: current.n }, (_,i) => current.names ? current.names[i] : current.theme + ' #' + (i+1));
+        if (current.planKey && this.state.batches.some(b => b.planKey === current.planKey && b.items.some(x => names.includes(x.name)))) { this.toast('这些选题已有批次，请从生产计划载入剩余选题'); return; }
+        const id = 'B-' + Date.now() + '-' + this.state.batches.length;
+        const items = names.map((name,i) => ({ name, status: i === 0 ? 'run' : 'queue', cost: 0, willFail: i === 2 ? '封面与结构化方案不一致（演示）' : null }));
+        this.setState(st => ({ batches: [{ id, title: tName[current.type] + ' · ' + current.theme, planKey: current.planKey, config: { ...current, styles: [...current.styles] }, unit: price, budget: '¥' + budget.toFixed(2), items }, ...st.batches] })); this.toast('已创建演示批次，成功项将进入草稿库');
+      },
+      batches, goReview: () => this.setState({ page: 'review' }),
+      draftFilters: ['全部', '草稿', '待审核', '试生成失败', '已通过', '已发布'].map(l => ({ l, ...chip(s.df === l), go: () => this.setState({ df: l }) })),
+      drafts: dl.map(x => ({ ...x, slot: 'draft-' + x.id, sbg: (ST[x.status] || ST['草稿'])[0], sfg: (ST[x.status] || ST['草稿'])[1], bd: x.id === s.sel ? 'var(--color-accent)' : 'transparent', go: () => this.setState({ sel: x.id }) })),
+      cur, setDraftName: e => { const v = e.target.value; this.editDraft(x => ({ ...x, name: v })); }, setDraftDesc: e => { const v = e.target.value; this.editDraft(x => ({ ...x, desc: v })); }, setDraftPts: e => { const v = e.target.value; this.upDraft(x => ({ ...x, pts: v })); },
+      trialLabel: d && d.trial ? '重新试生成' : '运行试生成',
+      runTrial: () => { if (!d || d.status === '已发布') return; this.upDraft(x => ({ ...x, trial: Array.from({ length: 6 }, () => [1,1,1]), hardIssue: false, status: '待审核' })); this.toast('已模拟 6 位人物验证，请完成专业审核检查'); },
+      trialIssue: () => { if (!d || d.status === '已发布') return; this.upDraft(x => ({ ...x, trial: [[1,0,1], ...Array.from({ length: 5 }, () => [1,1,1])], hardIssue: false, status: '待审核' })); },
+      trialHardIssue: () => { if (!d || d.status === '已发布') return; this.upDraft(x => ({ ...x, hardIssue: true, status: '试生成失败' })); },
+      regen: () => { this.upDraft(x => ({ ...x, ver: 'v' + (parseInt(x.ver.slice(1)) + 1), trial: null, hardIssue: false, checks: [false,false,false], status: '草稿' })); this.toast('演示新版本已创建，需重新试生成与审核'); },
+      delDraft: () => { this.setState(st => { const rest = st.drafts.filter(x => x.id !== st.sel); return { drafts: rest, sel: rest[0] ? rest[0].id : null }; }); this.toast('候选已删除'); },
+      publish: () => {
+        const x = this.state.drafts.find(x => x.id === this.state.sel);
+        if (!x || x.status === '已发布' || x.hardIssue || !x.trial || x.trial.length !== 6 || x.trial.filter(r => r.every(Boolean)).length < 5 || x.trial.some(r => !r[2]) || !x.checks.every(Boolean)) { this.toast('未满足 6 人验证与发布检查，无法发布'); return; }
+        if (!Number.isFinite(Number(x.pts)) || Number(x.pts) <= 0 || !Number.isInteger(Number(x.pts))) { this.toast('请填写有效的正整数积分'); return; }
+        this.upDraft(y => ({ ...y, status: '已发布' })); this.setState(st => ({ lib: [{ id: x.id, planKey: x.planKey, name: x.name, type: x.type, ver: x.ver, pts: x.pts, uses: 0, rate: 0, favs: 0, on: true }, ...st.lib.filter(y => y.id !== x.id)] })); this.toast('已发布到演示模板库，未同步线上环境');
+      },
+      libHead: ['名称', '类型', '版本', '积分', '使用次数', '成功率', '收藏', '状态', '操作'].map(t => ({ t })),
+      lib: s.lib.map((r, i) => ({ ...r, rate: r.uses ? r.rate + '%' : '—', rateC: r.uses && r.rate < 85 ? 'var(--color-accent-700)' : 'var(--color-text)', status: r.on ? '已发布' : '已下架', sbg: r.on ? 'var(--color-accent-2-600)' : 'var(--color-neutral-300)', sfg: r.on ? 'var(--color-neutral-100)' : 'var(--color-neutral-900)', action: r.on ? '下架' : '重新上架',
+        setPts: e => { const v = e.target.value; this.setState(st => ({ lib: st.lib.map((x, k) => k === i ? { ...x, pts: v } : x) })); this.toast('新价格仅作用于新确认页，已提交任务不受影响'); },
+        toggle: () => { this.setState(st => ({ lib: st.lib.map((x, k) => k === i ? { ...x, on: !x.on } : x) })); this.toast(r.on ? '已下架：收藏中显示已下架，禁止新任务' : '已重新上架'); } })),
+      seasons: [
+        ['春季', 'Spring', [['明亮春', ['#ff8a65', '#ffd54f', '#4dd0b1', '#ff6f91', '#7ec8e3']], ['温暖春', ['#f4a261', '#e9c46a', '#a7c957', '#e76f51', '#f6bd60']], ['浅淡春', ['#ffcdb2', '#ffe5b4', '#b5e2c9', '#f8c8dc', '#c3e4f2']]]],
+        ['夏季', 'Summer', [['浅淡夏', ['#dfe7fd', '#f1d4e5', '#cde4e2', '#e8dff5', '#f6e1e1']], ['冷调夏', ['#8fa3b8', '#b39bc8', '#7fb5b5', '#d48ca8', '#6d8bb5']], ['柔和夏', ['#c49aa0', '#a99bbd', '#8fa3b8', '#d4b5b0', '#8a7069']]]],
+        ['秋季', 'Autumn', [['柔和秋', ['#c8a27a', '#a3a380', '#b5838d', '#d6b88f', '#8d8d6e']], ['温暖秋', ['#c06c2b', '#d4a017', '#6b8e23', '#a0522d', '#b8860b']], ['深沉秋', ['#7b3f00', '#556b2f', '#8b0000', '#5c4033', '#996515']]]],
+        ['冬季', 'Winter', [['冷调冬', ['#1e3a8a', '#9d174d', '#0f766e', '#4c1d95', '#e5e7eb']], ['深沉冬', ['#111827', '#7f1d1d', '#14532d', '#312e81', '#4b5563']], ['明亮冬', ['#e11d48', '#2563eb', '#10b981', '#f9fafb', '#a21caf']]]]
+      ].map(([n, en, subs]) => ({ n, en, subs: subs.map(([sn, cs]) => ({ n: sn, c: cs.map(c => ({ c })) })) })),
+      issues: s.issues.map((x, i) => ({ ...x, state: x.on ? '已上线' : '草稿 · 未对用户展示', track: x.on ? 'var(--color-accent-2-600)' : 'var(--color-neutral-400)', knob: x.on ? '23px' : '3px', toggle: () => this.setState(st => ({ issues: st.issues.map((y, k) => k === i ? { ...y, on: !y.on } : y) })) })),
+      packs: s.packs.map((p, i) => ({ ...p, unit: isNaN(prices[i]) ? '—' : '¥' + (prices[i] * 100).toFixed(1) + ' / 100积分', uc: bad[i] ? 'var(--color-accent-700)' : 'var(--color-neutral-800)', bd: bad[i] ? 'var(--color-accent)' : 'var(--color-divider)', set: e => { const v = e.target.value; this.setState(st => ({ packs: st.packs.map((x, k) => k === i ? { ...x, price: v } : x) })); } })),
+      packBad: bad.some(Boolean), packOk: !bad.some(Boolean),
+      prices: [{ k: '整体诊断（完整报告）', v: '30 积分' }, { k: '妆后点评', v: '10 积分' }, { k: '素颜 · 针对问题', v: '10 积分' }, { k: '发型 / 妆容 / 写真', v: '按模板配置' }],
+      invite: [{ k: '邀请者奖励', v: '20 积分' }, { k: '被邀请者奖励', v: '20 积分' }, { k: '每日上限', v: '5 人' }, { k: '累计上限', v: '50 人' }],
+      levels: [{ k: 'Lv.1 新芽', v: '注册即获得' }, { k: 'Lv.2 初妆', v: '累计完成 3 次任务' }, { k: 'Lv.3 妆主', v: '累计完成 20 次任务' }],
+      fbs: s.fbs.map((f, i) => ({ ...f, rowBg: i === s.fsel ? 'var(--color-accent-100)' : 'transparent', sbg: f.status === '待处理' ? 'var(--color-accent-200)' : f.status === '处理中' ? 'var(--color-accent-2-200)' : 'var(--color-neutral-300)', sfg: f.status === '待处理' ? 'var(--color-accent-800)' : f.status === '处理中' ? 'var(--color-accent-2-900)' : 'var(--color-neutral-900)', go: () => this.setState({ fsel: i, reply: '' }) })),
+      fb, reply: s.reply, setReply: e => this.setState({ reply: e.target.value }),
+      sendReply: () => { this.setState(st => ({ fbs: st.fbs.map((f, i) => i === st.fsel ? { ...f, status: '已回复' } : f), reply: '' })); this.toast('已回复，用户端可查看处理结果'); },
+      markProc: () => this.setState(st => ({ fbs: st.fbs.map((f, i) => i === st.fsel ? { ...f, status: '处理中' } : f) })),
+      roles: [{ k: '超级管理员', m: '陈默', p: '全部权限，账号与角色管理' }, { k: '内容运营', m: '林一、周周', p: '生成、编辑、提交审核、查看质量数据' }, { k: '专业审核', m: '化妆师 Amy、发型师 K', p: '教学内容检查、试生成判定' }, { k: '业务运营', m: '吴桐', p: '积分、积分包、邀请、等级配置' }, { k: '客服', m: '小禾', p: '反馈处理；用户结果需申请并记录' }],
+      audit: [{ t: '10-14 11:02', who: '林一', what: '创建批次 B-1014-02（妆容 · 8项）' }, { t: '10-14 10:40', who: 'Amy', what: '酒红微醺妆 v2 试生成判定：未通过' }, { t: '10-13 19:20', who: '吴桐', what: '复古红唇妆 积分 20 → 25' }, { t: '10-13 16:05', who: '周周', what: '下架 樱花粉晕妆 v1（成功率低于阈值）' }, { t: '10-12 09:30', who: '陈默', what: '发布色彩体系 v1.2，v1.1 归档' }],
+      toast: s.toast, hasToast: !!s.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

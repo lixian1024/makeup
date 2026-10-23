@@ -1,0 +1,47 @@
+<import src="../../templates/share-preview.wxml" />
+<template wx:if="{{sharePreview}}" is="share-preview" />
+<block wx:else>
+<view class="page tab-page">
+  <view class="segmented">
+    <button wx:for="{{statuses}}" wx:key="key" class="{{status === item.key ? 'active' : ''}}" data-key="{{item.key}}" bindtap="status">{{item.label}}</button>
+  </view>
+  <scroll-view class="chips" scroll-x enhanced show-scrollbar="{{false}}">
+    <button wx:for="{{types}}" wx:key="key" class="chip {{type === item.key ? 'active' : ''}}" data-key="{{item.key}}" bindtap="type">{{item.label}}</button>
+  </scroll-view>
+  <view wx:if="{{!loggedIn}}" class="empty">
+    <image class="empty-icon" src="/assets/organic/task.svg" />
+    <text class="empty-title">你的风格记录，从第一次开始</text>
+    <text class="muted">登录后查看任务、报告和生成照片</text>
+    <button class="dark-button" bindtap="login">登录 · 注册赠100积分</button>
+  </view>
+  <view wx:elif="{{error}}" class="empty service-empty"><image class="empty-icon" src="/assets/organic/task.svg"/><text class="empty-title">你的尝试，会留在这里</text><text class="muted">任务服务暂不可用，可稍后回来查看</text><button class="secondary" bindtap="load">重新加载</button></view>
+  <view wx:elif="{{loading}}" class="empty">正在读取任务…</view>
+  <view wx:elif="{{!items.length}}" class="empty">
+    <image class="empty-icon" src="/assets/organic/leaf.svg" />
+    <text class="empty-title">这里还没有任务</text>
+    <text class="muted">从一张照片，尝试新的自己</text>
+    <button class="secondary" bindtap="home">去首页看看</button>
+  </view>
+  <view class="task-list">
+  <button wx:for="{{items}}" wx:key="id" class="task-card" hover-class="task-card-pressed" data-id="{{item.id}}" bindtap="open">
+    <view class="between">
+      <view class="row">
+        <image class="icon" src="/assets/organic/{{item.icon}}.svg" />
+        <text class="tiny">{{item.typeLabel}}</text>
+      </view>
+      <text class="badge {{item.status}}">{{item.statusText}}</text>
+    </view>
+    <text class="task-title">{{item.title}}</text>
+    <view class="between task-meta">
+      <text class="tiny">{{item.timeText}}</text>
+      <text class="tiny">{{item.pointsText}}</text>
+    </view>
+    <view wx:if="{{item.error}}" class="task-error">
+      <text class="task-error-copy">{{item.error}}</text>
+      <view class="task-error-more"><text>查看原因</text><image src="/assets/organic/chevron.svg" /></view>
+    </view>
+  </button>
+  </view>
+</view>
+
+</block>

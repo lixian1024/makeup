@@ -1,0 +1,120 @@
+<import src="../../templates/share-preview.wxml" />
+<template wx:if="{{sharePreview}}" is="share-preview" />
+<block wx:else>
+<view class="page tab-page">
+  <view class="between home-account">
+    <view class="row home-identity">
+      <image class="avatar" src="/assets/organic/avatar.svg" />
+      <view class="home-greeting">
+        <text class="block greeting">你好，{{nickname}}</text>
+        <text class="muted">{{loggedIn ? '今天也为自己尝试新风格' : '发现适合自己的妆发灵感'}}</text>
+      </view>
+    </view>
+    <button wx:if="{{!loggedIn}}" class="dark-button button-small" bindtap="login">登录 · 赠100分</button>
+    <button wx:else class="pill balance-pill" bindtap="points">{{balance === null ? '积分' : balance + ' 积分'}}</button>
+  </view>
+  <view class="hero">
+    <image class="hero-photo" src="/assets/organic/hero-peach.jpg" mode="aspectFill" />
+    <view class="hero-top">
+      <text class="eyebrow">A little more you.</text>
+      <text class="hero-caption">发现你的风格</text>
+    </view>
+    <view class="analysis-tag tag-one">
+      <view class="tag-dot" />
+      五官比例
+    </view>
+    <view class="analysis-tag tag-two">
+      <view class="tag-dot" />
+      发型适配
+    </view>
+    <view class="analysis-tag tag-three">
+      <view class="tag-dot" />
+      个人色彩
+    </view>
+    <view class="hero-footer">
+      <text class="hero-note">面部分析 · 妆发灵感</text>
+      <button class="dark-button" hover-class="pressed" bindtap="upload">
+        <image src="/assets/organic/camera.svg" />
+        上传我的照片
+      </button>
+    </view>
+  </view>
+  <view class="section-head">
+    <view>
+      <text class="heading">了解自己</text>
+      <text class="en">Analysis</text>
+    </view>
+  </view>
+  <view class="diagnostics">
+    <button class="diagnostic sage" bindtap="start" data-type="diagnosis" hover-class="pressed">
+      <view class="icon-disc"><image src="/assets/organic/face.svg" /></view>
+      <text class="diag-name">面部分析</text>
+      <text class="diag-desc">五官、发型与个人色彩 一份完整报告</text>
+      <text class="diag-more">了解我的特点 ↗</text>
+    </button>
+    <button class="diagnostic sand" bindtap="start" data-type="problem" hover-class="pressed">
+      <view class="icon-disc dark-disc"><image src="/assets/organic/spark.svg" /></view>
+      <text class="diag-name">妆后点评</text>
+      <text class="diag-desc">看看哪里化得好，哪里还能更好</text>
+      <text class="diag-more">找到调整方向 ↗</text>
+    </button>
+  </view>
+  <view class="section-head">
+    <view>
+      <text class="heading">尝试新风格</text>
+      <text class="en">Try on</text>
+    </view>
+  </view>
+  <view class="try-grid">
+    <button class="try-card" bindtap="inspire" data-type="hair">
+      <view class="try-disc peach"><image src="/assets/organic/hair.svg" /></view>
+      <text>换个发型</text>
+      <text class="tiny">效果 + 步骤</text>
+    </button>
+    <button class="try-card" bindtap="inspire" data-type="makeup">
+      <view class="try-disc sage"><image src="/assets/organic/makeup.svg" /></view>
+      <text>试试妆容</text>
+      <text class="tiny">效果 + 教程</text>
+    </button>
+    <button class="try-card" bindtap="inspire" data-type="portrait">
+      <view class="try-disc sand"><image src="/assets/organic/portrait.svg" /></view>
+      <text>生成写真</text>
+      <text class="tiny">记录另一面</text>
+    </button>
+  </view>
+  <view wx:if="{{recent}}">
+    <view class="section-head">
+      <view>
+        <text class="heading">继续任务</text>
+        <text class="en">In progress</text>
+      </view>
+    </view>
+    <button class="task-card" bindtap="openRecent">
+      <view class="between">
+        <text class="badge">{{recent.statusText}}</text>
+        <text class="tiny">{{recent.pointsText}}</text>
+      </view>
+      <text class="task-title">{{recent.title}}</text>
+      <text class="muted">可离开页面，稍后回来查看 →</text>
+    </button>
+  </view>
+  <view class="section-head">
+    <view>
+      <text class="heading">精选灵感</text>
+      <text class="en">Featured</text>
+    </view>
+    <button class="text-link" bindtap="inspire" data-type="makeup">查看全部 →</button>
+  </view>
+  <scroll-view class="featured-strip" scroll-x enhanced show-scrollbar="{{false}}">
+    <view wx:for="{{featured}}" wx:key="id" class="featured-item"><template-card item="{{item}}" compact="{{true}}" bind:open="openTemplate" bind:favorite="favorite" /></view>
+  </scroll-view>
+  <view class="home-note">
+    <text class="note-title">使用提示</text>
+    <text>照片检查不消耗积分，生成结果供风格参考。</text>
+    <text wx:if="{{error || taskError}}" class="reference-notice" bindtap="retry">{{error || taskError}} · 点击重试</text>
+    <text wx:if="{{catalogNote}}" class="reference-notice" bindtap="retry">{{catalogNote}} · 重试</text>
+    <text>仅支持本人单人照片。</text>
+  </view>
+</view>
+
+</block>

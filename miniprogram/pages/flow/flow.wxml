@@ -1,0 +1,93 @@
+<import src="../../templates/share-preview.wxml" />
+<template wx:if="{{sharePreview}}" is="share-preview" />
+<block wx:else>
+<view class="page has-bottom-action">
+  <view class="flow-steps">
+    <view class="{{stage === 'select' ? 'current' : ''}}">01 选任务</view>
+    <view class="{{stage === 'photo' ? 'current' : ''}}">02 准备照片</view>
+    <view class="{{stage === 'confirm' ? 'current' : ''}}">03 确认提交</view>
+  </view>
+  <block wx:if="{{stage === 'select'}}">
+    <text class="eyebrow">What would you like to try?</text>
+    <text class="title block flow-title">今天，想发现哪一面？</text>
+    <view class="choice-list">
+    <button wx:for="{{types}}" wx:key="key" class="choice-card" hover-class="choice-card-pressed" data-type="{{item.key}}" bindtap="select">
+      <view class="icon-disc {{index % 2 === 0 ? 'sage' : 'peach'}}"><image src="/assets/organic/{{item.icon}}.svg" /></view>
+      <view class="grow">
+        <text class="choice-title block">{{item.label}}</text>
+        <text class="muted">{{item.desc}}</text>
+      </view>
+      <image class="chevron" src="/assets/organic/chevron.svg" />
+    </button>
+    </view>
+    <text class="footer-note block">发型、妆容与写真从选择灵感模板开始</text>
+  </block>
+  <block wx:else>
+    <text class="eyebrow">{{stage === 'confirm' ? 'Ready for your next look' : 'A photo of you'}}</text>
+    <text class="title block flow-title">{{stage === 'confirm' ? '准备好，开始这次尝试。' : typeLabel}}</text>
+    <view wx:if="{{template}}" class="selected-template row">
+      <image src="{{template.cover}}" mode="aspectFill" />
+      <view class="grow">
+        <text class="block choice-title">{{template.name}}</text>
+        <text class="muted">{{template.cost}} 积分 · 模板 v{{template.version}}</text>
+      </view>
+    </view>
+    <button wx:if="{{stage === 'photo'}}" class="photo-picker" bindtap="choosePhoto" disabled="{{busy}}">
+      <image wx:if="{{photo}}" class="input-photo" src="{{photo}}" mode="aspectFit" />
+      <view wx:else class="photo-placeholder">
+        <view class="icon-disc sage"><image src="/assets/organic/camera.svg" /></view>
+        <text class="choice-title">选择本人照片</text>
+        <text class="muted">相册选择 / 拍摄照片</text>
+      </view>
+      <view wx:if="{{photo}}" class="change-photo">更换照片</view>
+    </button>
+    <image wx:else class="confirm-photo" src="{{photo}}" mode="aspectFit" />
+    <text class="muted block photo-help">
+      {{template ? template.requirements : (type === 'problem' ? '请上传已完成妆容的本人照片，让底妆、眉眼和唇妆清晰可见，避免遮挡与强滤镜。' : '自然光下的本人单人照片，五官、完整头部及头发清晰可见。')}} 支持面部或整体照片，文件不超过10MB。
+    </text>
+    <view wx:if="{{stage === 'photo'}}" class="photo-consent">
+      <view class="privacy-row" bindtap="consent">
+        <view class="check {{consented ? 'checked' : ''}}"><image wx:if="{{consented}}" src="/assets/organic/check.svg" /></view>
+        <text class="consent-label">我确认使用本人照片并同意本次处理</text>
+      </view>
+      <view class="privacy-detail"><text>原图不会用作公开头像或模板。</text><text class="text-link" bindtap="privacy">查看照片用途 ›</text></view>
+    </view>
+    <view wx:if="{{stage === 'confirm'}}" class="notice">照片检查通过 · 本次检查不收费</view>
+    <view class="card output-card">
+      <text class="field-label">本次你将获得</text>
+      <view wx:for="{{outputs}}" wx:key="*this" class="output-row">
+        <text class="output-dot" />
+        <text>{{item}}</text>
+      </view>
+      <block wx:if="{{stage === 'confirm'}}">
+        <view class="separator" />
+        <view class="between">
+          <text>本次预占</text>
+          <text class="cost">{{check.cost}} 积分</text>
+        </view>
+        <view class="between">
+          <text class="muted">当前可用</text>
+          <text class="muted">{{balance === null ? '读取中' : balance + ' 积分'}}</text>
+        </view>
+        <text class="footer-note block">完成后核销；失败或排队中取消返还。可离开页面，从“任务”回来查看。</text>
+      </block>
+    </view>
+    <view wx:if="{{stage === 'confirm'}}" class="confirm-tools">
+      <button class="secondary change-back" bindtap="backPhoto"><image src="/assets/organic/camera.svg" />更换照片</button>
+      <button class="balance-refresh" bindtap="refreshBalance">刷新积分余额 ↻</button>
+    </view>
+  </block>
+  <button wx:if="{{error}}" class="text-link" bindtap="profile">检查个人资料与服务范围 →</button>
+  <view wx:if="{{error}}" class="error">{{error}}</view>
+  <view class="bottom-action">
+    <button wx:if="{{stage === 'select'}}" class="dark-button" bindtap="choosePhoto">{{photo ? '已选照片 · 点击更换' : '先上传我的照片'}}</button>
+    <button wx:elif="{{stage === 'photo'}}" class="dark-button" loading="{{busy}}" disabled="{{busy || !photo || !consented}}" bindtap="checkPhoto">
+      {{busy ? '正在检查照片…' : !photo ? '请先选择照片' : !consented ? '请先勾选照片授权' : '检查照片 · 不消耗积分'}}
+    </button>
+    <button wx:else class="dark-button" loading="{{busy}}" disabled="{{busy || balance === null || balance < check.cost}}" bindtap="submit">
+      {{balance !== null && balance < check.cost ? '积分不足' : '确认提交 · ' + check.cost + ' 积分'}}
+    </button>
+  </view>
+</view>
+
+</block>

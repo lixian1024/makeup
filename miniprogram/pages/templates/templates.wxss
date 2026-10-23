@@ -1,0 +1,51 @@
+.search {
+  margin: 0 0 26rpx;
+}
+.type-tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4rpx;
+  min-height: 88rpx;
+}
+.type-name {
+  font-size: 28rpx;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.type-en {
+  font-family: Georgia, serif;
+  font-size: 19rpx;
+  line-height: 1.2;
+  opacity: 0.8;
+}
+.chips {
+  margin: 25rpx 0 20rpx;
+}
+.page .chip {
+  padding: 10rpx 23rpx;
+  border: 2rpx solid rgba(89, 63, 73, 0.13);
+  background: transparent;
+}
+.page .chip.active {
+  background: var(--color-rose-soft, #F5E8ED);
+  color: var(--color-text, #593F49);
+  border-color: var(--color-rose-soft, #F5E8ED);
+}
+.list-label {
+  margin: 12rpx 0 22rpx;
+}
+.reference-label {
+  display: block;
+  color: var(--color-body, #75666D);
+  font-size: 21rpx;
+  line-height: 1.6;
+  margin: -4rpx 0 22rpx;
+}
+.grid {
+  gap: 32rpx 24rpx;
+}
+.grid-item {
+  width: calc((100% - 24rpx) / 2);
+}

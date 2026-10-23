@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./organic.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<script src="./image-slot.js"></script>
+<style>body{margin:0;background:var(--color-neutral-200)} a{color:var(--color-accent-700)} a:hover{color:var(--color-accent-800)} .scr::-webkit-scrollbar{display:none} .scr>*{flex-shrink:0} button{font-family:inherit} input,textarea{font-family:inherit}</style>
+</helmet>
+<div style="min-height:100vh;display:flex;gap:48px;justify-content:center;align-items:flex-start;padding:40px 24px;flex-wrap:wrap;font-family:Figtree,'Noto Sans SC','PingFang SC',system-ui,sans-serif;color:var(--color-text);box-sizing:border-box">
+
+<aside style="width:260px;flex:none;display:flex;flex-direction:column;gap:18px;padding-top:12px">
+  <div style="display:flex;flex-direction:column;gap:4px">
+    <div style="font-size:26px;font-weight:700;letter-spacing:-0.01em">小美妆主</div>
+    <div style="font-family:var(--font-heading);font-size:16px;color:var(--color-accent-700)">Xiao Meizhuang · Mini Program</div>
+    <div style="font-size:13px;line-height:1.6;color:var(--color-neutral-700);margin-top:6px;text-wrap:pretty">按 PRD V3 2.1 搭建的可点击原型。点击手机内任意入口走完整流程，或从下方直接跳转。</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:6px">
+    <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-neutral-700)">快速跳转 Jump to</div>
+    <sc-for list="{{ jumps }}" as="j" hint-placeholder-count="10">
+      <button onClick="{{ j.go }}" style="display:flex;align-items:center;justify-content:space-between;gap:8px;border:none;background:var(--color-neutral-100);border-radius:999px;padding:9px 16px;cursor:pointer;font-size:13px;color:var(--color-text);text-align:left" style-hover="background:var(--color-accent-200)"><span>{{ j.label }}</span><span style="font-size:11px;color:var(--color-neutral-600)">{{ j.code }}</span></button>
+    </sc-for>
+  </div>
+  <a href="./小美妆主 运营后台.dc.html" style="display:flex;align-items:center;justify-content:space-between;background:var(--color-accent-2-200);color:var(--color-accent-2-900);border-radius:999px;padding:11px 16px;text-decoration:none;font-size:13px;font-weight:700">独立运营管理后台 Admin<span>→</span></a>
+  <div style="font-size:12px;line-height:1.6;color:var(--color-neutral-700);text-wrap:pretty">Tweaks 可切换：访客 / 老用户、模拟照片检查失败、发际线遮挡（三庭无法测量）。积分包价格、邀请奖励为示例值，正式值见 PRD 第14节。</div>
+</aside>
+
+<div style="width:390px;height:844px;flex:none;border-radius:56px;background:#201e1d;padding:10px;box-shadow:var(--shadow-lg);box-sizing:border-box">
+<div style="position:relative;width:100%;height:100%;border-radius:46px;overflow:hidden;background:var(--color-bg)">
+
+  <div style="position:absolute;top:0;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-size:14px;font-weight:700;z-index:5">
+    <span>9:41</span>
+    <div style="width:110px;height:30px;border-radius:999px;background:#201e1d;position:absolute;left:50%;top:9px;transform:translateX(-50%)"></div>
+    <div style="display:flex;align-items:center;gap:5px"><div style="display:flex;align-items:flex-end;gap:2px"><div style="width:3px;height:5px;background:currentColor;border-radius:1px"></div><div style="width:3px;height:7px;background:currentColor;border-radius:1px"></div><div style="width:3px;height:9px;background:currentColor;border-radius:1px"></div><div style="width:3px;height:11px;background:currentColor;border-radius:1px"></div></div><div style="width:22px;height:11px;border:1.5px solid currentColor;border-radius:4px;padding:1px;box-sizing:border-box"><div style="width:70%;height:100%;background:currentColor;border-radius:1.5px"></div></div></div>
+  </div>
+
+  <div style="position:absolute;top:46px;left:0;right:0;height:44px;display:flex;align-items:center;justify-content:center;z-index:5">
+    <sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ back }}" style="position:absolute;left:10px;top:4px;width:36px;height:36px;border:none;background:transparent;border-radius:999px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--color-text)" style-hover="background:var(--color-neutral-200)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg></button>
+    </sc-if>
+    <div style="display:flex;flex-direction:column;align-items:center;line-height:1.1"><span style="font-size:16px;font-weight:700">{{ navTitle }}</span><span style="font-family:var(--font-heading);font-size:10px;color:var(--color-accent-700)">{{ navEn }}</span></div>
+    <div style="position:absolute;right:12px;top:7px;width:86px;height:30px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-neutral-100);display:flex;align-items:center;box-sizing:border-box">
+      <div style="flex:1;display:flex;justify-content:center;gap:3px"><div style="width:4px;height:4px;border-radius:50%;background:var(--color-text)"></div><div style="width:4px;height:4px;border-radius:50%;background:var(--color-text)"></div><div style="width:4px;height:4px;border-radius:50%;background:var(--color-text)"></div></div>
+      <div style="width:1px;height:16px;background:var(--color-divider)"></div>
+      <div style="flex:1;display:flex;justify-content:center"><div style="width:14px;height:14px;border-radius:50%;border:2px solid var(--color-text);box-sizing:border-box;display:flex;align-items:center;justify-content:center"><div style="width:4px;height:4px;border-radius:50%;background:var(--color-text)"></div></div></div>
+    </div>
+  </div>
+
+  <div style="position:absolute;top:90px;left:0;right:0;bottom:0">
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div class="scr" style="height:100%;overflow-y:auto;padding:8px 18px 120px;display:flex;flex-direction:column;gap:24px;box-sizing:border-box">
+  <div style="display:flex;align-items:center;gap:12px">
+    <div style="width:46px;height:46px;border-radius:50%;background:var(--color-accent-2-300);display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-size:20px;color:var(--color-accent-2-900);flex:none">{{ initial }}</div>
+    <sc-if value="{{ guest }}" hint-placeholder-val="{{ true }}">
+      <div style="flex:1;min-width:0"><div style="font-weight:700;font-size:15px">你好，游客</div><div style="font-size:12px;color:var(--color-neutral-700)">可先浏览灵感模板</div></div>
+      <button onClick="{{ login }}" style="border:none;cursor:pointer;background:var(--color-text);color:var(--color-neutral-100);border-radius:999px;padding:9px 14px;font-size:12px;font-weight:700" style-hover="background:var(--color-neutral-800)">登录 · 注册赠100积分</button>
+    </sc-if>
+    <sc-if value="{{ notGuest }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1;min-width:0"><div style="font-weight:700;font-size:15px">{{ nickname }}</div><div style="font-size:12px;color:var(--color-neutral-700)">{{ level }}</div></div>
+      <button onClick="{{ openPoints }}" style="display:flex;align-items:center;gap:7px;border:none;cursor:pointer;background:var(--color-neutral-100);border-radius:999px;padding:7px 14px 7px 8px;font-size:14px;color:var(--color-text)" style-hover="background:var(--color-accent-200)"><span style="width:22px;height:22px;border-radius:50%;background:var(--color-accent-400);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--color-accent-900)">分</span><b>{{ balance }}</b><span style="font-size:12px;color:var(--color-neutral-700)">积分</span></button>
+    </sc-if>
+  </div>
+
+  <div style="position:relative;background:var(--color-accent-200);border-radius:34px;padding:24px 22px 22px;overflow:hidden;display:flex;flex-direction:column;gap:14px">
+    <div style="position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;background:var(--color-accent-300)"></div>
+    <div style="position:absolute;right:30px;top:70px;width:46px;height:46px;border-radius:50%;background:var(--color-accent-2-300)"></div>
+    <div style="position:relative;display:flex;flex-direction:column;gap:4px">
+      <div style="font-family:var(--font-heading);font-size:14px;color:var(--color-accent-800)">Find your look</div>
+      <div style="font-size:25px;font-weight:700;line-height:1.3">看看什么妆发<br>更适合你</div>
+    </div>
+    <sc-if value="{{ noPhoto }}" hint-placeholder-val="{{ true }}">
+      <div style="position:relative;display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+        <button onClick="{{ pickPhoto }}" style="display:flex;align-items:center;gap:8px;border:none;cursor:pointer;background:var(--color-accent-600);color:var(--color-neutral-100);border-radius:999px;padding:13px 22px;font-size:15px;font-weight:700" style-hover="background:var(--color-accent-700)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg>上传我的照片</button>
+        <div style="font-size:12px;color:var(--color-accent-900)">支持面部或整体照片，根据任务提示补充</div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ photo }}" hint-placeholder-val="{{ false }}">
+      <div style="position:relative;display:flex;gap:14px;align-items:center">
+        <div style="width:72px;height:90px;flex:none;border-radius:20px;overflow:hidden;background:var(--color-neutral-100)"><image-slot id="user-photo" shape="rect" placeholder="你的照片"></image-slot></div>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start">
+          <div style="font-size:13px;font-weight:700">照片已选择 · 仅存于本机</div>
+          <button onClick="{{ clearPhoto }}" style="border:1px solid var(--color-accent-500);background:transparent;cursor:pointer;border-radius:999px;padding:6px 14px;font-size:12px;color:var(--color-accent-900)" style-hover="background:var(--color-accent-300)">更换照片</button>
+          <div style="font-size:12px;color:var(--color-accent-900)">↓ 选择要做的任务</div>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:17px;font-weight:700">诊断</span><span style="font-family:var(--font-heading);font-size:13px;color:var(--color-accent-700)">Analysis</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <button onClick="{{ openDiag }}" style="text-align:left;border:none;cursor:pointer;background:var(--color-accent-2-200);border-radius:28px;padding:18px 16px;display:flex;flex-direction:column;gap:8px;min-height:150px;color:var(--color-text)" style-hover="background:var(--color-accent-2-300)">
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--color-accent-2-600);color:var(--color-neutral-100);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9 10h.01M15 10h.01M9.5 15a3.5 3.5 0 0 0 5 0"></path></svg></div>
+        <div style="font-size:17px;font-weight:700">整体诊断</div>
+        <div style="font-size:12px;line-height:1.5;color:var(--color-accent-2-900)">五官、发型、个人色彩，一份完整报告</div>
+        <div style="margin-top:auto;font-size:12px;font-weight:700;color:var(--color-accent-2-800)">30 积分</div>
+      </button>
+      <button onClick="{{ openProblem }}" style="text-align:left;border:none;cursor:pointer;background:var(--color-surface);border-radius:28px;padding:18px 16px;display:flex;flex-direction:column;gap:8px;min-height:150px;color:var(--color-text)" style-hover="background:var(--color-neutral-300)">
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--color-text);color:var(--color-neutral-100);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"></path></svg></div>
+        <div style="font-size:17px;font-weight:700">问题诊断</div>
+        <div style="font-size:12px;line-height:1.5;color:var(--color-neutral-800)">妆后点评，或黑眼圈、底妆等具体问题</div>
+        <div style="margin-top:auto;font-size:12px;font-weight:700;color:var(--color-neutral-800)">10 积分起</div>
+      </button>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:17px;font-weight:700">效果尝试</span><span style="font-family:var(--font-heading);font-size:13px;color:var(--color-accent-700)">Try on</span></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+      <button onClick="{{ tryHair }}" style="border:none;cursor:pointer;background:var(--color-neutral-100);border-radius:26px;padding:16px 8px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--color-text)" style-hover="background:var(--color-accent-100)"><div style="width:44px;height:44px;border-radius:50%;background:var(--color-accent-300);display:flex;align-items:center;justify-content:center;color:var(--color-accent-900)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"></circle><path d="M8.12 8.12 12 12"></path><path d="M20 4 8.12 15.88"></path><circle cx="6" cy="18" r="3"></circle><path d="M14.8 14.8 20 20"></path></svg></div><span style="font-size:15px;font-weight:700">发型</span><span style="font-size:11px;color:var(--color-neutral-700)">效果 + 步骤</span></button>
+      <button onClick="{{ tryMakeup }}" style="border:none;cursor:pointer;background:var(--color-neutral-100);border-radius:26px;padding:16px 8px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--color-text)" style-hover="background:var(--color-accent-100)"><div style="width:44px;height:44px;border-radius:50%;background:var(--color-accent-2-300);display:flex;align-items:center;justify-content:center;color:var(--color-accent-2-900)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="m14.622 17.897-10.68-2.913"></path><path d="M18.376 2.622a1 1 0 1 1 3.002 3.002L17.36 9.643a.5.5 0 0 0 0 .707l.944.944a2.41 2.41 0 0 1 0 3.408l-.944.944a.5.5 0 0 1-.707 0L8.354 7.348a.5.5 0 0 1 0-.707l.944-.944a2.41 2.41 0 0 1 3.408 0l.944.944a.5.5 0 0 0 .707 0z"></path><path d="M9 8c-1.804 2.71-3.97 3.46-6.583 3.948a.507.507 0 0 0-.302.819l7.32 8.883a1 1 0 0 0 1.185.204C12.735 20.405 16 16.792 16 15"></path></svg></div><span style="font-size:15px;font-weight:700">妆容</span><span style="font-size:11px;color:var(--color-neutral-700)">效果 + 教程</span></button>
+      <button onClick="{{ tryPortrait }}" style="border:none;cursor:pointer;background:var(--color-neutral-100);border-radius:26px;padding:16px 8px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--color-text)" style-hover="background:var(--color-accent-100)"><div style="width:44px;height:44px;border-radius:50%;background:var(--color-neutral-300);display:flex;align-items:center;justify-content:center;color:var(--color-neutral-900)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path></svg></div><span style="font-size:15px;font-weight:700">写真</span><span style="font-size:11px;color:var(--color-neutral-700)">婚纱 · 古装等</span></button>
+    </div>
+  </div>
+
+  <sc-if value="{{ hasContinue }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:17px;font-weight:700">继续任务</span><span style="font-family:var(--font-heading);font-size:13px;color:var(--color-accent-700)">In progress</span></div>
+      <sc-for list="{{ continueList }}" as="t" hint-placeholder-count="1">
+        <button onClick="{{ t.open }}" style="text-align:left;border:none;cursor:pointer;background:var(--color-neutral-100);border-radius:24px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;color:var(--color-text)" style-hover="background:var(--color-neutral-200)">
+          <div style="display:flex;align-items:center;gap:8px;width:100%"><span style="font-size:11px;padding:3px 10px;border-radius:999px;background:{{ t.tagBg }};color:{{ t.tagFg }}">{{ t.statusLabel }}</span><span style="font-size:14px;font-weight:700;flex:1">{{ t.typeLabel }} · {{ t.name }}</span><sc-if value="{{ t.isNew }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:700;color:var(--color-accent-700)">未查看</span></sc-if></div>
+          <sc-if value="{{ t.live }}" hint-placeholder-val="{{ true }}"><div style="height:6px;border-radius:999px;background:var(--color-neutral-300);overflow:hidden;width:100%"><div style="height:100%;width:{{ t.pct }};background:var(--color-accent-2-500);border-radius:999px;transition:width .6s"></div></div></sc-if>
+          <div style="font-size:12px;color:var(--color-neutral-700)">{{ t.summary }}</div>
+        </button>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:17px;font-weight:700">精选灵感</span><span style="font-family:var(--font-heading);font-size:13px;color:var(--color-accent-700)">Featured</span><button onClick="{{ seeAll }}" style="margin-left:auto;border:none;background:transparent;cursor:pointer;font-size:13px;color:var(--color-accent-700);padding:4px 0">查看全部 →</button></div>
+    <div class="scr" style="display:flex;gap:12px;overflow-x:auto;margin:0 -18px;padding:0 18px 4px">
+      <sc-for list="{{ featured }}" as="c" hint-placeholder-count="3">
+        <div onClick="{{ c.open }}" style="flex:none;width:140px;display:flex;flex-direction:column;gap:7px;cursor:pointer">
+          <div style="position:relative;width:140px;height:180px;border-radius:24px;overflow:hidden;background:var(--color-surface)"><image-slot id="{{ c.slot }}" shape="rect" placeholder="模板封面"></image-slot>
+            <button onClick="{{ c.toggleFav }}" style="position:absolute;top:8px;right:8px;width:30px;height:30px;border:none;border-radius:50%;background:var(--color-neutral-100);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--color-accent-600)"><sc-if value="{{ c.fav }}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.75" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></sc-if><sc-if value="{{ c.notFav }}" hint-placeholder-val="{{ true }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></sc-if></button>
+          </div>
+          <div style="font-size:14px;font-weight:700;line-height:1.3">{{ c.name }}</div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--color-neutral-700)"><span>{{ c.catLabel }} · {{ c.sub }}</span><span style="color:var(--color-accent-700);font-weight:700">{{ c.pts }}分</span></div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="background:var(--color-neutral-100);border-radius:24px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;font-size:12px;line-height:1.6;color:var(--color-neutral-800)">
+    <div style="font-weight:700;color:var(--color-text)">使用提示</div>
+    <div>· 提交前会按任务检查照片，检查不消耗积分</div>
+    <div>· 结果为 AI 生成的参考效果，不代表线下实测</div>
+    <div>· 原图仅为执行任务临时处理，<span onClick="{{ openPrivacy }}" style="color:var(--color-accent-700);cursor:pointer;text-decoration:underline">管理个人数据</span></div>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isInspo }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="height:100%;overflow-y:auto;padding:6px 18px 120px;display:flex;flex-direction:column;gap:14px;box-sizing:border-box">
+  <div style="display:flex;align-items:center;gap:8px;background:var(--color-neutral-100);border-radius:999px;padding:0 16px;height:42px;color:var(--color-neutral-600)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><input value="{{ q }}" onChange="{{ setQ }}" placeholder="搜索模板名称" style="flex:1;border:none;background:transparent;font-size:14px;color:var(--color-text);outline:none"></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--color-neutral-100);border-radius:999px;padding:4px">
+    <sc-for list="{{ cats }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.go }}" style="border:none;cursor:pointer;border-radius:999px;padding:9px 0;background:{{ c.bg }};color:{{ c.fg }};font-size:14px;font-weight:700;display:flex;flex-direction:column;align-items:center;line-height:1.15">{{ c.l }}<span style="font-family:var(--font-heading);font-size:9px;font-weight:400;opacity:.8">{{ c.en }}</span></button></sc-for>
+  </div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <sc-for list="{{ subs }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.go }}" style="border:1px solid var(--color-divider);cursor:pointer;border-radius:999px;padding:6px 13px;background:{{ c.bg }};color:{{ c.fg }};font-size:12px">{{ c.l }}</button></sc-for>
+  </div>
+  <div style="display:flex;align-items:center;gap:14px;font-size:13px">
+    <sc-for list="{{ sorts }}" as="o" hint-placeholder-count="2"><button onClick="{{ o.go }}" style="border:none;background:transparent;cursor:pointer;padding:0;font-size:13px;color:{{ o.fg }};font-weight:{{ o.w }}">{{ o.l }}</button></sc-for>
+    <button onClick="{{ toggleOnlyFav }}" style="margin-left:auto;border:none;cursor:pointer;border-radius:999px;padding:5px 12px;font-size:12px;background:{{ onlyFavC.bg }};color:{{ onlyFavC.fg }}">♡ 仅看收藏</button>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px 12px">
+    <sc-for list="{{ inspoList }}" as="c" hint-placeholder-count="4">
+      <div onClick="{{ c.open }}" style="display:flex;flex-direction:column;gap:7px;cursor:pointer;min-width:0">
+        <div style="position:relative;width:100%;aspect-ratio:3/4;border-radius:26px;overflow:hidden;background:var(--color-surface)"><image-slot id="{{ c.slot }}" shape="rect" placeholder="模板封面"></image-slot>
+          <button onClick="{{ c.toggleFav }}" style="position:absolute;top:9px;right:9px;width:32px;height:32px;border:none;border-radius:50%;background:var(--color-neutral-100);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--color-accent-600)"><sc-if value="{{ c.fav }}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.75" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></sc-if><sc-if value="{{ c.notFav }}" hint-placeholder-val="{{ true }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></sc-if></button>
+        </div>
+        <div style="font-size:14px;font-weight:700;line-height:1.3">{{ c.name }}</div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--color-neutral-700)"><span>{{ c.catLabel }} · {{ c.sub }}</span><span style="color:var(--color-accent-700);font-weight:700">{{ c.ptsText }}</span></div>
+      </div>
+    </sc-for>
+  </div>
+  <sc-if value="{{ inspoEmpty }}" hint-placeholder-val="{{ false }}"><div style="text-align:center;padding:40px 0;font-size:13px;color:var(--color-neutral-700)">没有符合条件的模板</div></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isTasks }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="height:100%;overflow-y:auto;padding:6px 18px 120px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box">
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--color-neutral-100);border-radius:999px;padding:4px">
+    <sc-for list="{{ tfs }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.go }}" style="border:none;cursor:pointer;border-radius:999px;padding:8px 0;background:{{ c.bg }};color:{{ c.fg }};font-size:13px;font-weight:700">{{ c.l }}</button></sc-for>
+  </div>
+  <div class="scr" style="display:flex;gap:4px;overflow-x:auto;margin:0 -18px;padding:0 18px">
+    <sc-for list="{{ tyfs }}" as="c" hint-placeholder-count="5"><button onClick="{{ c.go }}" style="flex:none;border:none;cursor:pointer;border-radius:999px;padding:5px 12px;background:{{ c.bg }};color:{{ c.fg }};font-size:12px">{{ c.l }}</button></sc-for>
+  </div>
+  <sc-for list="{{ taskList }}" as="t" hint-placeholder-count="3">
+    <button onClick="{{ t.open }}" style="text-align:left;border:none;cursor:pointer;background:var(--color-neutral-100);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:8px;color:var(--color-text)" style-hover="background:var(--color-neutral-200)">
+      <div style="display:flex;align-items:center;gap:8px;width:100%"><span style="font-size:12px;color:var(--color-neutral-700)">{{ t.typeLabel }}</span><span style="font-size:12px;color:var(--color-neutral-600)">{{ t.time }}</span><span style="margin-left:auto;font-size:11px;padding:3px 10px;border-radius:999px;background:{{ t.tagBg }};color:{{ t.tagFg }}">{{ t.statusLabel }}</span></div>
+      <div style="font-size:16px;font-weight:700">{{ t.name }}</div>
+      <sc-if value="{{ t.live }}" hint-placeholder-val="{{ false }}"><div style="height:6px;border-radius:999px;background:var(--color-neutral-300);overflow:hidden;width:100%"><div style="height:100%;width:{{ t.pct }};background:var(--color-accent-2-500);border-radius:999px;transition:width .6s"></div></div></sc-if>
+      <div style="display:flex;justify-content:space-between;gap:8px;width:100%;font-size:12px;color:var(--color-neutral-700)"><span>{{ t.summary }}</span><span>{{ t.ptsText }}</span></div>
+    </button>
+  </sc-for>
+  <sc-if value="{{ tasksEmpty }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:60px 0;text-align:center"><div style="width:72px;height:72px;border-radius:50%;background:var(--color-accent-2-200)"></div><div style="font-size:14px;color:var(--color-neutral-700)">暂无任务</div><button onClick="{{ goHome }}" style="border:none;cursor:pointer;background:var(--color-accent-600);color:var(--color-neutral-100);border-radius:999px;padding:10px 20px;font-size:14px;font-weight:700">去首页发起</button></div></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isMe }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="height:100%;overflow-y:auto;padding:6px 18px 120px;display:flex;flex-direction:column;gap:16px;box-sizing:border-box">
+  <div style="position:relative;background:var(--color-accent-2-200);border-radius:34px;padding:22px;overflow:hidden;display:flex;flex-direction:column;gap:18px">
+    <div style="position:absolute;right:-30px;bottom:-60px;width:160px;height:160px;border-radius:50%;background:var(--color-accent-2-300)"></div>
+    <div style="position:relative;display:flex;align-items:center;gap:14px">
+      <div style="width:62px;height:62px;border-radius:50%;background:var(--color-accent-300);display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-size:28px;color:var(--color-accent-900);border:3px solid var(--color-neutral-100)">{{ initial }}</div>
+      <div style="display:flex;flex-direction:column;gap:5px;align-items:flex-start">
+        <div style="font-size:19px;font-weight:700">{{ nickname }}</div>
+        <button onClick="{{ openLevel }}" style="border:none;cursor:pointer;background:var(--color-neutral-100);border-radius:999px;padding:3px 10px;font-size:11px;color:var(--color-accent-2-900)">{{ level }} · 等级规则 ›</button>
+      </div>
+    </div>
+    <sc-if value="{{ guest }}" hint-placeholder-val="{{ false }}"><button onClick="{{ login }}" style="position:relative;border:none;cursor:pointer;background:var(--color-text);color:var(--color-neutral-100);border-radius:999px;padding:12px;font-size:14px;font-weight:700">微信登录 · 新用户注册赠 100 积分</button></sc-if>
+    <sc-if value="{{ notGuest }}" hint-placeholder-val="{{ true }}">
+      <div style="position:relative;display:flex;align-items:flex-end;gap:12px">
+        <div style="display:flex;flex-direction:column"><span style="font-size:12px;color:var(--color-accent-2-900)">积分余额</span><span style="font-family:var(--font-heading);font-size:34px;line-height:1.1">{{ balance }}</span></div>
+        <span style="font-size:12px;color:var(--color-accent-2-900);padding-bottom:6px">预占中 {{ held }}</span>
+        <button onClick="{{ openPoints }}" style="margin-left:auto;border:none;cursor:pointer;background:var(--color-accent-600);color:var(--color-neutral-100);border-radius:999px;padding:10px 18px;font-size:14px;font-weight:700" style-hover="background:var(--color-accent-700)">购买积分</button>
+      </div>
+    </sc-if>
+  </div>
+  <div style="background:var(--color-neutral-100);border-radius:28px;padding:6px 0;display:flex;flex-direction:column">
+    <sc-for list="{{ meRows }}" as="r" hint-placeholder-count="7">
+      <button onClick="{{ r.go }}" style="display:flex;align-items:center;gap:10px;border:none;background:transparent;cursor:pointer;padding:14px 18px;text-align:left;color:var(--color-text)" style-hover="background:var(--color-neutral-200)"><span style="font-size:15px;font-weight:700">{{ r.l }}</span><span style="font-family:var(--font-heading);font-size:11px;color:var(--color-accent-700)">{{ r.en }}</span><span style="margin-left:auto;font-size:12px;color:var(--color-neutral-700)">{{ r.v }}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-neutral-500)" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg></button>
+    </sc-for>
+  </div>
+  <div style="font-size:11px;line-height:1.6;color:var(--color-neutral-700);padding:0 6px">目前服务女性用户。头像为卡通形象，不使用诊断照片。</div>
+</div>
+</sc-if>
+<sc-if value="{{ sTpl }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="height:100%;overflow-y:auto;padding:4px 18px 130px;display:flex;flex-direction:column;gap:18px;box-sizing:border-box">
+  <div style="width:100%;aspect-ratio:4/5;border-radius:32px;overflow:hidden;background:var(--color-surface);flex:none"><image-slot id="{{ tpl.slot }}" shape="rect" placeholder="模板参考效果图"></image-slot></div>
+  <div style="display:flex;flex-direction:column;gap:6px">
+    <div style="display:flex;gap:6px"><span style="font-size:11px;padding:3px 10px;border-radius:999px;background:var(--color-accent-2-200);color:var(--color-accent-2-900)">{{ tpl.catLabel }}</span><span style="font-size:11px;padding:3px 10px;border-radius:999px;background:var(--color-neutral-100);color:var(--color-neutral-800)">{{ tpl.sub }}</span></div>
+    <div style="font-size:24px;font-weight:700">{{ tpl.name }}</div>
+    <div style="font-family:var(--font-heading);font-size:15px;color:var(--color-accent-700)">{{ tpl.en }}</div>
+    <div style="font-size:14px;line-height:1.7;color:var(--color-neutral-800);text-wrap:pretty">{{ tpl.desc }}</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <sc-for list="{{ tpl.params }}" as="p" hint-placeholder-count="4"><div style="background:var(--color-neutral-100);border-radius:20px;padding:11px 14px;display:flex;flex-direction:column;gap:2px"><span style="font-size:11px;color:var(--color-neutral-700)">{{ p.k }}</span><span style="font-size:14px;font-weight:700">{{ p.v }}</span></div></sc-for>
+  </div>
+  <sc-if value="{{ tpl.isHair }}" hint-placeholder-val="{{ false }}"><div style="background:var(--color-accent-100);border-radius:22px;padding:13px 16px;font-size:13px;line-height:1.6;color:var(--color-accent-900)">{{ tpl.diff }}。需剪发或烫染的部分会单独标出，并提供与理发师沟通的要点。</div></sc-if>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <div style="font-size:15px;font-weight:700">照片要求</div>
+    <sc-for list="{{ tpl.reqs }}" as="r" hint-placeholder-count="3"><div style="display:flex;gap:8px;font-size:13px;color:var(--color-neutral-800)"><span style="color:var(--color-accent-2-600)">●</span>{{ r.t }}</div></sc-for>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:6px"><div style="font-size:15px;font-weight:700">允许改变的范围</div><div style="font-size:13px;line-height:1.7;color:var(--color-neutral-800)">{{ tpl.change }}</div></div>
+  <div style="display:flex;flex-direction:column;gap:6px"><div style="font-size:15px;font-weight:700">你将获得</div><div style="font-size:13px;line-height:1.7;color:var(--color-neutral-800)">{{ tpl.out }}</div></div>
+  <sc-if value="{{ tpl.isId }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;line-height:1.6;color:var(--color-neutral-700)">证件照按模板规格输出；是否被具体受理方接受，以对方要求为准。</div></sc-if>
+</div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:14px 18px 30px;background:var(--color-bg);box-shadow:0 -6px 18px rgba(46,43,37,.08);display:flex;gap:10px;align-items:center">
+  <button onClick="{{ tpl.toggleFav }}" style="width:50px;height:50px;flex:none;border:1px solid var(--color-divider);border-radius:50%;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--color-accent-600)"><sc-if value="{{ tpl.fav }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.75" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></sc-if><sc-if value="{{ tpl.notFav }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></sc-if></button>
+  <sc-if value="{{ tpl.online }}" hint-placeholder-val="{{ true }}"><button onClick="{{ tpl.use }}" style="flex:1;border:none;cursor:pointer;background:var(--color-accent-600);color:var(--color-neutral-100);border-radius:999px;padding:15px;font-size:16px;font-weight:700" style-hover="background:var(--color-accent-700)">立即使用 · {{ tpl.pts }} 积分</button></sc-if>
+  <sc-if value="{{ tpl.offline }}" hint-placeholder-val="{{ false }}"><div style="flex:1;text-align:center;border-radius:999px;padding:15px;background:var(--color-neutral-300);color:var(--color-neutral-800);font-size:14px">模板已下架，无法发起新任务</div></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ sDiag }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="height:100%;overflow-y:auto;padding:4px 18px 130px;display:flex;flex-direction:column;gap:16px;box-sizing:border-box">
+  <div style="display:flex;flex-direction:column;gap:6px"><div style="font-size:24px;font-weight:700;line-height:1.3">一份报告，<br>看懂你的五官、发型与色彩</div><div style="font-size:13px;line-height:1.6;color:var(--color-neutral-700)">建议围绕可见特点与可操作调整展开，不做颜值评分或排名。</div></div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <sc-for list="{{ diagModules }}" as="m" hint-placeholder-count="4">
+      <div style="background:var(--color-neutral-100);border-radius:24px;padding:15px 18px;display:flex;gap:14px;align-items:center"><div style="width:40px;height:40px;flex:none;border-radius:50%;background:var(--color-accent-2-200);display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-size:16px;color:var(--color-accent-2-800)">{{ m.n }}</div><div style="display:flex;flex-direction:column;gap:3px"><div style="display:flex;gap:6px;align-items:baseline"><span style="font-size:15px;font-weight:700">{{ m.t }}</span><span style="font-family:var(--font-heading);font-size:11px;color:var(--color-accent-700)">{{ m.en }}</span></div><span style="font-size:12px;line-height:1.5;color:var(--color-neutral-700)">{{ m.d }}</span></div></div>
+    </sc-for>
+  </div>
+  <div style="background:var(--color-accent-100);border-radius:24px;padding:15px 18px;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.6;color:var(--color-accent-900)">
+    <b>照片建议</b>
+    <span>正脸、露出完整头部与头发；色彩分析需自然光或中性光，避免滤镜、有色灯光与浓妆。不满足时会在提交前提示补拍。</span>
+  </div>
+</div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:14px 18px 30px;background:var(--color-bg);box-shadow:0 -6px 18px rgba(46,43,37,.08)"><button onClick="{{ startDiag }}" style="width:100%;border:none;cursor:pointer;background:var(--color-accent-600);color:var(--color-neutral-100);border-radius:999px;padding:15px;font-size:16px;font-weight:700" style-hover="background:var(--color-accent-700)">上传照片开始 · {{ diagPrice }} 积分</button></div>
+</sc-if>
+
+<sc-if value="{{ sProblem }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="height:100%;overflow-y:auto;padding:4px 18px 130px;display:flex;flex-direction:column;gap:18px;box-sizing:border-box">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <button onClick="{{ setAfterMode }}" style="text-align:left;border:none;cursor:pointer;border-radius:26px;padding:16px;background:{{ pmA.bg }};color:{{ pmA.fg }};display:flex;flex-direction:column;gap:4px"><span style="font-size:16px;font-weight:700">妆后点评</span><span style="font-size:12px;opacity:.8;line-height:1.5">上传当前妆后照片，看看哪里好、哪里可调整</span></button>
+    <button onClick="{{ setBareMode }}" style="text-align:left;border:none;cursor:pointer;border-radius:26px;padding:16px;background:{{ pmB.bg }};color:{{ pmB.fg }};display:flex;flex-direction:column;gap:4px"><span style="font-size:16px;font-weight:700">针对问题给建议</span><span style="font-size:12px;opacity:.8;line-height:1.5">素颜照片 + 一个妆造问题，获取针对性方案</span></button>
+  </div>
+  <sc-if value="{{ pmAfter }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;flex-direction:column;gap:8px"><div style="font-size:15px;font-weight:700">想重点检查的部位（可选）</div><div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ focusChips }}" as="c" hint-placeholder-count="6"><button onClick="{{ c.go }}" style="border:none;cursor:pointer;border-radius:999px;padding:7px 14px;background:{{ c.bg }};color:{{ c.fg }};font-size:13px">{{ c.l }}</button></sc-for></div></div>
+    <button onClick="{{ toggleGenerated }}" style="display:flex;gap:12px;align-items:flex-start;text-align:left;border:none;cursor:pointer;background:var(--color-neutral-100);border-radius:22px;padding:14px 16px;color:var(--color-text)">
+      <span style="width:20px;height:20px;flex:none;border-radius:6px;border:2px solid var(--color-accent-600);display:flex;align-items:center;justify-content:center;color:var(--color-accent-600);margin-top:1px"><sc-if value="{{ generated }}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span>
+      <span style="display:flex;flex-direction:column;gap:3px"><span style="font-size:14px;font-weight:700">这是我此前生成的妆后效果图</span><span style="font-size:12px;line-height:1.5;color:var(--color-neutral-700)">生成图的点评只评价视觉效果，不代表真实化妆手法或产品使用。</span></span>
+    </button>
+  </sc-if>
+  <sc-if value="{{ pmBare }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;gap:8px"><div style="font-size:15px;font-weight:700">选择一个问题</div>
+      <sc-for list="{{ issues }}" as="i" hint-placeholder-count="2"><button onClick="{{ i.go }}" style="display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;background:var(--color-neutral-100);border:2px solid {{ i.bd }};border-radius:22px;padding:14px 16px;color:var(--color-text)"><span style="display:flex;flex-direction:column;gap:2px;flex:1"><span style="font-size:15px;font-weight:700">{{ i.label }}</span><span style="font-size:12px;color:var(--color-neutral-700)">{{ i.desc }}</span></span><sc-if value="{{ i.on }}" hint-placeholder-val="{{ false }}"><span style="width:22px;height:22px;border-radius:50%;background:var(--color-accent-600);color:var(--color-neutral-100);display:flex;align-items:center;justify-content:center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span></sc-if></button></sc-for>
+      <div style="font-size:12px;color:var(--color-neutral-700)">问题列表由运营后台管理，后续会持续增加。</div>
+    </div>
+  </sc-if>
+  <div style="display:flex;flex-direction:column;gap:8px"><div style="font-size:15px;font-weight:700">补充说明（可选）</div><textarea value="{{ pnote }}" onChange="{{ setPnote }}" placeholder="例如：混干皮，下午容易暗沉；想要通勤自然一点" style="min-height:84px;border-radius:22px;border:1px solid var(--color-divider);background:var(--color-neutral-100);padding:12px 16px;font-size:13px;resize:none;outline:none;color:var(--color-text)"></textarea></div>
+  <div style="font-size:12px;line-height:1.6;color:var(--color-neutral-700)">问题诊断仅提供妆造建议，不做疾病诊断，也不推断黑眼圈等现象的病因。</div>
+</div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:14px 18px 30px;background:var(--color-bg);box-shadow:0 -6px 18px rgba(46,43,37,.08)"><button onClick="{{ startProblem }}" style="width:100%;border:none;cursor:pointer;background:var(--color-accent-600);color:var(--color-neutral-100);border-radius:999px;padding:15px;font-size:16px;font-weight:700" style-hover="background:var(--color-accent-700)">下一步：上传照片 · {{ problemPrice }} 积分</button></div>
+</sc-if>
+
+<sc-if value="{{ sUpload }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="height:100%;overflow-y:auto;padding:4px 18px 130px;display:flex;flex-direction:column;gap:16px;box-sizing:border-box">
+  <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:var(--color-neutral-700)">{{ flowType }}</span><span style="font-size:20px;font-weight:700">{{ flowTitle }}</span></div>
+  <sc-if value="{{ noPhoto }}" hint-placeholder-val="{{ true }}">
+    <button onClick="{{ pickPhoto }}" style="width:100%;aspect-ratio:4/5;border:2px dashed var(--color-neutral-500);border-radius:32px;background:var(--color-neutral-100);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--color-neutral-800)">
+      <div style="width:64px;height:64px;border-radius:50%;background:var(--color-accent-200);display:flex;align-items:center;justify-content:center;color:var(--color-accent-800)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg></div>
+      <span style="font-size:16px;font-weight:700">从相册选择或拍照</span><span style="font-size:12px;color:var(--color-neutral-700)">面部或整体照片均可</span>
+    </button>
+  </sc-if>
+  <sc-if value="{{ photo }}" hint-placeholder-val="{{ false }}">
+    <div style="position:relative;width:100%;aspect-ratio:4/5;border-radius:32px;overflow:hidden;background:var(--color-surface)"><image-slot id="user-photo" shape="rect" placeholder="拖入一张本人照片"></image-slot>
+      <sc-if value="{{ checking }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:14px;right:14px;bottom:14px;background:rgba(32,30,29,.8);color:var(--color-neutral-100);border-radius:999px;padding:10px 16px;font-size:13px;text-align:center;pointer-events:none">正在按「{{ flowType }}」要求检查照片…</div></sc-if>
+    </div>
+    <div style="background:var(--color-neutral-100);border-radius:26px;padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:center"><span style="font-size:15px;font-weight:700">照片检查</span><span style="margin-left:auto;font-size:11px;color:var(--color-neutral-700)">不消耗积分</span></div>
+      <sc-for list="{{ checkList }}" as="c" hint-placeholder-count="3">
+        <div style="display:flex;align-items:center;gap:10px;font-size:13px">
+          <sc-if value="{{ c.isOk }}" hint-placeholder-val="{{ false }}"><span style="width:20px;height:20px;border-radius:50%;background:var(--color-accent-2-600);color:var(--color-neutral-100);display:flex;align-items:center;justify-content:center;flex:none"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span></sc-if>
+          <sc-if value="{{ c.isBad }}" hint-placeholder-val="{{ false }}"><span style="width:20px;height:20px;border-radius:50%;background:var(--color-accent-600);color:var(--color-neutral-100);display:flex;align-items:center;justify-content:center;flex:none;font-weight:700;font-size:13px">!</span></sc-if>
+          <sc-if value="{{ c.isWait }}" hint-placeholder-val="{{ true }}"><span style="width:20px;height:20px;border-radius:50%;border:2px solid var(--color-neutral-400);box-sizing:border-box;flex:none"></span></sc-if>
+          <span>{{ c.label }}</span>
+        </div>
+      </sc-for>
+      <sc-if value="{{ checkFail }}" hint-placeholder-val="{{ false }}"><div style="background:var(--color-accent-100);border-radius:18px;padding:12px 14px;font-size:13px;line-height:1.6;color:var(--color-accent-900)">{{ failReason }}</div></sc-if>
+      <sc-if value="{{ checkPass }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:var(--color-accent-2-800)">照片符合本任务要求</div></sc-if>
+    </div>
+  </sc-if>
+  <div style="font-size:12px;line-height:1.6;color:var(--color-neutral-700)">原图仅为执行任务临时上传处理，任务结束后清理；默认不用于模型训练。</div>
+</div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:14px 18px 30px;background:var(--color-bg);box-shadow:0 -6px 18px rgba(46,43,37,.08);display:flex;gap:10px">
+  <sc-if value="{{ checkFail }}" hint-placeholder-val="{{ false }}"><button onClick="{{ replacePhoto }}" style="flex:1;border:none;cursor:pointer;background:var(--color-text);color:var(--color-neutral-100);border-radius:999px;padding:15px;font-size:16px;font-weight:700">更换 / 补充照片</button></sc-if>
+  <sc-if value="{{ checkPass }}" hint-placeholder-val="{{ false }}"><button onClick="{{ goConfirm }}" style="flex:1;border:none;cursor:pointer;background:var(--color-accent-600);color:var(--color-neutral-100);border-radius:999px;padding:15px;font-size:16px;font-weight:700" style-hover="background:var(--color-accent-700)">下一步：确认积分</button></sc-if>
+  <sc-if value="{{ checking }}" hint-placeholder-val="{{ false }}"><div style="flex:1;text-align:center;border-radius:999px;padding:15px;background:var(--color-neutral-300);color:var(--color-neutral-800);font-size:15px">检查中…</div></sc-if>
+  <sc-if value="{{ noPhoto }}" hint-placeholder-val="{{ true }}"><div style="flex:1;text-align:center;border-radius:999px;padding:15px;background:var(--color-neutral-300);color:var(--color-neutral-800);font-size:15px">请先选择照片</div></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ sConfirm }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="height:100%;overflow-y:auto;padding:4px 18px 130px;display:flex;flex-direction:column;gap:14px;box-sizing:border-box">
+  <div style="display:flex;gap:14px;align-items:center;background:var(--color-neutral-100);border-radius:26px;padding:14px">
+    <div style="width:64px;height:80px;flex:none;border-radius:18px;overflow:hidden;background:var(--color-surface)"><image-slot id="user-photo" shape="rect" placeholder="照片"></image-slot></div>
+    <div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:12px;color:var(--color-neutral-700)">{{ cf.type }}</span><span style="font-size:17px;font-weight:700">{{ cf.title }}</span><span style="font-size:12px;color:var(--color-accent-2-800)">照片检查已通过</span></div>
+  </div>
+  <div style="background:var(--color-neutral-100);border-radius:26px;padding:16px 18px;display:flex;flex-direction:column;gap:9px">
+    <div style="font-size:15px;font-weight:700">本次输出</div>
+    <sc-for list="{{ cf.outputs }}" as="o" hint-placeholder-count="3"><div style="display:flex;gap:8px;font-size:13px"><span style="color:var(--color-accent-2-600)">●</span>{{ o.t }}</div></sc-for>
+  </div>
+  <div style="background:var(--color-accent-100);border-radius:26px;padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+    <div style="display:flex;align-items:baseline"><span style="font-size:14px">本次消耗</span><span style="margin-left:auto;font-family:var(--font-heading);font-size:30px;color:var(--color-accent-800)">{{ cf.cost }}</span><span style="font-size:13px;margin-left:4px">积分</span></div>
+    <div style="display:flex;font-size:13px;color:var(--color-neutral-800)"><span>当前可用</span><span style="margin-left:auto">{{ cf.balance }}</span></div>
+    <div style="display:flex;font-size:13px;color:var(--color-neutral-800)"><span>提交后可用</span><span style="margin-left:auto">{{ cf.after }}</span></div>
+    <div style="font-size:12px;line-height:1.6;color:var(--color-accent-900)">提交时预占积分，交付完整结果后核销；系统、模型或质量原因失败全部返还。</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;line-height:1.6;color:var(--color-neutral-700);padding:0 4px">
+    <span>· 预计处理时间 {{ cf.deadline }}，可离开页面，稍后在任务中心查看</span>
+    <span>· 结果为账号私有，可在任务中心长期回看，直到你删除</span>
+    <span>· 排队中可取消并全额返还；处理中暂不支持取消</span>
+  </div>
+  <sc-if value="{{ cf.insufficient }}" hint-placeholder-val="{{ false }}"><div style="background:var(--color-accent-200);border-radius:22px;padding:14px 16px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--color-accent-900)"><span style="flex:1">积分不足，未创建任务、未扣积分</span><button onClick="{{ goRecharge }}" style="border:none;cursor:pointer;background:var(--color-text);color:var(--color-neutral-100);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:700">去购买</button></div></sc-if>
+  <sc-if value="{{ cf.ineligible }}" hint-placeholder-val="{{ false }}"><div style="background:var(--color-neutral-200);border-radius:22px;padding:14px 16px;display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.6;color:var(--color-neutral-900)"><span style="flex:1">本版付费任务暂仅面向女性用户，未扣积分。你仍可浏览全部灵感内容。</span><button onClick="{{ goProfile }}" style="border:none;cursor:pointer;background:var(--color-text);color:var(--color-neutral-100);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:700;flex:none">查看资料</button></div></sc-if>
+</div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:14px 18px 30px;background:var(--color-bg);box-shadow:0 -6px 18px rgba(46,43,37,.08)">
+  <sc-if value="{{ cf.ok }}" hint-placeholder-val="{{ true }}"><button onClick="{{ submit }}" style="width:100%;border:none;cursor:pointer;background:var(--color-accent-600);color:var(--color-neutral-100);border-radius:999px;padding:15px;font-size:16px;font-weight:700" style-hover="background:var(--color-accent-700)">{{ submitLabel }}</button></sc-if>
+  <sc-if value="{{ cf.insufficient }}" hint-placeholder-val="{{ false }}"><div style="text-align:center;border-radius:999px;padding:15px;background:var(--color-neutral-300);color:var(--color-neutral-800);font-size:15px">积分不足</div></sc-if>
+  <sc-if value="{{ cf.ineligible }}" hint-placeholder-val="{{ false }}"><div style="text-align:center;border-radius:999px;padding:15px;background:var(--color-neutral-300);color:var(--color-neutral-800);font-size:15px">暂不可提交</div></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ sTask }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="height:100%;overflow-y:auto;padding:4px 18px 130px;display:flex;flex-direction:column;gap:16px;box-sizing:border-box">
+  <div style="display:flex;flex-direction:column;gap:6px">
+    <div style="display:flex;align-items:center;gap:8px"><span style="font-size:11px;padding:3px 10px;border-radius:999px;background:{{ tk.tagBg }};color:{{ tk.tagFg }}">{{ tk.statusLabel }}</span><span style="font-size:12px;color:var(--color-neutral-700)">{{ tk.typeLabel }} · {{ tk.time }}</span><span style="margin-left:auto;font-size:12px;color:var(--color-neutral-700)">{{ tk.ptsText }}</span></div>
+    <div style="font-size:22px;font-weight:700">{{ tk.name }}</div>
+  </div>
+
+  <sc-if value="{{ tk.notDone }}" hint-placeholder-val="{{ false }}">
+    <sc-if value="{{ tk.live }}" hint-placeholder-val="{{ false }}">
+      <div style="background:var(--color-neutral-100);border-radius:28px;padding:18px;display:flex;flex-direction:column;gap:12px">
+        <sc-for list="{{ tk.stages }}" as="g" hint-placeholder-count="5">
+          <div style="display:flex;align-items:center;gap:12px;font-size:14px">
+            <sc-if value="{{ g.done }}" hint-placeholder-val="{{ false }}"><span style="width:22px;height:22px;border-radius:50%;background:var(--color-accent-2-600);color:var(--color-neutral-100);display:flex;align-items:center;justify-content:center;flex:none"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span><span style="color:var(--color-neutral-700)">{{ g.n }}</span></sc-if>
+            <sc-if value="{{ g.now }}" hint-placeholder-val="{{ false }}"><span style="width:22px;height:22px;border-radius:50%;border:3px solid var(--color-accent-2-300);border-top-color:var(--color-accent-2-700);box-sizing:border-box;flex:none"></span><span style="font-weight:700">{{ g.n }}</span></sc-if>
+            <sc-if value="{{ g.todo }}" hint-placeholder-val="{{ true }}"><span style="width:22px;height:22px;border-radius:50%;border:2px solid var(--color-neutral-400);box-sizing:border-box;flex:none"></span><span style="color:var(--color-neutral-600)">{{ g.n }}</span></sc-if>
+          </div>
+        </sc-for>
+        <div style="font-size:12px;line-height:1.6;color:var(--color-neutral-700)">显示真实处理阶段。你可以离开页面，稍后从首页或任务中心回到此任务；网络中断不会被当作任务失败。</div>
+        <sc-if value="{{ tk.isQueued }}" hint-placeholder-val="{{ false }}"><button onClick="{{ tk.cancel }}" style="border:1px solid var(--color-divider);background:transparent;cursor:pointer;border-radius:999px;padding:11px;font-size:14px">取消任务（全额返还）</button></sc-if>
+      </div>
+    </sc-if>
+    <sc-if value="{{ tk.isFailed }}" hint-placeholder-val="{{ false }}">
+      <div style="background:var(--color-accent-100);border-radius:28px;padding:18px;display:flex;flex-direction:column;gap:10px">
+        <div style="font-size:15px;font-weight:700;color:var(--color-accent-900)">任务未能完成</div>
+        <div style="font-size:13px;line-height:1.6;color:var(--color-accent-900)">{{ tk.reason }}</div>
+        <div style="display:flex;align-items:center;gap:8px;background:var(--color-neutral-100);border-radius:999px;padding:9px 14px;font-size:13px"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-accent-2-600)"></span>{{ tk.refundText }}</div>
+        <button onClick="{{ tk.retry }}" style="border:none;cursor:pointer;background:var(--color-text);color:var(--color-neutral-100);border-radius:999px;padding:12px;font-size:14px;font-weight:700">换图重试（新任务，需重新确认积分）</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ tk.isCancelled }}" hint-placeholder-val="{{ false }}"><div style="background:var(--color-neutral-100);border-radius:28px;padding:18px;font-size:13px;line-height:1.6">任务已在排队阶段取消，不再继续处理。{{ tk.refundText }}。</div></sc-if>
+  </sc-if>
+
+  <sc-if value="{{ tk.isDone }}" hint-placeholder-val="{{ true }}">
+    <sc-if value="{{ tk.isImage }}" hint-placeholder-val="{{ false }}">
+      <div style="position:relative;width:100%;aspect-ratio:3/4;border-radius:32px;overflow:hidden;background:var(--color-surface)">
+        <sc-if value="{{ tk.showAfter }}" hint-placeholder-val="{{ true }}"><image-slot id="{{ tk.resultSlot }}" shape="rect" placeholder="生成效果图"></image-slot></sc-if>
+        <sc-if value="{{ tk.showBefore }}" hint-placeholder-val="{{ false }}"><image-slot id="user-photo" shape="rect" placeholder="原图"></image-slot></sc-if>
+        <span style="position:absolute;top:12px;left:12px;font-size:11px;padding:3px 10px;border-radius:999px;background:rgba(32,30,29,.75);color:var(--color-neutral-100);pointer-events:none">AI 生成</span>
+        <sc-if value="{{ tk.isBA }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:4px;background:var(--color-neutral-100);border-radius:999px;padding:4px"><button onClick="{{ tk.setBefore }}" style="border:none;cursor:pointer;border-radius:999px;padding:6px 14px;font-size:12px;background:{{ tk.baB.bg }};color:{{ tk.baB.fg }}">原图</button><button onClick="{{ tk.setAfter }}" style="border:none;cursor:pointer;border-radius:999px;padding:6px 14px;font-size:12px;background:{{ tk.baA.bg }};color:{{ tk.baA.fg }}">效果</button></div></sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ tk.isDiag }}" hint-placeholder-val="{{ false }}">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--color-neutral-100);border-radius:999px;padding:4px;position:sticky;top:0;z-index:2">
+        <sc-for list="{{ report.tabs }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.go }}" style="border:none;cursor:pointer;border-radius:999px;padding:8px 0;background:{{ c.bg }};color:{{ c.fg }};font-size:13px;font-weight:700">{{ c.l }}</button></sc-for>
+      </div>
+      <sc-if value="{{ report.overall }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="background:var(--color-accent-2-200);border-radius:28px;padding:18px;display:flex;flex-direction:column;gap:8px"><div style="font-family:var(--font-heading);font-size:13px;color:var(--color-accent-2-800)">Overall impression</div><div style="font-size:17px;font-weight:700;line-height:1.5">面部轮廓柔和，以曲线为主；视觉重心集中在眉眼之间。</div></div>
+          <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.7">
+            <div style="display:flex;gap:10px"><b style="flex:none;width:64px">线条感</b><span>曲线感为主，下颌与脸颊过渡圆润</span></div>
+            <div style="display:flex;gap:10px"><b style="flex:none;width:64px">当前风格</b><span>自然日常，妆发整体偏清淡</span></div>
+            <div style="display:flex;gap:10px"><b style="flex:none;width:64px">优化方向</b><span>通过眉形与发顶蓬松度提升上半部分的精神感；色彩上偏向柔和的冷调</span></div>
+          </div>
+          <div style="font-size:12px;line-height:1.6;color:var(--color-neutral-700)">依据：本次上传的正脸照片（自然光）。报告不推断年龄、职业或性格，也不做颜值评分。</div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ report.feature }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="background:var(--color-neutral-100);border-radius:28px;padding:18px;display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center"><span style="font-size:15px;font-weight:700">三庭比例</span><span style="margin-left:auto;font-size:11px;padding:2px 9px;border-radius:999px;background:var(--color-accent-2-200);color:var(--color-accent-2-900)">定量</span></div>
+            <sc-if value="{{ report.notOcc }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;height:34px;border-radius:999px;overflow:hidden;font-size:12px;font-weight:700">
+                <div style="width:32%;background:var(--color-accent-2-300);display:flex;align-items:center;justify-content:center">上 32%</div>
+                <div style="width:34%;background:var(--color-accent-2-400);display:flex;align-items:center;justify-content:center">中 34%</div>
+                <div style="width:34%;background:var(--color-accent-2-500);color:var(--color-neutral-100);display:flex;align-items:center;justify-content:center">下 34%</div>
+              </div>
+              <div style="font-size:12px;line-height:1.6;color:var(--color-neutral-700)">发际线→眉部 / 眉部→鼻底 / 鼻底→下巴的高度占比。比例用于说明结构，不作为美丑标准。</div>
+              <div style="display:flex;align-items:baseline;gap:8px;padding-top:4px"><span style="font-size:14px;font-weight:700">面部长宽比</span><span style="font-family:var(--font-heading);font-size:20px">1.36 : 1</span></div>
+              <div style="font-size:12px;line-height:1.6;color:var(--color-neutral-700)">面部边界：发际线至下巴 / 双侧颧骨最宽处</div>
+            </sc-if>
+            <sc-if value="{{ report.occ }}" hint-placeholder-val="{{ false }}">
+              <div style="background:var(--color-accent-100);border-radius:20px;padding:12px 14px;font-size:13px;line-height:1.6;color:var(--color-accent-900)"><b>无法可靠测量</b><br>发际线被刘海遮挡，无法定位上庭起点，三庭比例与面部长宽比不显示数值。可撩起刘海、正对镜头补拍后重新测量。</div>
+            </sc-if>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <sc-for list="{{ report.features }}" as="r" hint-placeholder-count="5">
+              <div style="display:flex;gap:12px;padding:12px 4px;border-bottom:1px solid var(--color-divider)"><span style="flex:none;width:76px;font-size:13px;color:var(--color-neutral-700)">{{ r.k }}</span><span style="display:flex;flex-direction:column;gap:2px;flex:1"><span style="font-size:14px;font-weight:700">{{ r.v }}</span><span style="font-size:12px;color:var(--color-neutral-700)">{{ r.n }}</span></span><span style="font-size:10px;padding:2px 8px;border-radius:999px;background:var(--color-neutral-200);color:var(--color-neutral-800);align-self:flex-start">{{ r.kind }}</span></div>
+            </sc-for>
+          </div>
+          <div style="background:var(--color-accent-2-100);border-radius:24px;padding:15px 18px;font-size:13px;line-height:1.7;color:var(--color-accent-2-900)"><b>建议</b><br>眉峰可略微上提以平衡较宽的眉眼间距；腮红斜扫向太阳穴，收窄面中视觉宽度。</div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ report.hair }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="font-size:12px;color:var(--color-neutral-700)">当前发型特点</div>
+          <sc-for list="{{ report.hairA }}" as="r" hint-placeholder-count="5"><div style="display:flex;gap:12px;font-size:13px;line-height:1.6"><b style="flex:none;width:76px">{{ r.k }}</b><span>{{ r.v }}</span></div></sc-for>
+          <div style="background:var(--color-accent-100);border-radius:24px;padding:16px 18px;display:flex;flex-direction:column;gap:8px"><div style="font-size:14px;font-weight:700;color:var(--color-accent-900)">可优化点</div><sc-for list="{{ report.hairOpt }}" as="o" hint-placeholder-count="3"><div style="font-size:13px;line-height:1.6;color:var(--color-accent-900)">· {{ o.t }}</div></sc-for></div>
+          <div style="font-size:12px;color:var(--color-neutral-700)">匹配的发型模板</div>
+          <div style="display:flex;gap:8px"><button onClick="{{ report.openH2 }}" style="flex:1;border:none;cursor:pointer;background:var(--color-neutral-100);border-radius:20px;padding:12px;font-size:13px;font-weight:700;text-align:left">韩系空气刘海长发 →</button><button onClick="{{ report.openH1 }}" style="flex:1;border:none;cursor:pointer;background:var(--color-neutral-100);border-radius:20px;padding:12px;font-size:13px;font-weight:700;text-align:left">法式慵懒锁骨发 →</button></div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ report.color }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="background:var(--color-neutral-100);border-radius:28px;padding:18px;display:flex;flex-direction:column;gap:10px">
+            <div style="font-size:11px;color:var(--color-neutral-700)">四季十二型 · 分类体系 v1.2</div>
+            <div style="font-size:22px;font-weight:700">夏季 · 柔和型</div>
+            <div style="font-size:12px;color:var(--color-neutral-800)">候选倾向：夏季柔和（主） / 秋季柔和 · 判断把握：中</div>
+            <div style="display:flex;flex-direction:column;gap:8px;padding-top:4px">
+              <div style="display:flex;align-items:center;gap:10px;font-size:12px"><span style="width:34px">冷暖</span><div style="flex:1;height:8px;border-radius:999px;background:linear-gradient(90deg,#8fa3b8,#d6a77a);position:relative"><div style="position:absolute;left:30%;top:-4px;width:16px;height:16px;border-radius:50%;background:var(--color-neutral-100);border:3px solid var(--color-text);box-sizing:border-box"></div></div><span style="width:30px;text-align:right">偏冷</span></div>
+              <div style="display:flex;align-items:center;gap:10px;font-size:12px"><span style="width:34px">明暗</span><div style="flex:1;height:8px;border-radius:999px;background:linear-gradient(90deg,#f1ebe2,#4a4038);position:relative"><div style="position:absolute;left:42%;top:-4px;width:16px;height:16px;border-radius:50%;background:var(--color-neutral-100);border:3px solid var(--color-text);box-sizing:border-box"></div></div><span style="width:30px;text-align:right">中等</span></div>
+              <div style="display:flex;align-items:center;gap:10px;font-size:12px"><span style="width:34px">清浊</span><div style="flex:1;height:8px;border-radius:999px;background:linear-gradient(90deg,#e0567a,#a99a96);position:relative"><div style="position:absolute;left:70%;top:-4px;width:16px;height:16px;border-radius:50%;background:var(--color-neutral-100);border:3px solid var(--color-text);box-sizing:border-box"></div></div><span style="width:30px;text-align:right">偏柔</span></div>
+            </div>
+            <div style="font-size:12px;line-height:1.6;color:var(--color-neutral-700)">判断理由：肤色在自然光下偏粉调，唇色与发色对比较低，低饱和颜色在面部更协调。</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px"><div style="font-size:14px;font-weight:700">推荐色板</div><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px"><sc-for list="{{ report.rec }}" as="c" hint-placeholder-count="6"><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:100%;aspect-ratio:1;border-radius:50%;background:{{ c.c }}"></div><span style="font-size:10px;color:var(--color-neutral-800)">{{ c.n }}</span></div></sc-for></div></div>
+          <div style="display:flex;flex-direction:column;gap:8px"><div style="font-size:14px;font-weight:700">谨慎使用</div><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px"><sc-for list="{{ report.avoid }}" as="c" hint-placeholder-count="4"><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:100%;aspect-ratio:1;border-radius:50%;background:{{ c.c }};opacity:.85"></div><span style="font-size:10px;color:var(--color-neutral-800)">{{ c.n }}</span></div></sc-for></div></div>
+          <div style="display:flex;flex-direction:column;gap:2px"><sc-for list="{{ report.adv }}" as="r" hint-placeholder-count="3"><div style="display:flex;gap:12px;padding:11px 4px;border-bottom:1px solid var(--color-divider);font-size:13px;line-height:1.6"><b style="flex:none;width:40px">{{ r.k }}</b><span>{{ r.v }}</span></div></sc-for></div>
+          <button onClick="{{ report.openM3 }}" style="border:none;cursor:pointer;background:var(--color-accent-2-200);border-radius:22px;padding:14px 16px;font-size:13px;font-weight:700;text-align:left;color:var(--color-accent-2-900)">匹配妆容：冷调通勤妆 →</button>
+          <div style="font-size:12px;line-height:1.6;color:var(--color-neutral-700)">基于照片的线上判断，受光线与相机影响，不等同于线下实测结论。如需确认细分类型，可在白天窗边自然光下素颜补拍。</div>
+        </div>
+      </sc-if>
+    </sc-if>
+
+    <sc-if value="{{ tk.isHair }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="font-size:14px;line-height:1.7;color:var(--color-neutral-800)">柔和的发尾内扣与八字刘海，修饰额头宽度，发顶蓬松让头部轮廓更圆润，与你曲线为主的面部线条协调。</div>
+        <sc-if value="{{ tk.pro }}" hint-placeholder-val="{{ true }}">
+          <div style="background:var(--color-accent-100);border-radius:26px;padding:16px 18px;display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;align-items:center;gap:8px"><span style="font-size:11px;padding:3px 10px;border-radius:999px;background:var(--color-accent-600);color:var(--color-neutral-100)">需专业处理</span><span style="font-size:14px;font-weight:700;color:var(--color-accent-900)">剪发</span></div>
+            <div style="font-size:13px;line-height:1.6;color:var(--color-accent-900)">长度与层次需要理发师修剪，在家几步无法完成。</div>
+            <div style="font-size:13px;line-height:1.6;color:var(--color-accent-900)"><b>沟通要点：</b>长度停在锁骨上方1–2cm；发尾打薄做内扣层次；刘海长度到颧骨上缘，两侧略长。</div>
+          </div>
+        </sc-if>
+        <div style="display:flex;align-items:center;gap:8px"><span style="font-size:11px;padding:3px 10px;border-radius:999px;background:var(--color-accent-2-600);color:var(--color-neutral-100)">日常造型</span><span style="font-size:15px;font-weight:700">简单做发型步骤</span></div>
+        <sc-for list="{{ tk.hairSteps }}" as="h" hint-placeholder-count="4">
+          <div style="display:flex;gap:12px"><span style="width:28px;height:28px;flex:none;border-radius:50%;background:var(--color-accent-2-200);display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-size:13px;color:var(--color-accent-2-900)">{{ h.idx }}</span><div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:14px;font-weight:700">{{ h.t }}</span><span style="font-size:13px;line-height:1.6;color:var(--color-neutral-800)">{{ h.d }}</span></div></div>
+        </sc-for>
+        <div style="background:var(--color-neutral-100);border-radius:22px;padding:14px 16px;display:flex;flex-direction:column;gap:8px"><div style="font-size:13px;font-weight:700">所需工具</div><div style="display:flex;flex-wrap:wrap;gap:6px"><span style="font-size:12px;padding:4px 12px;border-radius:999px;background:var(--color-neutral-200)">吹风机</span><span style="font-size:12px;padding:4px 12px;border-radius:999px;background:var(--color-neutral-200)">圆梳</span><span style="font-size:12px;padding:4px 12px;border-radius:999px;background:var(--color-neutral-200)">32mm卷发棒</span><span style="font-size:12px;padding:4px 12px;border-radius:999px;background:var(--color-neutral-200)">发油</span></div><div style="font-size:12px;line-height:1.6;color:var(--color-neutral-700)">打理要点：每6–8周修剪一次发尾，保持轮廓。</div></div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ tk.isMakeup }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+          <sc-for list="{{ tk.specs }}" as="p" hint-placeholder-count="3"><div style="background:var(--color-neutral-100);border-radius:18px;padding:9px 12px;display:flex;flex-direction:column"><span style="font-size:10px;color:var(--color-neutral-700)">{{ p.k }}</span><span style="font-size:13px;font-weight:700">{{ p.v }}</span></div></sc-for>
+        </div>
+        <div style="font-size:12px;line-height:1.6;color:var(--color-neutral-700)">效果图与教程来自同一份妆容方案。修容只改变明暗，不改变眼睛大小、鼻形或下颌结构。</div>
+        <sc-for list="{{ tk.mkSteps }}" as="m" hint-placeholder-count="5">
+          <div style="background:var(--color-neutral-100);border-radius:22px;overflow:hidden">
+            <button onClick="{{ m.toggle }}" style="width:100%;display:flex;align-items:center;gap:12px;border:none;background:transparent;cursor:pointer;padding:13px 16px;text-align:left;color:var(--color-text)"><span style="width:26px;height:26px;flex:none;border-radius:50%;background:var(--color-accent-200);display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-size:12px;color:var(--color-accent-900)">{{ m.idx }}</span><span style="font-size:14px;font-weight:700;flex:1">{{ m.part }}</span><span style="font-size:12px;color:var(--color-neutral-700)">{{ m.prod }}</span></button>
+            <sc-if value="{{ m.open }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:0 16px 16px 54px;display:flex;flex-direction:column;gap:7px;font-size:13px;line-height:1.55">
+                <div style="display:flex;gap:8px"><span style="flex:none;width:36px;color:var(--color-neutral-700)">颜色</span><span>{{ m.color }}</span></div>
+                <div style="display:flex;gap:8px"><span style="flex:none;width:36px;color:var(--color-neutral-700)">落点</span><span>{{ m.where }}</span></div>
+                <div style="display:flex;gap:8px"><span style="flex:none;width:36px;color:var(--color-neutral-700)">动作</span><span>{{ m.act }}</span></div>
+                <div style="display:flex;gap:8px"><span style="flex:none;width:36px;color:var(--color-neutral-700)">用量</span><span>{{ m.amt }}</span></div>
+                <div style="background:var(--color-accent-2-100);border-radius:14px;padding:8px 12px;color:var(--color-accent-2-900)">为什么：{{ m.why }}</div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ tk.isPortrait }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><sc-for list="{{ tk.specs }}" as="p" hint-placeholder-count="4"><div style="background:var(--color-neutral-100);border-radius:18px;padding:9px 14px;display:flex;flex-direction:column"><span style="font-size:10px;color:var(--color-neutral-700)">{{ p.k }}</span><span style="font-size:13px;font-weight:700">{{ p.v }}</span></div></sc-for></div>
+        <sc-if value="{{ tk.isId }}" hint-placeholder-val="{{ false }}"><div style="background:var(--color-accent-100);border-radius:22px;padding:13px 16px;font-size:13px;line-height:1.6;color:var(--color-accent-900)">已按模板规格输出尺寸、背景与构图，保留真实面部特征。是否被具体受理方接受，以对方要求为准。</div></sc-if>
+        <sc-if value="{{ tk.notId }}" hint-placeholder-val="{{ true }}"><div style="font-size:13px;line-height:1.6;color:var(--color-neutral-800)">参考模板迁移了服装、场景、姿势与光线，人物保持本人辨识度。</div></sc-if>
+        <button onClick="{{ tk.retry }}" style="border:1px solid var(--color-divider);background:transparent;cursor:pointer;border-radius:999px;padding:12px;font-size:14px">再次生成（新任务，需确认积分）</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ tk.isProblem }}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{ tk.isAfter }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <sc-if value="{{ tk.isGen }}" hint-placeholder-val="{{ false }}"><div style="background:var(--color-neutral-200);border-radius:20px;padding:12px 14px;font-size:12px;line-height:1.6">这是生成效果图点评：仅评价视觉效果，不代表真实化妆手法或产品使用。</div></sc-if>
+          <div style="background:var(--color-accent-2-200);border-radius:28px;padding:18px;font-size:15px;font-weight:700;line-height:1.6">整体妆容干净，色调统一在暖粉色系，日常场景完成度较高。</div>
+          <div style="font-size:15px;font-weight:700">做得好的地方</div>
+          <sc-for list="{{ D_GOOD }}" as="g" hint-placeholder-count="2"><div style="background:var(--color-neutral-100);border-radius:22px;padding:14px 16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:14px;font-weight:700;color:var(--color-accent-2-800)">{{ g.part }}</span><span style="font-size:13px;line-height:1.6">{{ g.basis }}</span><span style="font-size:12px;color:var(--color-neutral-700)">{{ g.why }}</span></div></sc-for>
+          <div style="font-size:15px;font-weight:700">可改进 · 按优先级</div>
+          <sc-for list="{{ D_IMPROVE }}" as="g" hint-placeholder-count="3"><div style="background:var(--color-neutral-100);border-radius:22px;padding:14px 16px;display:flex;flex-direction:column;gap:6px"><div style="display:flex;align-items:center;gap:8px"><span style="width:22px;height:22px;border-radius:50%;background:var(--color-accent-600);color:var(--color-neutral-100);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">{{ g.p }}</span><span style="font-size:14px;font-weight:700">{{ g.part }}</span></div><div style="font-size:13px;line-height:1.6"><span style="color:var(--color-neutral-700)">依据：</span>{{ g.basis }}</div><div style="font-size:13px;line-height:1.6"><span style="color:var(--color-neutral-700)">原因：</span>{{ g.why }}</div><div style="background:var(--color-accent-100);border-radius:14px;padding:9px 12px;font-size:13px;line-height:1.6;color:var(--color-accent-900)">调整：{{ g.fix }}</div></div></sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ tk.isBare }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="background:var(--color-neutral-100);border-radius:24px;padding:16px 18px;display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:var(--color-neutral-700)">可见特点</span><span style="font-size:14px;line-height:1.6">{{ tk.bare.see }}</span></div>
+          <div style="background:var(--color-accent-2-200);border-radius:24px;padding:16px 18px;display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:var(--color-accent-2-900)">妆造方向</span><span style="font-size:14px;font-weight:700;line-height:1.6">{{ tk.bare.dir }}</span></div>
+          <div style="font-size:15px;font-weight:700">操作步骤</div>
+          <sc-for list="{{ tk.bareSteps }}" as="b" hint-placeholder-count="4"><div style="display:flex;gap:12px"><span style="width:28px;height:28px;flex:none;border-radius:50%;background:var(--color-accent-200);display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-size:13px;color:var(--color-accent-900)">{{ b.idx }}</span><div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:14px;font-weight:700">{{ b.t }}</span><span style="font-size:12px;color:var(--color-neutral-700)">{{ b.prod }} · {{ b.amt }}</span><span style="font-size:13px;line-height:1.6">{{ b.act }}</span></div></div></sc-for>
+          <div style="background:var(--color-accent-100);border-radius:22px;padding:14px 16px;display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:700;color:var(--color-accent-900)">易错点</span><sc-for list="{{ tk.barePit }}" as="p" hint-placeholder-count="3"><span style="font-size:13px;line-height:1.6;color:var(--color-accent-900)">· {{ p.t }}</span></sc-for></div>
+          <div style="font-size:12px;line-height:1.6;color:var(--color-neutral-700)">仅提供妆造修饰建议，不做疾病诊断，不推断成因。</div>
+        </div>
+      </sc-if>
+    </sc-if>
+  </sc-if>
+</div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:12px 18px 28px;background:var(--color-bg);box-shadow:0 -6px 18px rgba(46,43,37,.08);display:grid;grid-template-columns:repeat(4,1fr);gap:6px">
+  <button onClick="{{ tk.save }}" style="border:none;cursor:pointer;background:var(--color-neutral-100);border-radius:20px;padding:10px 0;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--color-text)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>保存</button>
+  <button onClick="{{ tk.share }}" style="border:none;cursor:pointer;background:var(--color-neutral-100);border-radius:20px;padding:10px 0;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--color-text)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"></path></svg>分享</button>
+  <button onClick="{{ tk.fb }}" style="border:none;cursor:pointer;background:var(--color-neutral-100);border-radius:20px;padding:10px 0;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--color-text)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>反馈</button>
+  <button onClick="{{ tk.del }}" style="border:none;cursor:pointer;background:var(--color-neutral-100);border-radius:20px;padding:10px 0;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--color-accent-800)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>删除</button>
+</div>
+</sc-if>
+<sc-if value="{{ sPoints }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="height:100%;overflow-y:auto;padding:4px 18px 60px;display:flex;flex-direction:column;gap:18px;box-sizing:border-box">
+  <div style="position:relative;background:var(--color-accent-200);border-radius:32px;padding:22px;overflow:hidden;display:flex;flex-direction:column;gap:6px">
+    <div style="position:absolute;right:-30px;top:-40px;width:140px;height:140px;border-radius:50%;background:var(--color-accent-300)"></div>
+    <span style="position:relative;font-size:13px;color:var(--color-accent-900)">可用积分</span>
+    <span style="position:relative;font-family:var(--font-heading);font-size:44px;line-height:1.05">{{ balance }}</span>
+    <span style="position:relative;font-size:12px;color:var(--color-accent-900)">另有 {{ held }} 积分预占于进行中任务，完成后核销、失败返还</span>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:17px;font-weight:700">积分包</span><span style="font-family:var(--font-heading);font-size:13px;color:var(--color-accent-700)">Packs</span><span style="margin-left:auto;font-size:11px;color:var(--color-neutral-700)">示例价格 · 后台配置</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <sc-for list="{{ packs }}" as="p" hint-placeholder-count="4">
+        <button onClick="{{ p.buy }}" style="text-align:left;border:none;cursor:pointer;background:var(--color-neutral-100);border-radius:26px;padding:16px;display:flex;flex-direction:column;gap:4px;color:var(--color-text)" style-hover="background:var(--color-accent-100)">
+          <span style="font-family:var(--font-heading);font-size:26px">{{ p.pts }}</span><span style="font-size:12px;color:var(--color-neutral-700)">积分</span>
+          <span style="font-size:17px;font-weight:700;margin-top:6px">{{ p.priceText }}</span>
+          <span style="font-size:11px;color:var(--color-neutral-700)">{{ p.unit }}</span>
+          <sc-if value="{{ p.hasTag }}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-start;font-size:11px;padding:2px 9px;border-radius:999px;background:var(--color-accent-2-200);color:var(--color-accent-2-900);margin-top:4px">{{ p.tag }}</span></sc-if>
+        </button>
+      </sc-for>
+    </div>
+    <div style="font-size:11px;line-height:1.6;color:var(--color-neutral-700)">购买量越大单位价格越低，无隐藏限制。有效期与退款规则以正式公布为准。</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:4px">
+    <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px"><span style="font-size:17px;font-weight:700">积分流水</span><button onClick="{{ goOrders }}" style="margin-left:auto;border:none;background:transparent;cursor:pointer;font-size:13px;color:var(--color-accent-700)">订单记录 →</button></div>
+    <sc-for list="{{ ledgerList }}" as="l" hint-placeholder-count="5">
+      <div style="display:flex;align-items:center;gap:10px;padding:12px 4px;border-bottom:1px solid var(--color-divider)"><div style="display:flex;flex-direction:column;gap:2px;flex:1"><span style="font-size:14px">{{ l.label }}</span><span style="font-size:11px;color:var(--color-neutral-700)">{{ l.time }}</span></div><sc-if value="{{ l.isHold }}" hint-placeholder-val="{{ false }}"><span style="font-size:10px;padding:2px 8px;border-radius:999px;background:var(--color-accent-2-200);color:var(--color-accent-2-900)">预占</span></sc-if><span style="font-family:var(--font-heading);font-size:16px;color:{{ l.fg }}">{{ l.amtText }}</span></div>
+    </sc-for>
+    <sc-if value="{{ ledgerEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding:24px 0;text-align:center;font-size:13px;color:var(--color-neutral-700)">暂无积分记录</div></sc-if>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ sOrders }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="height:100%;overflow-y:auto;padding:4px 18px 60px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box">
+  <sc-for list="{{ orders }}" as="o" hint-placeholder-count="2">
+    <div style="background:var(--color-neutral-100);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;align-items:baseline"><span style="font-size:16px;font-weight:700">{{ o.pack }}</span><span style="margin-left:auto;font-family:var(--font-heading);font-size:18px">{{ o.price }}</span></div>
+      <div style="font-size:12px;color:var(--color-accent-2-800)">{{ o.status }}</div>
+      <div style="display:flex;font-size:11px;color:var(--color-neutral-700)"><span>{{ o.no }}</span><span style="margin-left:auto">{{ o.time }}</span></div>
+    </div>
+  </sc-for>
+  <sc-if value="{{ noOrders }}" hint-placeholder-val="{{ false }}"><div style="padding:60px 0;text-align:center;font-size:13px;color:var(--color-neutral-700)">暂无购买记录</div></sc-if>
+  <div style="font-size:11px;line-height:1.6;color:var(--color-neutral-700);padding:4px">支付成功但暂未到账时会显示处理中并自动核对，无需重新付费。</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ sProfile }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="height:100%;overflow-y:auto;padding:4px 18px 130px;display:flex;flex-direction:column;gap:18px;box-sizing:border-box">
+  <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;color:var(--color-neutral-700)">昵称</span><input value="{{ nickInput }}" onChange="{{ setNick }}" style="height:46px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-neutral-100);padding:0 18px;font-size:15px;outline:none;color:var(--color-text)"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;color:var(--color-neutral-700)">身高</span><div style="display:flex;align-items:center;height:46px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-neutral-100);padding:0 18px"><input value="{{ ph }}" onChange="{{ setPh }}" style="flex:1;width:100%;border:none;background:transparent;font-size:15px;outline:none;color:var(--color-text)"><span style="font-size:13px;color:var(--color-neutral-700)">cm</span></div></div>
+    <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;color:var(--color-neutral-700)">体重</span><div style="display:flex;align-items:center;height:46px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-neutral-100);padding:0 18px"><input value="{{ pw }}" onChange="{{ setPw }}" style="flex:1;width:100%;border:none;background:transparent;font-size:15px;outline:none;color:var(--color-text)"><span style="font-size:13px;color:var(--color-neutral-700)">kg</span></div></div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;color:var(--color-neutral-700)">性别</span><div style="display:flex;gap:8px"><sc-for list="{{ genders }}" as="g" hint-placeholder-count="2"><button onClick="{{ g.go }}" style="border:none;cursor:pointer;border-radius:999px;padding:9px 24px;background:{{ g.bg }};color:{{ g.fg }};font-size:14px">{{ g.l }}</button></sc-for></div>
+    <sc-if value="{{ notFemale }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;line-height:1.6;color:var(--color-accent-800)">本版付费任务暂仅面向女性用户，可继续浏览公开灵感内容。</span></sc-if>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px"><div style="display:flex"><span style="font-size:13px;color:var(--color-neutral-700)">妆造偏好</span><button onClick="{{ clearPrefs }}" style="margin-left:auto;border:none;background:transparent;cursor:pointer;font-size:12px;color:var(--color-accent-700)">清空</button></div><div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ prefChips }}" as="c" hint-placeholder-count="7"><button onClick="{{ c.go }}" style="border:none;cursor:pointer;border-radius:999px;padding:7px 15px;background:{{ c.bg }};color:{{ c.fg }};font-size:13px">{{ c.l }}</button></sc-for></div></div>
+  <div style="font-size:12px;line-height:1.6;color:var(--color-neutral-700)">以上信息由你主动填写，不从照片估算；均非必填，偏好仅用于调整推荐排序。</div>
+</div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:14px 18px 30px;background:var(--color-bg);box-shadow:0 -6px 18px rgba(46,43,37,.08)"><button onClick="{{ saveProfile }}" style="width:100%;border:none;cursor:pointer;background:var(--color-accent-600);color:var(--color-neutral-100);border-radius:999px;padding:15px;font-size:16px;font-weight:700" style-hover="background:var(--color-accent-700)">保存</button></div>
+</sc-if>
+
+<sc-if value="{{ sFavs }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="height:100%;overflow-y:auto;padding:4px 18px 60px;display:flex;flex-direction:column;gap:14px;box-sizing:border-box">
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--color-neutral-100);border-radius:999px;padding:4px"><sc-for list="{{ favCats }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.go }}" style="border:none;cursor:pointer;border-radius:999px;padding:8px 0;background:{{ c.bg }};color:{{ c.fg }};font-size:13px;font-weight:700">{{ c.l }}</button></sc-for></div>
+  <sc-for list="{{ favList }}" as="c" hint-placeholder-count="2">
+    <div onClick="{{ c.open }}" style="display:flex;gap:14px;align-items:center;background:var(--color-neutral-100);border-radius:24px;padding:10px;cursor:pointer">
+      <div style="width:72px;height:90px;flex:none;border-radius:18px;overflow:hidden;background:var(--color-surface)"><image-slot id="{{ c.slot }}" shape="rect" placeholder="封面"></image-slot></div>
+      <div style="display:flex;flex-direction:column;gap:4px;flex:1"><span style="font-size:15px;font-weight:700">{{ c.name }}</span><span style="font-size:12px;color:var(--color-neutral-700)">{{ c.catLabel }} · {{ c.sub }} · {{ c.ptsText }}</span><sc-if value="{{ c.offline }}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-start;font-size:11px;padding:2px 9px;border-radius:999px;background:var(--color-neutral-300);color:var(--color-neutral-900)">已下架 · 无法发起新任务</span></sc-if></div>
+      <button onClick="{{ c.toggleFav }}" style="border:none;background:transparent;cursor:pointer;font-size:12px;color:var(--color-accent-700);padding:8px">取消收藏</button>
+    </div>
+  </sc-for>
+  <sc-if value="{{ favEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding:50px 0;text-align:center;font-size:13px;color:var(--color-neutral-700)">这个分类还没有收藏</div></sc-if>
+  <div style="font-size:11px;line-height:1.6;color:var(--color-neutral-700)">收藏只保存模板关联，不等于保存你的生成结果；生成结果请在任务中心查看。</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ sFeedback }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="height:100%;overflow-y:auto;padding:4px 18px 130px;display:flex;flex-direction:column;gap:16px;box-sizing:border-box">
+  <sc-if value="{{ fbNotSent }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:15px;font-weight:700">反馈类型</span><div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ fbCats }}" as="c" hint-placeholder-count="5"><button onClick="{{ c.go }}" style="border:none;cursor:pointer;border-radius:999px;padding:7px 14px;background:{{ c.bg }};color:{{ c.fg }};font-size:13px">{{ c.l }}</button></sc-for></div></div>
+    <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:15px;font-weight:700">关联任务</span><div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ fbTasks }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.go }}" style="border:none;cursor:pointer;border-radius:999px;padding:7px 14px;background:{{ c.bg }};color:{{ c.fg }};font-size:12px">{{ c.name }}</button></sc-for></div><span style="font-size:11px;color:var(--color-neutral-700)">关联后自动带入定位信息，不会公开你的照片。</span></div>
+    <textarea value="{{ fbText }}" onChange="{{ setFbText }}" placeholder="描述你遇到的情况或建议" style="min-height:120px;border-radius:24px;border:1px solid var(--color-divider);background:var(--color-neutral-100);padding:14px 16px;font-size:14px;resize:none;outline:none;color:var(--color-text)"></textarea>
+    <div style="width:88px;height:88px;border-radius:22px;overflow:hidden;background:var(--color-neutral-100)"><image-slot id="feedback-attach" shape="rect" placeholder="+ 附图"></image-slot></div>
+  </sc-if>
+  <sc-if value="{{ fbSent }}" hint-placeholder-val="{{ false }}"><div style="background:var(--color-accent-2-200);border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:6px"><span style="font-size:17px;font-weight:700">已提交，感谢反馈</span><span style="font-size:13px;color:var(--color-accent-2-900)">处理进度与回复会显示在下方记录中。</span></div></sc-if>
+  <sc-if value="{{ hasFeedbacks }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:15px;font-weight:700;margin-bottom:6px">我的反馈</span>
+      <sc-for list="{{ feedbacks }}" as="f" hint-placeholder-count="1"><div style="padding:12px 4px;border-bottom:1px solid var(--color-divider);display:flex;flex-direction:column;gap:4px"><div style="display:flex;font-size:12px;color:var(--color-neutral-700)"><span>{{ f.cat }}</span><span style="margin-left:auto">{{ f.time }}</span></div><span style="font-size:14px">{{ f.text }}</span><span style="font-size:12px;color:var(--color-accent-2-800)">{{ f.status }}</span></div></sc-for>
+    </div>
+  </sc-if>
+</div>
+<sc-if value="{{ fbNotSent }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;left:0;right:0;bottom:0;padding:14px 18px 30px;background:var(--color-bg);box-shadow:0 -6px 18px rgba(46,43,37,.08)"><button onClick="{{ fbSubmit }}" style="width:100%;border:none;cursor:pointer;background:var(--color-accent-600);color:var(--color-neutral-100);border-radius:999px;padding:15px;font-size:16px;font-weight:700" style-hover="background:var(--color-accent-700)">提交反馈</button></div></sc-if>
+</sc-if>
+
+<sc-if value="{{ sInvite }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="height:100%;overflow-y:auto;padding:4px 18px 130px;display:flex;flex-direction:column;gap:16px;box-sizing:border-box">
+  <div style="position:relative;background:var(--color-accent-2-200);border-radius:32px;padding:24px 22px;overflow:hidden;display:flex;flex-direction:column;gap:12px">
+    <div style="position:absolute;right:-36px;top:-36px;width:150px;height:150px;border-radius:50%;background:var(--color-accent-2-300)"></div>
+    <div style="position:relative;font-family:var(--font-heading);font-size:14px;color:var(--color-accent-2-800)">Invite a friend</div>
+    <div style="position:relative;font-size:22px;font-weight:700;line-height:1.35">好友注册成功<br>你们各得 20 积分</div>
+    <div style="position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div style="background:var(--color-neutral-100);border-radius:20px;padding:12px 14px;display:flex;flex-direction:column"><span style="font-size:11px;color:var(--color-neutral-700)">你获得</span><span style="font-family:var(--font-heading);font-size:22px">+20</span></div>
+      <div style="background:var(--color-neutral-100);border-radius:20px;padding:12px 14px;display:flex;flex-direction:column"><span style="font-size:11px;color:var(--color-neutral-700)">好友获得</span><span style="font-family:var(--font-heading);font-size:22px">+20</span><span style="font-size:10px;color:var(--color-neutral-700)">另享注册赠送 100</span></div>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.6;color:var(--color-neutral-800)">
+    <span style="font-size:15px;font-weight:700;color:var(--color-text)">规则</span>
+    <span>· 好友通过你的入口首次注册有效账号即到账，无需完成付费任务</span>
+    <span>· 已有账号、自邀、重复注册不发放奖励</span>
+    <span>· 每位新用户只绑定首次有效的邀请者</span>
+    <span>· 每日最多 5 人，累计最多 50 人（示例值，后台配置）</span>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:15px;font-weight:700;margin-bottom:6px">邀请记录</span>
+    <sc-for list="{{ invites }}" as="v" hint-placeholder-count="2"><div style="padding:12px 4px;border-bottom:1px solid var(--color-divider);display:flex;flex-direction:column;gap:3px"><div style="display:flex;font-size:14px"><span>{{ v.n }}</span><span style="margin-left:auto;font-size:11px;color:var(--color-neutral-700)">{{ v.t }}</span></div><sc-if value="{{ v.ok }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;color:var(--color-accent-2-800)">{{ v.st }}</span></sc-if><sc-if value="{{ v.bad }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:var(--color-neutral-700)">{{ v.st }}</span></sc-if></div></sc-for>
+  </div>
+</div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:14px 18px 30px;background:var(--color-bg);box-shadow:0 -6px 18px rgba(46,43,37,.08)"><button onClick="{{ share }}" style="width:100%;border:none;cursor:pointer;background:var(--color-accent-2-600);color:var(--color-neutral-100);border-radius:999px;padding:15px;font-size:16px;font-weight:700" style-hover="background:var(--color-accent-2-700)">分享邀请卡片</button></div>
+</sc-if>
+
+<sc-if value="{{ sPrivacy }}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="height:100%;overflow-y:auto;padding:4px 18px 60px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box">
+  <div style="background:var(--color-neutral-100);border-radius:26px;padding:18px;display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.7">
+    <span style="font-size:15px;font-weight:700">照片如何被处理</span>
+    <span>· 原始照片在本机选择，云端仅为执行任务临时处理，任务结束后清理</span>
+    <span>· 生成图、报告与步骤为账号私有结果，可在任务中心回看，直到你删除</span>
+    <span>· 默认不将你的照片用于模型训练</span>
+    <span>· 分享只包含你选中的结果，生成图标明 AI 生成</span>
+  </div>
+  <button onClick="{{ delAll }}" style="border:none;cursor:pointer;background:var(--color-neutral-100);border-radius:999px;padding:14px;font-size:14px;color:var(--color-accent-800)">删除全部任务结果</button>
+  <button onClick="{{ goProfile }}" style="border:none;cursor:pointer;background:var(--color-neutral-100);border-radius:999px;padding:14px;font-size:14px;color:var(--color-text)">管理个人资料</button>
+  <div style="font-size:11px;line-height:1.6;color:var(--color-neutral-700);padding:0 4px">注销账号后个人访问停止，排队任务取消，关联照片与报告按规则清理；已保存到系统相册的副本需自行管理。</div>
+</div>
+</sc-if>
+  </div>
+
+<sc-if value="{{ showTabs }}" hint-placeholder-val="{{ true }}">
+  <div style="position:absolute;left:12px;right:12px;bottom:18px;height:66px;border-radius:999px;background:var(--color-neutral-100);box-shadow:var(--shadow-md);display:grid;grid-template-columns:repeat(4,1fr);z-index:6">
+    <button onClick="{{ goHome }}" style="border:none;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:{{ tabC.home }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span style="font-size:11px;font-weight:700">首页</span></button>
+    <button onClick="{{ goInspo }}" style="border:none;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:{{ tabC.inspo }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path></svg><span style="font-size:11px;font-weight:700">灵感</span></button>
+    <button onClick="{{ goTasks }}" style="position:relative;border:none;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:{{ tabC.tasks }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"></path></svg><span style="font-size:11px;font-weight:700">任务中心</span><sc-if value="{{ hasLive }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:8px;left:calc(50% + 6px);min-width:16px;height:16px;border-radius:999px;background:var(--color-accent-600);color:var(--color-neutral-100);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px">{{ liveCount }}</span></sc-if></button>
+    <button onClick="{{ goMe }}" style="border:none;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:{{ tabC.me }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><span style="font-size:11px;font-weight:700">我的</span></button>
+  </div>
+</sc-if>
+
+<sc-if value="{{ loginOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:absolute;inset:0;background:rgba(46,43,37,.45);z-index:20;display:flex;align-items:flex-end">
+    <div style="width:100%;background:var(--color-bg);border-radius:34px 34px 0 0;padding:26px 22px 34px;display:flex;flex-direction:column;gap:16px;box-sizing:border-box">
+      <div style="display:flex;align-items:flex-start"><div style="display:flex;flex-direction:column;gap:4px"><div style="font-size:20px;font-weight:700">登录小美妆主</div><div style="font-family:var(--font-heading);font-size:13px;color:var(--color-accent-700)">Sign in with WeChat</div></div><button onClick="{{ closeLogin }}" style="margin-left:auto;border:none;background:var(--color-neutral-200);border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:16px">×</button></div>
+      <div style="background:var(--color-accent-200);border-radius:22px;padding:14px 16px;font-size:13px;line-height:1.6;color:var(--color-accent-900)">新账号注册成功赠送 <b>100 积分</b>，仅首次注册发放一次。</div>
+      <div style="display:flex;flex-direction:column;gap:6px"><div style="font-size:12px;color:var(--color-neutral-700)">昵称（可修改）</div><input value="{{ lg.name }}" onChange="{{ setLgName }}" style="height:42px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-neutral-100);padding:0 16px;font-size:14px;outline:none"></div>
+      <div style="display:flex;flex-direction:column;gap:6px"><div style="font-size:12px;color:var(--color-neutral-700)">性别（由你主动填写，不通过照片识别）</div><div style="display:flex;gap:8px"><sc-for list="{{ lgGenders }}" as="g" hint-placeholder-count="2"><button onClick="{{ g.go }}" style="border:none;cursor:pointer;border-radius:999px;padding:8px 22px;background:{{ g.bg }};color:{{ g.fg }};font-size:14px">{{ g.l }}</button></sc-for></div>
+        <sc-if value="{{ lgOther }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;line-height:1.6;color:var(--color-accent-800)">本版付费任务目前仅面向女性用户；你仍可浏览全部公开灵感内容。</div></sc-if>
+      </div>
+      <button onClick="{{ doLogin }}" style="border:none;cursor:pointer;background:var(--color-accent-2-600);color:var(--color-neutral-100);border-radius:999px;padding:14px;font-size:15px;font-weight:700" style-hover="background:var(--color-accent-2-700)">微信一键登录</button>
+      <div style="font-size:11px;color:var(--color-neutral-700);text-align:center">登录即同意《用户协议》《隐私说明》</div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ payOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:absolute;inset:0;background:rgba(46,43,37,.45);z-index:20;display:flex;align-items:flex-end">
+    <div style="width:100%;background:var(--color-bg);border-radius:34px 34px 0 0;padding:26px 22px 34px;display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center;box-sizing:border-box">
+      <sc-if value="{{ pay.confirm }}" hint-placeholder-val="{{ true }}">
+        <div style="font-size:13px;color:var(--color-neutral-700)">微信支付 · 购买 {{ pay.pts }} 积分</div>
+        <div style="font-family:var(--font-heading);font-size:40px">{{ pay.price }}</div>
+        <div style="font-size:12px;color:var(--color-neutral-700)">支付核实后积分到账，重复回调只入账一次</div>
+        <div style="display:flex;gap:10px;width:100%"><button onClick="{{ cancelPay }}" style="flex:1;border:1px solid var(--color-divider);background:transparent;cursor:pointer;border-radius:999px;padding:13px;font-size:14px">取消</button><button onClick="{{ payNow }}" style="flex:2;border:none;cursor:pointer;background:var(--color-accent-2-600);color:var(--color-neutral-100);border-radius:999px;padding:13px;font-size:15px;font-weight:700">确认支付</button></div>
+      </sc-if>
+      <sc-if value="{{ pay.paying }}" hint-placeholder-val="{{ false }}"><div style="width:56px;height:56px;border-radius:50%;border:5px solid var(--color-accent-2-200);border-top-color:var(--color-accent-2-600);box-sizing:border-box"></div><div style="font-size:15px;font-weight:700">支付核实中…</div><div style="font-size:12px;color:var(--color-neutral-700)">请勿重复付款，处理中会自动核对</div></sc-if>
+      <sc-if value="{{ pay.done }}" hint-placeholder-val="{{ false }}"><div style="width:56px;height:56px;border-radius:50%;background:var(--color-accent-2-600);color:var(--color-neutral-100);display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></div><div style="font-size:17px;font-weight:700">{{ pay.pts }} 积分已到账</div><div style="font-size:12px;color:var(--color-neutral-700)">订单与积分流水已更新</div><button onClick="{{ closePay }}" style="width:100%;border:none;cursor:pointer;background:var(--color-text);color:var(--color-neutral-100);border-radius:999px;padding:13px;font-size:15px;font-weight:700">完成</button></sc-if>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ levelOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeLevel }}" style="position:absolute;inset:0;background:rgba(46,43,37,.45);z-index:20;display:flex;align-items:center;justify-content:center;padding:28px">
+    <div style="background:var(--color-bg);border-radius:32px;padding:24px;display:flex;flex-direction:column;gap:12px">
+      <div style="font-size:18px;font-weight:700">等级规则</div>
+      <div style="font-size:13px;line-height:1.7;color:var(--color-neutral-800)">当前等级：{{ level }}。等级名称与升降条件由运营后台配置并同步显示。本版尚未配置等级专属权益，不提供折扣或特权。</div>
+      <button onClick="{{ closeLevel }}" style="border:none;cursor:pointer;background:var(--color-text);color:var(--color-neutral-100);border-radius:999px;padding:11px;font-size:14px;font-weight:700">知道了</button>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+  <div style="position:absolute;left:50%;top:110px;transform:translateX(-50%);z-index:30;background:var(--color-text);color:var(--color-neutral-100);border-radius:999px;padding:10px 18px;font-size:13px;white-space:nowrap;box-shadow:var(--shadow-md)">{{ toast }}</div>
+</sc-if>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;startAsGuest&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;演示状态&quot;},&quot;simulateCheckFail&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;演示状态&quot;},&quot;hairlineOccluded&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;演示状态&quot;}}">
+class Component extends DCLogic {
+  static D = {
+    CAT: { hair: '发型', makeup: '妆容', portrait: '写真' },
+    CATEN: { hair: 'Hair', makeup: 'Makeup', portrait: 'Portrait' },
+    TYPE: { diagnosis: '整体诊断', hair: '发型', makeup: '妆容', portrait: '写真', problem: '问题诊断' },
+    PRICE: { diagnosis: 30, problem: 10 },
+    SUBS: { hair: ['全部', '日常造型', '需剪烫'], makeup: ['全部', '日常', '约会', '通勤', '晚宴'], portrait: ['全部', '婚纱', '古装', '武侠', '证件照'] },
+    TPL: [
+      { id: 'h1', cat: 'hair', sub: '需剪烫', name: '法式慵懒锁骨发', en: 'French Lob', pts: 20, date: 9, pro: true, desc: '锁骨长度，八字刘海，发尾微内扣，发顶蓬松轻盈。', params: [['长度', '锁骨'], ['刘海', '八字刘海'], ['卷度', '发尾微卷'], ['层次', '中层次'], ['发色', '自然棕']], diff: '需剪发 · 日常打理约10分钟' },
+      { id: 'h2', cat: 'hair', sub: '需剪烫', name: '韩系空气刘海长发', en: 'Airy Bangs', pts: 20, date: 12, pro: true, desc: '轻薄空气刘海搭配胸下长度大C弯，柔化额头与上庭。', params: [['长度', '胸下'], ['刘海', '空气刘海'], ['卷度', '大C弯'], ['层次', '低层次'], ['发色', '黑茶色']], diff: '刘海需修剪 · 日常打理约12分钟' },
+      { id: 'h3', cat: 'hair', sub: '日常造型', name: '高颅顶丸子头', en: 'Top Bun', pts: 15, date: 6, pro: false, desc: '无需剪烫，提高发顶视觉重心，适合肩下长度。', params: [['长度', '肩下即可'], ['刘海', '碎发修饰'], ['造型', '高位丸子'], ['发色', '不改变']], diff: '日常造型 · 约8分钟' },
+      { id: 'h4', cat: 'hair', sub: '需剪烫', name: '复古大波浪', en: 'Retro Waves', pts: 25, date: 10, pro: true, desc: '中长发大波浪，S型纹理，蓬松度高。', params: [['长度', '胸口'], ['刘海', '侧分'], ['卷度', '大波浪'], ['层次', '中层次'], ['发色', '摩卡棕']], diff: '需烫发 · 日常打理约15分钟' },
+      { id: 'm1', cat: 'makeup', sub: '日常', name: '清透伪素颜', en: 'Bare Glow', pts: 20, date: 8, desc: '轻薄底妆，保留皮肤质感，眉眼自然干净。', params: [['难度', '入门'], ['预计时间', '15分钟'], ['场景', '日常'], ['主色', '裸杏色']], pal: ['裸杏色', '浅杏色', '豆沙裸色'] },
+      { id: 'm2', cat: 'makeup', sub: '约会', name: '蜜桃元气妆', en: 'Peach Glow', pts: 20, date: 11, desc: '蜜桃色眼影与腮红，水润唇釉，气色明亮。', params: [['难度', '初级'], ['预计时间', '20分钟'], ['场景', '约会'], ['主色', '蜜桃粉']], pal: ['蜜桃粉', '蜜桃色', '水润桃粉'] },
+      { id: 'm3', cat: 'makeup', sub: '通勤', name: '冷调通勤妆', en: 'Cool Office', pts: 20, date: 7, desc: '灰玫瑰色系，线条利落，适合偏冷肤色倾向。', params: [['难度', '中级'], ['预计时间', '25分钟'], ['场景', '通勤'], ['主色', '灰玫瑰']], pal: ['灰玫瑰', '藕粉色', '玫瑰豆沙'] },
+      { id: 'm4', cat: 'makeup', sub: '晚宴', name: '复古红唇妆', en: 'Retro Red', pts: 25, date: 5, desc: '哑光底妆，细长上挑眼线，正红丝绒唇。', params: [['难度', '进阶'], ['预计时间', '35分钟'], ['场景', '晚宴'], ['主色', '正红']], pal: ['大地棕', '暖棕色', '正红丝绒'] },
+      { id: 'm5', cat: 'makeup', sub: '约会', name: '樱花粉晕妆', en: 'Sakura Blush', pts: 20, date: 1, offline: true, desc: '已下架模板。', params: [['难度', '初级']], pal: ['樱花粉', '粉色', '粉色'] },
+      { id: 'p1', cat: 'portrait', sub: '婚纱', name: '森系白纱', en: 'Forest Bridal', pts: 40, date: 9, desc: '林间自然光，轻纱婚纱与花环，柔焦氛围。', params: [['类别', '婚纱'], ['画幅', '3:4'], ['输出张数', '1张'], ['人数', '单人']] },
+      { id: 'p2', cat: 'portrait', sub: '古装', name: '宋制汉服', en: 'Song Hanfu', pts: 40, date: 12, desc: '宋制褙子与簪花发髻，庭院窗景，淡雅色调。', params: [['类别', '古装'], ['画幅', '3:4'], ['输出张数', '1张'], ['人数', '单人']] },
+      { id: 'p3', cat: 'portrait', sub: '武侠', name: '竹林侠影', en: 'Bamboo Wuxia', pts: 40, date: 10, desc: '竹林雾气，束发侠客造型，持剑侧身姿势。', params: [['类别', '武侠'], ['画幅', '2:3'], ['输出张数', '1张'], ['人数', '单人']] },
+      { id: 'p4', cat: 'portrait', sub: '证件照', name: '蓝底一寸证件照', en: 'ID Photo', pts: 15, date: 4, idp: true, desc: '一寸规格，蓝色背景，正面免冠，保留真实面部特征，不做夸张美化。', params: [['规格', '295×413 px'], ['背景色', '蓝色 #438EDB'], ['输出张数', '1张'], ['人数', '单人']] }
+    ],
+    REQS: { hair: ['五官清晰，正脸或微侧', '完整头顶和头发可见', '无帽子、发箍遮挡'], makeup: ['五官清晰', '素颜或淡妆', '避免明显改变五官结构的美颜'], portrait: ['仅限本人单人照片，面部清晰', '面部角度接近模板参考', '整体照片可用于姿势和身体构图参考'] },
+    CHANGE: { hair: '仅改变发型（长度、刘海、卷度、层次、发色）；保持五官、服装、姿势和背景，允许合理的发丝遮挡与阴影变化。', makeup: '主要改变妆容效果，保留本人面部结构；发型、服装、姿势与背景保持一致。', portrait: '可改变场景、服装、妆发、姿势与光线，保持本人辨识度；不会替换为参考模特的面孔。' },
+    OUT: { hair: '1张发型效果图 + 简单做发型步骤', makeup: '1张妆后效果图 + 分步骤化妆教程', portrait: '1张写真图（画幅见上）' },
+    CHECKS: {
+      diagnosis: [['面部清晰、无遮挡'], ['完整头部轮廓与头发可见', '头顶被裁切：发型分析需要完整头部，请补充一张包含头顶和头发的照片'], ['自然光或中性光，无明显滤镜'], ['单人照片']],
+      hair: [['五官清晰'], ['完整头顶及头发可见', '头顶被裁切：无法确定完整发型轮廓，请上传包含完整头顶和头发的照片'], ['无帽子遮挡']],
+      makeup: [['五官清晰'], ['素颜或淡妆', '检测到明显浓妆：妆容效果需基于素颜或淡妆生成，请更换照片'], ['无明显改变结构的美颜']],
+      portrait: [['单人照片'], ['面部清晰', '面部过小且模糊：请上传同一人物的面部清晰照片作为补充'], ['角度符合模板参考']],
+      'problem-after': [['妆容细节可见'], ['眼部与唇部无遮挡', '眼部被头发遮挡：无法点评眼妆，请补充一张露出眼部的照片'], ['光线均匀']],
+      'problem-bare': [['素颜照片'], ['相关部位清晰', '相关部位不够清晰：请在自然光下正对镜头补拍'], ['光线均匀']]
+    },
+    STAGES: {
+      diagnosis: ['照片检查确认', '面部定位与比例计算', '五官与发型分析', '个人色彩分析', '报告整合与检查'],
+      hair: ['照片检查确认', '头部与发区定位', '生成发型效果图', '生成做发型步骤', '质量检查'],
+      makeup: ['照片检查确认', '制定结构化妆容方案', '生成妆后效果图', '生成化妆步骤', '图文一致性检查'],
+      portrait: ['照片检查确认', '构图与风格迁移', '生成写真', '辨识度与画面检查'],
+      problem: ['照片检查确认', '相关部位分析', '生成建议', '质量检查']
+    },
+    ST: { queued: '排队中', processing: '处理中', done: '已完成', failed: '失败', cancelled: '已取消' },
+    STC: { queued: ['var(--color-neutral-300)', 'var(--color-neutral-900)'], processing: ['var(--color-accent-2-200)', 'var(--color-accent-2-900)'], done: ['var(--color-accent-2-600)', 'var(--color-neutral-100)'], failed: ['var(--color-accent-200)', 'var(--color-accent-800)'], cancelled: ['var(--color-neutral-200)', 'var(--color-neutral-700)'] },
+    ISSUES: [{ id: 'dark', label: '黑眼圈修饰', desc: '遮瑕与视觉修饰方案' }, { id: 'base', label: '底妆方案', desc: '底妆准备与上妆方法' }],
+    PACKS: [{ pts: 60, price: 6 }, { pts: 200, price: 18 }, { pts: 500, price: 40 }, { pts: 1200, price: 84 }],
+    PREFS: ['自然', '韩系', '法式', '复古', '甜美', '通勤', '清冷'],
+    FEATURES: [
+      { k: '脸型倾向', v: '鹅蛋脸倾向', n: '下颌线条圆润，下巴略短', kind: '定性' },
+      { k: '额头', v: '饱满度中等', n: '宽度与颧骨接近', kind: '定性' },
+      { k: '颧骨', v: '位置适中', n: '正面不明显外扩', kind: '定性' },
+      { k: '下颌', v: '下颌角圆润', n: '侧面过渡平缓', kind: '定性' },
+      { k: '五官协调性', v: '整体协调', n: '眉眼间距略宽，视觉重心集中在眼部', kind: '定性' }
+    ],
+    HAIRA: [['刘海', '当前为中分、无刘海，额头完整露出'], ['发顶', '发顶贴头皮，蓬松度偏低'], ['发尾', '发尾平直，无层次'], ['蓬松度', '整体偏低，头部轮廓显得较扁平'], ['与面部搭配', '中分直发拉长了中庭的视觉比例']],
+    HAIROPT: ['发顶增加2-3cm蓬松度，使头部轮廓更圆润', '尝试八字或空气刘海，修饰额头宽度', '发尾增加内扣弧度，柔化下颌线条'],
+    REC: [['雾霾蓝', '#8fa3b8'], ['灰玫瑰', '#c49aa0'], ['薰衣草', '#a99bbd'], ['藕粉', '#d4b5b0'], ['蓝灰', '#7d8b99'], ['灰可可', '#8a7069']],
+    AVOID: [['荧光橙', '#ff7a1a'], ['正黄', '#f2c500'], ['亮橙红', '#e8452c'], ['驼黄', '#c99a3f']],
+    COLORADV: [['妆容', '选择带灰调的玫瑰、豆沙与冷粉色，避免橘调腮红'], ['发色', '冷棕、灰棕、黑茶色；避免高饱和金橙色'], ['服装', '雾蓝、灰粉、浅灰、藏青；大面积纯黑可换成炭灰']],
+    HAIRSTEPS: [['吹干与蓬松', '毛巾吸干后，吹风机从发根逆向吹至八成干，发顶向上提拉。'], ['刘海定型', '用梳子将刘海向两侧分开，热风对准刘海根部向外吹10秒，再用冷风定型。'], ['发尾卷度', '32mm卷发棒取2-3cm发片，发尾向内卷1圈，停留5秒后松开。'], ['整理', '手指抓松发尾，取少量发油抹在发尾，避开发根。']],
+    HAIRTOOLS: ['吹风机', '圆梳', '32mm卷发棒', '发油'],
+    GOOD: [{ part: '底妆', basis: '鼻翼与脸颊过渡自然，无明显分界线', why: '粉底色号与颈部肤色接近' }, { part: '唇妆', basis: '唇色与腮红处于同一暖粉色系', why: '整体色调统一，完成度高' }],
+    IMPROVE: [
+      { p: 1, part: '眉妆', basis: '左右眉峰高度不一致，左侧略高', why: '眉形不对称会让视觉重心偏移', fix: '先用眉笔在黑眼球外缘正上方点出两侧眉峰位置，再连线；右侧补一层眉粉。' },
+      { p: 2, part: '眼线', basis: '眼尾线条末端偏粗，与睫毛根部之间有空隙', why: '线条断开显得眼妆不够干净', fix: '眼线笔先填满睫毛根部，眼尾顺下眼睑延长线拉出2-3mm，末端提笔变细。' },
+      { p: 3, part: '腮红', basis: '腮红位置靠近嘴角，偏低', why: '位置偏低会让面部下半部分显重', fix: '向上移至颧骨最高点，斜向太阳穴扫开，边缘用干净刷子晕染。' }
+    ],
+    DARK: { see: '下眼睑内侧偏青灰色调，外侧偏棕色调，眼下区域整体较暗。', dir: '先用橘色系校色中和青灰，再用接近肤色的遮瑕提亮，最后少量定妆。', steps: [['眼周保湿', '眼霜', '少量', '无名指轻点眼下，等待1分钟吸收，避免遮瑕卡纹。'], ['局部校色', '橘色/桃色校色遮瑕', '米粒大小', '只点在青灰色最明显的内眼角下方，用指腹轻拍开。'], ['遮瑕提亮', '比肤色浅半号的液体遮瑕', '两点', '倒三角区域点涂，美妆蛋拍开，边缘与粉底融合。'], ['定妆', '细腻散粉', '极少量', '小刷子轻扫眼下，避免厚粉堆积。']], pit: ['校色遮瑕面积过大会透出橘色', '遮瑕过厚会在笑纹处卡粉', '不要用比肤色亮太多的遮瑕，会出现白圈'] },
+    BASE: { see: '照片中两颊有轻微泛红，T区有光泽，肤色整体较均匀。', dir: '以保湿打底为主，局部遮盖泛红，粉底薄涂，T区重点定妆。', steps: [['妆前保湿', '保湿乳/妆前乳', '一元硬币大小', '全脸薄涂，两颊多按压一次。'], ['局部遮盖', '绿色或肤色遮瑕', '少量', '点在两颊泛红处，指腹拍开。'], ['粉底', '轻薄型粉底液', '黄豆大小，分两次', '湿润美妆蛋由内向外按压，避免来回涂抹。'], ['定妆', '散粉', 'T区适量', '大刷子轻扫T区，两颊少量即可。']], pit: ['一次取量过多容易斑驳', '两颊过度定妆会显干', '素颜照无法判断上妆后是否卡粉、浮粉，如需评估请另行上传妆后照片'] }
+  };
+
+  constructor(props) {
+    super(props);
+    const pr = props || this.props || {};
+    const guest = pr.startAsGuest ?? true;
+    this.state = {
+      guest, tab: 'home', stack: [], inspoCat: 'hair', sub: '全部', sort: 'rec', onlyFav: false, q: '',
+      favs: guest ? [] : ['m3', 'p1', 'm5'],
+      photo: false, check: 'idle', failedOnce: false, flow: null,
+      pmode: 'after', issue: 'dark', generated: false, focus: [], pnote: '',
+      tasks: guest ? [] : [
+        { id: 't3', type: 'makeup', tplId: 'm2', name: '蜜桃元气妆', pts: 20, status: 'processing', stage: 2, time: '今天 09:32' },
+        { id: 't2', type: 'portrait', tplId: 'p3', name: '竹林侠影', pts: 40, status: 'failed', stage: 3, time: '10-13 21:40', reason: '质量检查未通过：生成结果人物辨识度不足，已终止交付。' },
+        { id: 't1', type: 'diagnosis', name: '整体诊断报告', pts: 30, status: 'done', stage: 5, time: '10-12 19:05' }
+      ],
+      ledger: guest ? [] : [
+        { label: '妆容·蜜桃元气妆 预占', amt: -20, time: '今天 09:32', taskId: 't3', kind: 'hold' },
+        { label: '写真·竹林侠影 失败返还', amt: 40, time: '10-13 21:52', kind: 'refund' },
+        { label: '写真·竹林侠影 预占', amt: -40, time: '10-13 21:40', kind: 'spend' },
+        { label: '邀请奖励·好友小鹿注册', amt: 20, time: '10-12 20:11', kind: 'invite' },
+        { label: '整体诊断 核销', amt: -30, time: '10-12 19:05', kind: 'spend' },
+        { label: '购买 200积分包', amt: 200, time: '10-10 18:45', kind: 'buy' },
+        { label: '注册赠送', amt: 100, time: '10-08 12:20', kind: 'gift' }
+      ],
+      orders: guest ? [] : [{ no: 'XM20261010184522', pack: '200 积分', price: '¥18.00', time: '10-10 18:45', status: '已支付 · 已到账' }],
+      feedbacks: guest ? [] : [{ cat: '生成效果', text: '竹林侠影生成失败了，希望能再试一次', status: '已回复：积分已返还，可换正脸照片重试', time: '10-13' }],
+      tf: 'all', tyf: 'all', nickname: guest ? '' : 'Momo', level: guest ? 'Lv.1 新芽' : 'Lv.2 初妆',
+      ph: '165', pw: '50', gender: '女', prefs: guest ? [] : ['韩系', '自然'],
+      login: null, pay: null, toast: '', rtab: 'overall', ba: 'after', openStep: 0,
+      fbCat: '生成效果', fbTask: '', fbText: '', fbSent: false, favCat: 'makeup', submitting: false, levelOpen: false, seq: 4
+    };
+  }
+
+  componentDidMount() { this.timer = setInterval(() => this.tick(), 1600); }
+  componentWillUnmount() { clearInterval(this.timer); clearTimeout(this.tt); clearTimeout(this.ct); clearTimeout(this.pt); }
+
+  tick() {
+    const D = Component.D; let changed = false; let ledger = this.state.ledger;
+    const tasks = this.state.tasks.map(t => {
+      if (t.status === 'queued') { changed = true; return (t.wait || 0) > 0 ? { ...t, wait: t.wait - 1 } : { ...t, status: 'processing', stage: 0 }; }
+      if (t.status === 'processing') {
+        changed = true; const n = t.stage + 1;
+        if (n >= D.STAGES[t.type].length) {
+          ledger = ledger.map(l => l.taskId === t.id && l.kind === 'hold' ? { ...l, label: l.label.replace('预占', '核销'), kind: 'spend' } : l);
+          return { ...t, status: 'done', stage: n, unseen: true };
+        }
+        return { ...t, stage: n };
+      }
+      return t;
+    });
+    if (changed) this.setState({ tasks, ledger });
+  }
+
+  toast(m) { clearTimeout(this.tt); this.setState({ toast: m }); this.tt = setTimeout(() => this.setState({ toast: '' }), 2000); }
+  push(s) { this.setState(st => ({ stack: [...st.stack, s] })); }
+  back() { this.setState(st => ({ stack: st.stack.slice(0, -1), submitting: false })); }
+  goTab(t) { this.setState({ tab: t, stack: [] }); }
+  now() { const d = new Date(); return '今天 ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+  needLogin(fn) { if (this.state.guest) this.setState({ login: { then: fn, gender: '女', name: '小美', agree: true } }); else if (fn) fn(); }
+  toggleFav(id) { this.needLogin(() => this.setState(s => ({ favs: s.favs.includes(id) ? s.favs.filter(x => x !== id) : [...s.favs, id] }))); }
+  runCheck() { clearTimeout(this.ct); this.setState({ check: 'checking' }); this.ct = setTimeout(() => { const fail = this.props.simulateCheckFail && !this.state.failedOnce; this.setState({ check: fail ? 'fail' : 'pass' }); }, 1300); }
+  startFlow(flow) {
+    this.needLogin(() => {
+      this.setState(s => ({ flow, failedOnce: false, check: 'idle', stack: [...s.stack, { name: 'upload' }] }));
+      if (this.state.photo) setTimeout(() => this.runCheck(), 0);
+    });
+  }
+  tpl(id) { return Component.D.TPL.find(t => t.id === id); }
+  flowInfo(f) {
+    const D = Component.D; if (!f) return { title: '', cost: 0, outputs: [], key: 'diagnosis' };
+    if (f.type === 'diagnosis') return { title: '整体诊断报告', cost: D.PRICE.diagnosis, key: 'diagnosis', outputs: ['总体印象', '五官分析（脸型、长宽比、三庭等）', '发型分析与可优化点', '韩式个人色彩分析与色板'], deadline: '约 2–3 分钟' };
+    if (f.type === 'problem') {
+      const after = f.mode === 'after'; const iss = D.ISSUES.find(i => i.id === f.issue);
+      return { title: after ? (f.generated ? '妆后点评（生成效果图）' : '妆后点评') : '素颜 · ' + iss.label, cost: D.PRICE.problem, key: 'problem-' + (after ? 'after' : 'bare'), outputs: after ? ['整体妆容点评', '做得好的地方', '按优先级排序的可改进项与调整动作'] : ['可见特点', '妆造方向与操作步骤', '用品类型、颜色用量方向与易错点'], deadline: '约 1 分钟' };
+    }
+    const t = this.tpl(f.tplId);
+    return { title: t.name, cost: t.pts, key: f.type, outputs: f.type === 'hair' ? ['1张发型效果图', '简单做发型步骤与所需工具', t.pro ? '需剪发 / 烫染部分的沟通要点' : '打理要点'] : f.type === 'makeup' ? ['1张妆后效果图', '分步骤化妆教程（用品、落点、动作、理由）', '妆容摘要、场景、难度与时长'] : ['1张写真图 · ' + t.params[1][1], '标注 AI 生成'], deadline: f.type === 'portrait' ? '约 3–5 分钟' : '约 2 分钟' };
+  }
+  submit() {
+    if (this.state.submitting) return;
+    const f = this.state.flow; const info = this.flowInfo(f); const id = 't' + this.state.seq;
+    const t = { id, type: f.type, tplId: f.tplId, mode: f.mode, issue: f.issue, generated: f.generated, name: info.title, pts: info.cost, status: 'queued', wait: 2, stage: 0, time: this.now() };
+    this.setState(s => ({ submitting: true, seq: s.seq + 1, tasks: [t, ...s.tasks], ledger: [{ label: Component.D.TYPE[f.type] + '·' + info.title + ' 预占', amt: -info.cost, time: this.now(), taskId: id, kind: 'hold' }, ...s.ledger], stack: [{ name: 'task', id }], ba: 'after', rtab: 'overall', openStep: 0 }), () => setTimeout(() => this.setState({ submitting: false }), 300));
+  }
+  openTask(id) { this.setState(s => ({ tasks: s.tasks.map(t => t.id === id ? { ...t, unseen: false } : t), stack: [...s.stack, { name: 'task', id }], ba: 'after', rtab: 'overall', openStep: 0 })); }
+  cancelTask(id) {
+    this.setState(s => {
+      const t = s.tasks.find(x => x.id === id); if (!t || t.status !== 'queued') return null;
+      return { tasks: s.tasks.map(x => x.id === id ? { ...x, status: 'cancelled' } : x), ledger: [{ label: Component.D.TYPE[t.type] + '·' + t.name + ' 取消返还', amt: t.pts, time: this.now(), kind: 'refund' }, ...s.ledger.map(l => l.taskId === id ? { ...l, kind: 'spend' } : l)] };
+    }, () => this.toast('已取消，积分已全部返还'));
+  }
+  demoDone(type, extra) {
+    const D = Component.D; const id = 't' + this.state.seq;
+    const tplId = extra && extra.tplId; const t = tplId ? this.tpl(tplId) : null;
+    const name = type === 'diagnosis' ? '整体诊断报告' : type === 'problem' ? (extra.mode === 'after' ? '妆后点评' : '素颜 · 黑眼圈修饰') : t.name;
+    const task = { id, type, tplId, mode: extra && extra.mode, issue: extra && extra.issue, name, pts: type === 'diagnosis' ? 30 : type === 'problem' ? 10 : t.pts, status: 'done', stage: D.STAGES[type].length, time: this.now() };
+    this.setState(s => ({ guest: false, nickname: s.nickname || 'Momo', seq: s.seq + 1, ledger: s.guest ? [{ label: '注册赠送', amt: 100, time: this.now(), kind: 'gift' }, ...s.ledger] : s.ledger, tasks: [task, ...s.tasks], stack: [{ name: 'task', id }], ba: 'after', rtab: 'overall', openStep: 0 }));
+  }
+  doLogin() {
+    const p = this.state.login; if (!p.agree) return;
+    this.setState(s => ({ guest: false, nickname: p.name || '微信用户', gender: p.gender, ledger: [{ label: '注册赠送', amt: 100, time: this.now(), kind: 'gift' }, ...s.ledger], login: null }), () => { this.toast('注册成功，已赠送 100 积分'); if (p.then) p.then(); });
+  }
+  payNow() {
+    this.setState(s => ({ pay: { ...s.pay, stage: 'paying' } }));
+    this.pt = setTimeout(() => {
+      const pk = this.state.pay.pack; const no = 'XM' + Date.now();
+      this.setState(s => ({ pay: { ...s.pay, stage: 'done' }, ledger: [{ label: '购买 ' + pk.pts + '积分包', amt: pk.pts, time: this.now(), kind: 'buy' }, ...s.ledger], orders: [{ no, pack: pk.pts + ' 积分', price: '¥' + pk.price.toFixed(2), time: this.now(), status: '已支付 · 已到账' }, ...s.orders] }));
+    }, 1400);
+  }
+
+  renderVals() { try { return this._rv(); } catch (e) { return { navTitle: 'ERR ' + e.message, navEn: String(e.stack).slice(0, 200) }; } }
+  _rv() {
+    const D = Component.D; const s = this.state; const P = this.props;
+    const top = s.stack[s.stack.length - 1]; const scr = top ? top.name : null;
+    const balance = s.ledger.reduce((a, l) => a + l.amt, 0);
+    const held = s.tasks.filter(t => t.status === 'queued' || t.status === 'processing').reduce((a, t) => a + t.pts, 0);
+    const on = (a, b) => a ? b : undefined;
+    const chip = (active) => ({ bg: active ? 'var(--color-text)' : 'var(--color-neutral-100)', fg: active ? 'var(--color-neutral-100)' : 'var(--color-text)' });
+    const card = t => ({ ...t, catLabel: D.CAT[t.cat], fav: s.favs.includes(t.id), notFav: !s.favs.includes(t.id), slot: 'tpl-' + t.id, ptsText: t.pts + ' 积分', open: () => this.push({ name: 'tpl', id: t.id }), toggleFav: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.toggleFav(t.id); } });
+    const titles = { tpl: ['模板详情', 'Template'], diag: ['整体诊断', 'Full Analysis'], problem: ['问题诊断', 'Look Q&A'], upload: ['上传照片', 'Photo Check'], confirm: ['确认任务', 'Confirm'], task: ['任务详情', 'Task'], points: ['积分中心', 'Points'], orders: ['我的订单', 'Orders'], profile: ['个人资料', 'Profile'], favs: ['我的收藏', 'Favorites'], feedback: ['意见反馈', 'Feedback'], invite: ['分享邀请', 'Invite'], privacy: ['数据与隐私', 'Privacy'] };
+    const tabT = { home: ['小美妆主', 'Xiao Meizhuang'], inspo: ['灵感', 'Inspiration'], tasks: ['任务中心', 'Tasks'], me: ['我的', 'Me'] };
+    const tt = scr ? titles[scr] : tabT[s.tab];
+
+    const mkTask = t => {
+      const st = D.STAGES[t.type]; const c = D.STC[t.status];
+      const sum = t.status === 'done' ? ({ diagnosis: '四个模块已交付', hair: '效果图 + 步骤已交付', makeup: '效果图 + 化妆步骤已交付', portrait: '写真已交付', problem: '建议报告已交付' })[t.type] : t.status === 'processing' ? st[t.stage] + '（' + (t.stage + 1) + '/' + st.length + '）' : t.status === 'queued' ? '排队中，可取消' : t.status === 'failed' ? '积分已全部返还' : '积分已返还';
+      return { ...t, typeLabel: D.TYPE[t.type], statusLabel: D.ST[t.status], tagBg: c[0], tagFg: c[1], summary: sum, ptsText: (t.status === 'failed' || t.status === 'cancelled') ? t.pts + ' 积分 · 已返还' : t.status === 'done' ? '消耗 ' + t.pts + ' 积分' : '预占 ' + t.pts + ' 积分', open: () => this.openTask(t.id), isNew: !!t.unseen, live: t.status === 'processing' || t.status === 'queued', pct: Math.round(((t.stage + (t.status === 'processing' ? 0.5 : 0)) / st.length) * 100) + '%' };
+    };
+
+    const counts = { hair: D.TPL.filter(t => t.cat === 'hair' && !t.offline).length, makeup: D.TPL.filter(t => t.cat === 'makeup' && !t.offline).length, portrait: D.TPL.filter(t => t.cat === 'portrait').length };
+    let inspo = D.TPL.filter(t => t.cat === s.inspoCat && !t.offline && (s.sub === '全部' || t.sub === s.sub) && (!s.onlyFav || s.favs.includes(t.id)) && (!s.q || t.name.includes(s.q) || t.en.toLowerCase().includes(s.q.toLowerCase())));
+    if (s.sort === 'new') inspo = [...inspo].sort((a, b) => b.date - a.date);
+
+    const tasksF = s.tasks.filter(t => (s.tf === 'all' || (s.tf === 'live' ? (t.status === 'queued' || t.status === 'processing') : s.tf === 'done' ? t.status === 'done' : (t.status === 'failed' || t.status === 'cancelled'))) && (s.tyf === 'all' || t.type === s.tyf));
+    const cont = s.tasks.filter(t => t.status === 'queued' || t.status === 'processing' || (t.status === 'done' && t.unseen)).slice(0, 2);
+
+    // flow / upload
+    const f = s.flow; const fi = this.flowInfo(f);
+    const checkDefs = D.CHECKS[fi.key] || [];
+    const checkList = checkDefs.map((c, i) => {
+      const bad = s.check === 'fail' && i === 1; const ok = s.check === 'pass' || (s.check === 'fail' && i !== 1);
+      return { label: c[0], isOk: ok, isBad: bad, isWait: s.check === 'checking' || s.check === 'idle' };
+    });
+    const failReason = (checkDefs[1] || [])[1] || '';
+    const ineligible = s.gender !== '女';
+
+    // current task
+    const ct = scr === 'task' ? s.tasks.find(t => t.id === top.id) : null;
+    let tk = null;
+    if (ct) {
+      const st = D.STAGES[ct.type]; const tp = ct.tplId ? this.tpl(ct.tplId) : null; const m = mkTask(ct);
+      const pal = tp && tp.pal ? tp.pal : ['蜜桃粉', '蜜桃色', '水润桃粉'];
+      tk = { ...m, tpl: tp, stages: st.map((n, i) => ({ n, done: i < ct.stage || ct.status === 'done', now: i === ct.stage && ct.status === 'processing', todo: !(i < ct.stage || ct.status === 'done') && !(i === ct.stage && ct.status === 'processing') })),
+        isQueued: ct.status === 'queued', isProc: ct.status === 'processing', isDone: ct.status === 'done', isFailed: ct.status === 'failed', isCancelled: ct.status === 'cancelled', notDone: ct.status !== 'done',
+        isDiag: ct.type === 'diagnosis', isHair: ct.type === 'hair', isMakeup: ct.type === 'makeup', isPortrait: ct.type === 'portrait', isProblem: ct.type === 'problem',
+        isImage: ['hair', 'makeup', 'portrait'].includes(ct.type), isBA: ct.type === 'hair' || ct.type === 'makeup',
+        isAfter: ct.mode === 'after', isBare: ct.type === 'problem' && ct.mode !== 'after', isGen: !!ct.generated,
+        bare: ct.issue === 'base' ? D.BASE : D.DARK, issueLabel: ct.issue === 'base' ? '底妆方案' : '黑眼圈修饰',
+        pro: !!(tp && tp.pro), noPro: !(tp && tp.pro), isId: !!(tp && tp.idp), notId: !(tp && tp.idp),
+        resultSlot: 'result-' + ct.id, specs: (tp ? tp.params : []).slice(0, ct.type === 'makeup' ? 3 : 4).map(p => ({ 0: p[0], 1: p[1], k: p[0], v: p[1] })),
+        bareSteps: (ct.issue === 'base' ? D.BASE : D.DARK).steps.map((r, i) => ({ t: r[0], prod: r[1], amt: r[2], act: r[3], idx: i + 1 })),
+        barePit: (ct.issue === 'base' ? D.BASE : D.DARK).pit.map(t => ({ t })),
+        mkSteps: [
+          ['底妆', '轻薄型粉底液', '贴近肤色的自然色', '全脸，由面中向外', '湿润美妆蛋按压推开，不来回涂抹', '黄豆大小，分两次叠加', '照片中肤色较均匀，薄涂可保留皮肤质感'],
+          ['眉妆', '眉粉 + 眉笔', '灰棕色', '眉峰位于黑眼球外缘正上方', '眉头用眉粉轻扫，眉尾用眉笔补线', '眉头最浅，眉尾最实', '你的眉形本身平缓，保留原有弧度更协调'],
+          ['眼影与眼线', '眼影盘 + 眼线胶笔', pal[0] + '铺底，深一号加深；深棕眼线', '上眼睑至双眼皮褶皱上方2mm；睫毛根部', '小刷由睫毛根部向上晕染；眼线填满根部，眼尾平拉2-3mm', '少量多次', '眼尾略下垂，平拉眼线更显精神'],
+          ['睫毛', '睫毛夹 + 睫毛膏', '棕黑色', '上下睫毛', '分根部、中段、梢部三段夹翘，Z字刷涂', '一层即可', '睫毛偏直，夹翘后眼神更明亮'],
+          ['腮红', '粉质腮红', pal[1], '颧骨最高点向太阳穴斜扫', '大刷子轻扫后打圈晕开', '轻扫2-3次', '面中略宽，斜扫可收窄视觉宽度'],
+          ['修容与高光', '修容粉 + 高光', '灰棕 / 香槟色', '下颌缘、鼻梁侧；眉骨与鼻梁', '修容刷沿下颌缘轻扫，高光点在眉骨', '极少量', '只改变明暗过渡，不改变面部结构'],
+          ['唇妆', '唇釉', pal[2], '唇部', '先点涂唇中，再用指腹向外晕开', '薄涂一层', '唇峰平缓，晕染边缘更柔和'],
+          ['整体检查', '镜子', '—', '全脸', '一臂距离检查左右对称与颜色轻重', '—', '确保与效果图关键元素一致']
+        ].map((r, i) => ({ part: r[0], prod: r[1], color: r[2], where: r[3], act: r[4], amt: r[5], why: r[6], idx: i + 1, open: s.openStep === i, toggle: () => this.setState({ openStep: s.openStep === i ? -1 : i }) })),
+        hairSteps: D.HAIRSTEPS.map((r, i) => ({ t: r[0], d: r[1], idx: i + 1 })),
+        showAfter: s.ba === 'after', showBefore: s.ba === 'before', baA: chip(s.ba === 'after'), baB: chip(s.ba === 'before'),
+        setAfter: () => this.setState({ ba: 'after' }), setBefore: () => this.setState({ ba: 'before' }),
+        cancel: () => this.cancelTask(ct.id),
+        retry: () => this.startFlow({ type: ct.type, tplId: ct.tplId, mode: ct.mode, issue: ct.issue, generated: ct.generated }),
+        save: () => this.toast('已保存到系统相册（含 AI 生成标识）'),
+        del: () => this.setState(st => ({ tasks: st.tasks.filter(x => x.id !== ct.id), stack: st.stack.slice(0, -1) }), () => this.toast('结果已删除，访问已撤销')),
+        fb: () => this.setState(st => ({ fbTask: ct.id, fbSent: false, stack: [...st.stack, { name: 'feedback' }] })),
+        share: () => this.toast('仅分享所选结果图，不含原图与报告'),
+        related: () => this.goTab('inspo'),
+        refundText: ct.status === 'failed' ? '已返还 ' + ct.pts + ' 积分至可用余额' : '已返还 ' + ct.pts + ' 积分',
+        reason: ct.reason || '处理超时：已在期限内终止任务。'
+      };
+    }
+
+    const rt = s.rtab; const occ = !!P.hairlineOccluded;
+    const report = {
+      tabs: [['overall', '总体'], ['feature', '五官'], ['hair', '发型'], ['color', '色彩']].map(([k, l]) => ({ l, ...chip(rt === k), go: () => this.setState({ rtab: k }) })),
+      overall: rt === 'overall', feature: rt === 'feature', hair: rt === 'hair', color: rt === 'color',
+      features: D.FEATURES, occ, notOcc: !occ,
+      hairA: D.HAIRA.map(r => ({ k: r[0], v: r[1] })), hairOpt: D.HAIROPT.map(t => ({ t })),
+      rec: D.REC.map(r => ({ n: r[0], c: r[1] })), avoid: D.AVOID.map(r => ({ n: r[0], c: r[1] })),
+      adv: D.COLORADV.map(r => ({ k: r[0], v: r[1] })),
+      openM3: () => this.push({ name: 'tpl', id: 'm3' }), openH2: () => this.push({ name: 'tpl', id: 'h2' }), openH1: () => this.push({ name: 'tpl', id: 'h1' })
+    };
+
+    const curTpl = scr === 'tpl' ? this.tpl(top.id) : null;
+    const tplV = curTpl ? { ...card(curTpl), reqs: (D.REQS[curTpl.cat] || []).map(t => ({ t })), change: D.CHANGE[curTpl.cat], out: D.OUT[curTpl.cat], params: curTpl.params.map(p => ({ k: p[0], v: p[1] })), isHair: curTpl.cat === 'hair', isMakeup: curTpl.cat === 'makeup', isPortrait: curTpl.cat === 'portrait', isId: !!curTpl.idp, online: !curTpl.offline, offline: !!curTpl.offline, use: () => this.startFlow({ type: curTpl.cat, tplId: curTpl.id }) } : {};
+
+    const favList = s.favs.map(id => this.tpl(id)).filter(t => t && t.cat === s.favCat).map(t => ({ ...card(t), offline: !!t.offline, online: !t.offline }));
+    const fbTasks = [{ id: '', name: '不关联任务' }, ...s.tasks.slice(0, 3).map(t => ({ id: t.id, name: D.TYPE[t.type] + '·' + t.name }))].map(t => ({ ...t, ...chip(s.fbTask === t.id), go: () => this.setState({ fbTask: t.id }) }));
+
+    return {
+      jumps: [
+        ['首页', 'H01', () => this.goTab('home')], ['灵感库 · 写真', 'P01', () => this.setState({ tab: 'inspo', stack: [], inspoCat: 'portrait', sub: '全部' })],
+        ['模板详情 · 妆容', 'I01', () => this.setState({ tab: 'inspo', stack: [{ name: 'tpl', id: 'm2' }] })],
+        ['整体诊断报告', 'D01', () => this.demoDone('diagnosis')], ['发型效果 + 步骤', 'F01', () => this.demoDone('hair', { tplId: 'h1' })],
+        ['妆容效果 + 教程', 'M01', () => this.demoDone('makeup', { tplId: 'm2' })], ['写真结果 · 证件照', 'P03', () => this.demoDone('portrait', { tplId: 'p4' })],
+        ['妆后点评', 'Q01', () => this.demoDone('problem', { mode: 'after' })], ['素颜 · 黑眼圈', 'Q04', () => this.demoDone('problem', { mode: 'bare', issue: 'dark' })],
+        ['任务中心', 'T01', () => this.goTab('tasks')], ['积分中心', 'U03', () => this.needLogin(() => this.setState({ tab: 'me', stack: [{ name: 'points' }] }))], ['我的', 'U01', () => this.goTab('me')]
+      ].map(([label, code, go]) => ({ label, code, go })),
+      canBack: !!scr, back: () => this.back(), navTitle: tt[0], navEn: tt[1], showTabs: !scr,
+      isHome: !scr && s.tab === 'home', isInspo: !scr && s.tab === 'inspo', isTasks: !scr && s.tab === 'tasks', isMe: !scr && s.tab === 'me',
+      sTpl: scr === 'tpl', sDiag: scr === 'diag', sProblem: scr === 'problem', sUpload: scr === 'upload', sConfirm: scr === 'confirm', sTask: scr === 'task' && !!tk,
+      sPoints: scr === 'points', sOrders: scr === 'orders', sProfile: scr === 'profile', sFavs: scr === 'favs', sFeedback: scr === 'feedback', sInvite: scr === 'invite', sPrivacy: scr === 'privacy',
+      tabC: { home: s.tab === 'home' ? 'var(--color-accent-700)' : 'var(--color-neutral-600)', inspo: s.tab === 'inspo' ? 'var(--color-accent-700)' : 'var(--color-neutral-600)', tasks: s.tab === 'tasks' ? 'var(--color-accent-700)' : 'var(--color-neutral-600)', me: s.tab === 'me' ? 'var(--color-accent-700)' : 'var(--color-neutral-600)' },
+      goHome: () => this.goTab('home'), goInspo: () => this.goTab('inspo'), goTasks: () => this.goTab('tasks'), goMe: () => this.goTab('me'),
+      liveCount: s.tasks.filter(t => t.status === 'queued' || t.status === 'processing').length, hasLive: s.tasks.some(t => t.status === 'queued' || t.status === 'processing'),
+      guest: s.guest, notGuest: !s.guest, nickname: s.nickname || '游客', initial: (s.nickname || '游')[0], level: s.level, balance, held, avail: balance,
+      login: () => this.needLogin(null), openPoints: () => this.push({ name: 'points' }),
+      photo: s.photo, noPhoto: !s.photo, pickPhoto: () => { this.setState({ photo: true, failedOnce: false }); if (scr === 'upload') setTimeout(() => this.runCheck(), 0); },
+      clearPhoto: () => this.setState({ photo: false, check: 'idle' }),
+      openDiag: () => this.push({ name: 'diag' }), openProblem: () => this.push({ name: 'problem' }),
+      tryHair: () => this.setState({ tab: 'inspo', stack: [], inspoCat: 'hair', sub: '全部' }), tryMakeup: () => this.setState({ tab: 'inspo', stack: [], inspoCat: 'makeup', sub: '全部' }), tryPortrait: () => this.setState({ tab: 'inspo', stack: [], inspoCat: 'portrait', sub: '全部' }),
+      counts, hasContinue: cont.length > 0, continueList: cont.map(mkTask),
+      featured: ['h2', 'm2', 'p2', 'm3', 'p4', 'h3'].map(id => card(this.tpl(id))), seeAll: () => this.goTab('inspo'), openPrivacy: () => this.push({ name: 'privacy' }),
+      q: s.q, setQ: e => this.setState({ q: e.target.value }),
+      cats: ['hair', 'makeup', 'portrait'].map(k => ({ l: D.CAT[k], en: D.CATEN[k], ...chip(s.inspoCat === k), go: () => this.setState({ inspoCat: k, sub: '全部' }) })),
+      subs: D.SUBS[s.inspoCat].map(l => ({ l, ...(s.sub === l ? { bg: 'var(--color-accent-2-600)', fg: 'var(--color-neutral-100)' } : { bg: 'transparent', fg: 'var(--color-neutral-800)' }), go: () => this.setState({ sub: l }) })),
+      sorts: [['rec', '推荐'], ['new', '最新']].map(([k, l]) => ({ l, fg: s.sort === k ? 'var(--color-text)' : 'var(--color-neutral-600)', w: s.sort === k ? '700' : '400', go: () => this.setState({ sort: k }) })),
+      onlyFavC: chip(s.onlyFav), toggleOnlyFav: () => this.setState({ onlyFav: !s.onlyFav }),
+      inspoList: inspo.map(card), inspoEmpty: inspo.length === 0,
+      tpl: tplV,
+      diagModules: [['总体印象', 'Overall', '轮廓、线条感、视觉重心与优化方向'], ['五官分析', 'Features', '脸型、长宽比、三庭比例、额头、颧骨、下颌与协调性'], ['发型分析', 'Hair', '刘海、发顶、发尾、蓬松度与可优化点'], ['韩式个人色彩', 'Color', '冷暖、明暗、清浊，推荐与谨慎色板']].map((r, i) => ({ t: r[0], en: r[1], d: r[2], n: i + 1 })), D_GOOD: D.GOOD, D_IMPROVE: D.IMPROVE,
+      diagPrice: D.PRICE.diagnosis, startDiag: () => this.startFlow({ type: 'diagnosis' }),
+      pmAfter: s.pmode === 'after', pmBare: s.pmode === 'bare', pmA: chip(s.pmode === 'after'), pmB: chip(s.pmode === 'bare'),
+      setAfterMode: () => this.setState({ pmode: 'after' }), setBareMode: () => this.setState({ pmode: 'bare' }),
+      issues: D.ISSUES.map(i => ({ ...i, on: s.issue === i.id, off: s.issue !== i.id, bd: s.issue === i.id ? 'var(--color-accent)' : 'var(--color-divider)', go: () => this.setState({ issue: i.id }) })),
+      generated: s.generated, notGenerated: !s.generated, toggleGenerated: () => this.setState({ generated: !s.generated }),
+      focusChips: ['眉毛', '眼妆', '底妆', '腮红', '唇妆', '整体'].map(l => ({ l, ...chip(s.focus.includes(l)), go: () => this.setState({ focus: s.focus.includes(l) ? s.focus.filter(x => x !== l) : [...s.focus, l] }) })),
+      pnote: s.pnote, setPnote: e => this.setState({ pnote: e.target.value }), problemPrice: D.PRICE.problem,
+      startProblem: () => this.startFlow({ type: 'problem', mode: s.pmode, issue: s.issue, generated: s.pmode === 'after' && s.generated }),
+      flowTitle: fi.title, flowType: f ? D.TYPE[f.type] : '', checkList, checking: s.check === 'checking', checkPass: s.check === 'pass', checkFail: s.check === 'fail', checkIdle: s.check === 'idle' && s.photo,
+      failReason, replacePhoto: () => { this.setState({ failedOnce: true }); this.runCheck(); }, goConfirm: () => this.push({ name: 'confirm' }),
+      cf: { title: fi.title, type: f ? D.TYPE[f.type] : '', outputs: fi.outputs.map(t => ({ t })), cost: fi.cost, balance, after: balance - fi.cost, ok: !ineligible && balance >= fi.cost, insufficient: !ineligible && balance < fi.cost, ineligible, deadline: fi.deadline },
+      submit: () => this.submit(), submitting: s.submitting, submitLabel: s.submitting ? '提交中…' : '确认并提交 · ' + fi.cost + ' 积分', goRecharge: () => this.push({ name: 'points' }), goProfile: () => this.push({ name: 'profile' }),
+      tk: tk || {}, report,
+      tfs: [['all', '全部'], ['live', '进行中'], ['done', '已完成'], ['fail', '失败']].map(([k, l]) => ({ l, ...chip(s.tf === k), go: () => this.setState({ tf: k }) })),
+      tyfs: [['all', '全部类型'], ['diagnosis', '整体诊断'], ['hair', '发型'], ['makeup', '妆容'], ['portrait', '写真'], ['problem', '问题诊断']].map(([k, l]) => ({ l, fg: s.tyf === k ? 'var(--color-accent-800)' : 'var(--color-neutral-700)', bg: s.tyf === k ? 'var(--color-accent-200)' : 'transparent', go: () => this.setState({ tyf: k }) })),
+      taskList: tasksF.map(mkTask), tasksEmpty: tasksF.length === 0,
+      meRows: [['个人资料', 'Profile', '身高 · 体重 · 性别 · 偏好', 'profile'], ['积分中心', 'Points', balance + ' 积分', 'points'], ['我的订单', 'Orders', s.orders.length + ' 笔', 'orders'], ['我的收藏', 'Favorites', s.favs.length + ' 个模板', 'favs'], ['意见反馈', 'Feedback', '', 'feedback'], ['分享邀请', 'Invite', '双方各得奖励', 'invite'], ['数据与隐私', 'Privacy', '', 'privacy']].map(r => ({ l: r[0], en: r[1], v: r[2], go: () => this.needLogin(() => this.setState(st => ({ fbSent: false, stack: [...st.stack, { name: r[3] }] }))) })),
+      openLevel: () => this.setState({ levelOpen: true }), closeLevel: () => this.setState({ levelOpen: false }), levelOpen: s.levelOpen,
+      packs: D.PACKS.map((p, i) => ({ ...p, priceText: '¥' + p.price, unit: '约 ¥' + (p.price / p.pts * 100).toFixed(1) + ' / 100积分', tag: i === 0 ? '' : '比基础档省 ' + Math.round((1 - (p.price / p.pts) / 0.1) * 100) + '%', hasTag: i > 0, buy: () => this.needLogin(() => this.setState({ pay: { pack: p, stage: 'confirm' } })) })),
+      ledgerList: s.ledger.map(l => ({ ...l, amtText: (l.amt > 0 ? '+' : '') + l.amt, fg: l.amt > 0 ? 'var(--color-accent-2-700)' : 'var(--color-text)', isHold: l.kind === 'hold' })),
+      ledgerEmpty: s.ledger.length === 0, goOrders: () => this.push({ name: 'orders' }),
+      orders: s.orders, noOrders: s.orders.length === 0,
+      ph: s.ph, pw: s.pw, setPh: e => this.setState({ ph: e.target.value }), setPw: e => this.setState({ pw: e.target.value }), nickInput: s.nickname, setNick: e => this.setState({ nickname: e.target.value }),
+      genders: ['女', '其他'].map(g => ({ l: g, ...chip(s.gender === g), go: () => this.setState({ gender: g }) })), notFemale: s.gender !== '女',
+      prefChips: D.PREFS.map(l => ({ l, ...chip(s.prefs.includes(l)), go: () => this.setState({ prefs: s.prefs.includes(l) ? s.prefs.filter(x => x !== l) : [...s.prefs, l] }) })),
+      clearPrefs: () => this.setState({ prefs: [] }), saveProfile: () => { this.toast('资料已保存'); this.back(); },
+      favCats: ['hair', 'makeup', 'portrait'].map(k => ({ l: D.CAT[k], ...chip(s.favCat === k), go: () => this.setState({ favCat: k }) })), favList, favEmpty: favList.length === 0,
+      fbCats: ['功能建议', '生成效果', '报告或步骤', '积分或支付', '其他'].map(l => ({ l, ...chip(s.fbCat === l), go: () => this.setState({ fbCat: l }) })), fbTasks,
+      fbText: s.fbText, setFbText: e => this.setState({ fbText: e.target.value }), fbSent: s.fbSent, fbNotSent: !s.fbSent,
+      fbSubmit: () => { if (s.fbSent || !s.fbText.trim()) return; this.setState(st => ({ fbSent: true, feedbacks: [{ cat: st.fbCat, text: st.fbText, status: '已提交 · 待处理', time: '今天' }, ...st.feedbacks], fbText: '' })); },
+      feedbacks: s.feedbacks, hasFeedbacks: s.feedbacks.length > 0,
+      invites: s.guest ? [] : [{ n: '小鹿', t: '10-12 20:11', st: '注册成功 · 双方 +20 已到账', ok: true, bad: false }, { n: '一位已有账号用户', t: '10-11 13:02', st: '未发放：对方已是注册用户', ok: false, bad: true }],
+      share: () => this.toast('已生成邀请卡片，仅包含邀请入口'),
+      delAll: () => this.setState({ tasks: [] }, () => this.toast('全部任务结果已删除')),
+      loginOpen: !!s.login, lg: s.login || {}, lgGenders: ['女', '其他'].map(g => ({ l: g, ...chip(s.login && s.login.gender === g), go: () => this.setState(st => ({ login: { ...st.login, gender: g } })) })),
+      lgOther: !!(s.login && s.login.gender !== '女'), setLgName: e => { const v = e.target.value; this.setState(st => ({ login: { ...st.login, name: v } })); },
+      doLogin: () => this.doLogin(), closeLogin: () => this.setState({ login: null }),
+      payOpen: !!s.pay, pay: s.pay ? { pts: s.pay.pack.pts, price: '¥' + s.pay.pack.price.toFixed(2), confirm: s.pay.stage === 'confirm', paying: s.pay.stage === 'paying', done: s.pay.stage === 'done' } : {},
+      payNow: () => this.payNow(), cancelPay: () => { this.setState({ pay: null }); this.toast('已取消支付，未扣款，未发放积分'); }, closePay: () => this.setState({ pay: null }),
+      toast: s.toast, hasToast: !!s.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

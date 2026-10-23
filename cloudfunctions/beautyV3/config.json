@@ -1,0 +1,14 @@
+{
+  "timeout": 45,
+  "memorySize": 512,
+  "permissions": {
+    "openapi": []
+  },
+  "triggers": [
+    {
+      "name": "beauty-v3-cleanup",
+      "type": "timer",
+      "config": "0 */1 * * * * *"
+    }
+  ]
+}

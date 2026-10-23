@@ -1,0 +1,26 @@
+node_modules/
+.DS_Store
+project.private.config.json
+**/project.private.config.json
+# Local credentials, overrides and editor/backup copies at every depth.
+.env*
+!.env.example
+*.log
+data/template-library/*.tmp
+data/template-library/*.bak
+prototype_v4/template-library-data.js.tmp
+
+__MACOSX/
+
+# Local runs, generated deliveries and personal reference photos.
+/output/
+/reference/
+__pycache__/
+*.py[cod]
+*.pem
+*.p12
+*.pfx
+*.key
+prototype_v4/.thumbnail
+data/template-library/sync-operations/
+data/service-pricing/operations/

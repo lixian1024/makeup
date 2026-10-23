@@ -1,0 +1,60 @@
+<import src="../../templates/share-preview.wxml" />
+<template wx:if="{{sharePreview}}" is="share-preview" />
+<block wx:else>
+<view class="legal-page">
+<text class="legal-kicker">BEAUTY EDIT · LEGAL</text>
+<text class="legal-title">{{title}}</text>
+<text class="date">原型版本 · 更新日期 {{date}}</text>
+<view wx:if="{{type === 'privacy'}}">
+<view class="lead">本页面为产品原型内容，不构成最终法律文本。正式上线前需由运营主体结合真实数据流、第三方服务商与保存期限完成法律审核。</view>
+<view class="section">
+<text>01 · 我们处理的信息</text>
+<text>为建立和登录账号，我们会在你主动授权后通过微信验证手机号，并将手机号与微信账号标识绑定保存在服务端，用于账号登录与账户识别；手机号不会公开展示，也不会返回到小程序本地缓存。拒绝手机号授权仍可浏览公开灵感。公开头像使用内置卡通形象，不使用分析照片。为完成面部分析、妆发预览、单人写真和妆后点评，我们会临时处理你主动上传的照片，并保存结构比例、标签、建议及生成结果等分析记录。</text>
+</view>
+<view class="section">
+<text>02 · 人脸信息单独同意</text>
+<text>人脸照片及由照片提取的生物识别相关信息属于敏感个人信息。上传照片前，我们将另行说明处理目的、方式、范围、保存期限及可能影响，并取得你的单独同意。</text>
+</view>
+<view class="section">
+<text>03 · 本地照片与云端记录</text>
+<text>选图引用保留在微信本机临时目录，不要求所有照片压缩到1MB。你确认用途后，照片会上传到个人专属输入目录用于检查和本次任务，任务结束后清理；检查通过但未提交的照片过期后定时清理。服务端保存私人报告、生成图片、任务与积分记录，不把原图作为公开模板。</text>
+</view>
+<view class="section">
+<text>04 · 第三方处理</text>
+<text>正式版本将在第三方共享清单中列明面部关键点计算和图像生成服务商，不会把照片用于身份验证、寻找相似用户或未经同意的模型训练。</text>
+</view>
+<view class="section">
+<text>05 · 你的权利</text>
+<text>你可以在“任务”查看记录，在任务详情删除结果，并在“我的—个人资料”修改自填资料。其他数据管理需求可通过意见反馈提出。退出登录不会自动删除历史任务。</text>
+</view>
+<view class="section">
+<text>06 · 未成年人</text>
+<text>不满十四周岁的用户需要在监护人同意和陪同下使用涉及人脸信息的功能。</text>
+</view>
+</view>
+<view wx:else>
+<view class="lead">欢迎使用小美妆主。本服务通过AI技术提供面部分析、妆发效果与步骤、单人写真和妆后点评建议。当前页面是原型说明，正式条款尚需上线前审核。</view>
+<view class="section">
+<text>01 · 服务说明</text>
+<text>分析和生成结果仅用于美妆参考与娱乐，不属于医疗诊断、身份识别或专业美容承诺。实际妆效会受光线、产品、肤质与操作方式影响。</text>
+</view>
+<view class="section">
+<text>02 · 用户内容</text>
+<text>当前版本仅支持你本人的单人照片。不得上传违法、侵权、冒用他人身份或违反公序良俗的内容。</text>
+</view>
+<view class="section">
+<text>03 · AI生成内容</text>
+<text>妆后效果图是AI生成的视觉参考，可能存在发丝、肤色或局部结构偏差。对外分享时应保留AI生成标识。</text>
+</view>
+<view class="section">
+<text>04 · 积分与任务</text>
+<text>每个账号首次启用V3赠送100积分。提交前明示消耗并预占；完整交付后核销，执行失败或排队中取消返还。积分包以积分中心展示的积分数和人民币售价为准，通过微信支付购买；未开通时不能下单或收款。支付经服务端核验后到账，可在积分明细与订单中查询。支付中断或到账延迟时，请先查询原订单，避免重复购买。需要订单帮助或退款请通过意见反馈提交订单号，由客服核实处理。</text>
+</view>
+<view class="section">
+<text>05 · 数据管理</text>
+<text>你可以通过“我的—意见反馈”提出数据管理需求。运营联系渠道、处理流程和完整保存期限将在正式上线前明确，当前原型不提供自动注销能力。</text>
+</view>
+</view>
+</view>
+
+</block>

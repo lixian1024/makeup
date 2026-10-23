@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#faf6f1" />
+    <title>小美妆主 · V3 交互原型</title>
+    <link rel="icon" href="./assets/avatar.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="studio">
+      <aside class="intro">
+        <div class="brand">
+          <span class="brand-mark">✳</span> 小美妆主
+          <span class="version">V3.2.1</span>
+        </div>
+        <p class="kicker">界面与交互原型</p>
+        <h1>让每一次尝试，<br />都更接近自己。</h1>
+        <p class="intro-copy">
+          从一张照片开始，了解自己的特点，<br />找到喜欢的妆容、发型与写真。
+        </p>
+        <div class="intro-tabs">
+          <button data-nav="home">首页 <span>01</span></button>
+          <button data-nav="inspiration">灵感 <span>02</span></button>
+          <button data-nav="tasks">任务 <span>03</span></button>
+          <button data-nav="mine">我的 <span>04</span></button>
+        </div>
+        <div class="scope-note">
+          <span class="status-dot"></span>依据最新 V3 需求 · 单人写真
+        </div>
+        <a class="doc-link" href="./README.md" target="_blank" rel="noopener"
+          >查看原型使用说明 ↗</a
+        >
+      </aside>
+      <section class="phone" aria-label="小美妆主小程序交互原型">
+        <div class="statusbar">
+          <span>9:41</span><span class="dynamic-island"></span><span>▰</span>
+        </div>
+        <div id="app" class="app"></div>
+        <nav id="tabbar" class="tabbar" aria-label="底部导航"></nav>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      </section>
+      <aside class="guide">
+        <div class="guide-top">
+          <span class="kicker">点击即可体验</span
+          ><span class="live-pill">交互演示</span>
+        </div>
+        <h2>从想法，到结果</h2>
+        <p>四个页面共用一条任务路径。<br />先选需求，或先选喜欢的模板。</p>
+        <div id="flow-guide" class="flow-guide"></div>
+        <div class="demo-paths">
+          <strong>试试这几条路径</strong>
+          <button data-demo="diagnosis">
+            面部分析 <span>五官 / 发型 / 色彩 →</span>
+          </button>
+          <button data-demo="makeup">
+            妆容尝试 <span>选模板 / 看效果 / 跟着画 →</span>
+          </button>
+          <button data-demo="problem">
+            问题分析 <span>妆后点评 / 素颜建议 →</span>
+          </button>
+        </div>
+        <details class="demo-settings">
+          <summary>原型演示设置</summary>
+          <label
+            ><input id="demo-bad-photo" type="checkbox" />演示照片不合格</label
+          >
+          <label
+            ><input
+              id="demo-fail"
+              type="checkbox"
+            />下一任务演示失败与返还</label
+          >
+          <button data-action="reset" class="text-button">
+            重置体验与100积分
+          </button>
+        </details>
+        <p class="prototype-note">
+          本地交互原型，不调用模型或真实支付。积分价格、色彩报告与结果均为演示；参考素材不代表本次生成效果。上传照片仅在当前浏览器预览。
+        </p>
+      </aside>
+    </main>
+    <input
+      id="photo-file"
+      type="file"
+      accept="image/jpeg,image/png,image/webp"
+      hidden
+    />
+    <script src="./app.js"></script>
+  </body>
+</html>

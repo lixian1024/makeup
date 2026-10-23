@@ -1,0 +1,37 @@
+<import src="../../templates/share-preview.wxml" />
+<template wx:if="{{sharePreview}}" is="share-preview" />
+<block wx:else>
+<view class="page has-bottom-action">
+  <view wx:if="{{loading}}" class="empty">正在读取模板…</view>
+  <view wx:elif="{{error}}" class="error">{{error}}</view>
+  <block wx:elif="{{item}}">
+    <image class="detail-cover" src="{{item.cover}}" mode="aspectFill" bindtap="preview" />
+    <view class="detail-head">
+      <text class="eyebrow">{{item.category}} · {{typeLabel}}</text>
+      <text class="title block">{{item.name}}</text>
+    </view>
+    <view class="row detail-tags"><text wx:for="{{item.tags}}" wx:key="*this" class="pill">{{item}}</text></view>
+    <text class="body-copy">{{item.description}}</text>
+    <view wx:if="{{item.sample}}" class="notice">{{item.pendingReview ? '这是已生成的真实模板，仍待审核与云端接入，暂不能提交生成。' : '这是用于浏览界面设计的参考模板，尚未上架，不会创建任务或消耗积分。'}}</view>
+    <view class="card detail-info">
+      <text class="field-label">照片准备</text>
+      <text class="body-copy">{{item.requirements}}</text>
+      <view class="separator" />
+      <view class="between">
+        <text class="muted">本次消耗</text>
+        <text class="detail-cost">{{item.sample ? '上架后公布' : item.cost + ' 积分'}}</text>
+      </view>
+      <text class="footer-note block">妆发任务保留本人五官结构；写真仅支持本人单人照片。检查不收费，提交前会再次确认积分。</text>
+    </view>
+    <view class="bottom-action row">
+      <button wx:if="{{!item.sample}}" class="secondary favorite-button" bindtap="favorite">
+        <image class="icon" src="/assets/organic/{{favorited ? 'heart-filled' : 'heart'}}.svg" />
+      </button>
+      <button class="dark-button grow" disabled="{{item.sample}}" bindtap="start">
+        {{item.sample ? (item.pendingReview ? '实图模板 · 待审核接入' : '参考模板 · 等待上架') : '使用这个模板 · ' + item.cost + ' 积分'}}
+      </button>
+    </view>
+  </block>
+</view>
+
+</block>

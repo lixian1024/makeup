@@ -1,0 +1,29 @@
+<import src="../../templates/share-preview.wxml" />
+<template wx:if="{{sharePreview}}" is="share-preview" />
+<block wx:else>
+<view class="page tab-page">
+  <view class="account-card">
+    <view class="account-circle"/>
+    <view class="account-head"><image class="account-avatar" src="/assets/organic/avatar.svg"/><view class="grow"><text class="profile-name">{{nickname}}</text><text class="account-label">{{loggedIn ? '我的风格档案' : '为自己，发现更多可能'}}</text></view></view>
+    <button wx:if="{{!loggedIn}}" class="dark-button" bindtap="login">微信登录 · 注册赠100积分</button>
+  </view>
+  <view wx:if="{{loggedIn}}" class="points-preview">
+    <view class="points-preview-copy"><text class="points-preview-label">可用积分</text><text class="points-preview-balance">{{balance === null ? '—' : balance}}</text></view>
+    <button class="dark-button points-preview-buy" data-key="points" bindtap="open">购买积分 <text>›</text></button>
+  </view>
+  <view wx:for="{{menuGroups}}" wx:for-item="group" wx:key="key" class="menu-group">
+    <text class="menu-group-title">{{group.label}}</text>
+    <view class="menu">
+      <button wx:for="{{group.items}}" wx:key="key" class="menu-row" hover-class="menu-row-pressed" data-key="{{item.key}}" bindtap="open"><view class="menu-copy"><text class="name">{{item.label}}</text><text class="english">{{item.en}}</text></view><text wx:if="{{item.key === 'profile'}}" class="menu-note">身高 · 体重 · 偏好</text><image class="chevron" src="/assets/organic/chevron.svg"/></button>
+    </view>
+  </view>
+  <text wx:if="{{error}}" class="service-note">账户服务暂不可用，积分与订单以恢复后的实际记录为准。</text>
+  <view wx:if="{{loggedIn}}" class="menu-group account-actions">
+    <view class="menu">
+      <button class="menu-row logout-row" hover-class="menu-row-pressed" bindtap="logout"><view class="menu-copy"><text class="name">退出登录</text></view><image class="logout-icon" src="/assets/organic/logout.svg"/></button>
+    </view>
+  </view>
+  <text class="footer-note block">头像为卡通形象，分析照片不会用于公开头像。</text>
+</view>
+
+</block>

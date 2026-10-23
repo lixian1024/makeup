@@ -1,0 +1,4 @@
+{
+  "navigationBarTitleText": "灵感",
+  "usingComponents": { "template-card": "/components/template-card/index" }
+}

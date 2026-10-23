@@ -1,0 +1,37 @@
+{
+  "detectorSource": "https://www.kaggle.com/api/v1/models/mediapipe/face-detection/tfJs/short/1/download",
+  "landmarkSource": "https://www.kaggle.com/api/v1/models/mediapipe/face-landmarks-detection/tfJs/face-mesh/1/download",
+  "fontSource": "https://github.com/notofonts/noto-cjk/blob/main/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf",
+  "modelLicense": "Apache-2.0",
+  "fontLicense": "OFL-1.1",
+  "files": {
+    "FONT-LICENSE.txt": {
+      "bytes": 4301,
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    },
+    "NotoSansCJKsc-Regular.otf": {
+      "bytes": 16437364,
+      "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b"
+    },
+    "models/landmark/model.json": {
+      "bytes": 100158,
+      "sha256": "074a5d7143977d5e08a049c46a743e5b924aad79e7e69c7079bc2e083def62e6"
+    },
+    "models/landmark/group1-shard1of1.bin": {
+      "bytes": 1477958,
+      "sha256": "3826da640b0a3021161605369ee6af293f75d518040355b960ec71a3390c1c0b"
+    },
+    "models/detector/model.json": {
+      "bytes": 75722,
+      "sha256": "c131145fade749f714d39811f282e973760a69cb9e1a9c22f91e132bd8dcd396"
+    },
+    "models/detector/group1-shard1of1.bin": {
+      "bytes": 201268,
+      "sha256": "e9b69ee1c1f8cd33c58120bcd75bf8c56bfba20c880f447e9d293ec102059d4b"
+    },
+    "MODEL-LICENSE.txt": {
+      "bytes": 11357,
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+    }
+  }
+}

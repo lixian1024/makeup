@@ -1,0 +1,35 @@
+<import src="../../templates/share-preview.wxml" />
+<template wx:if="{{sharePreview}}" is="share-preview" />
+<block wx:else>
+<view class="page tab-page">
+  <view class="search">
+    <image src="/assets/organic/search.svg" />
+    <input placeholder="搜索风格、场景或模板" value="{{search}}" bindinput="search" confirm-type="search" />
+  </view>
+  <view class="segmented type-tabs">
+    <button wx:for="{{types}}" wx:key="key" class="{{type === item.key ? 'active' : ''}}" data-key="{{item.key}}" bindtap="changeType">
+      <text class="type-name">{{item.label}}</text>
+      <text class="type-en">{{item.en}}</text>
+    </button>
+  </view>
+  <scroll-view class="chips" scroll-x enhanced show-scrollbar="{{false}}">
+    <button wx:for="{{categories}}" wx:key="*this" class="chip {{category === item ? 'active' : ''}}" data-value="{{item}}" bindtap="changeCategory">
+      {{item}}
+    </button>
+  </scroll-view>
+  <view class="between list-label">
+    <text class="muted">{{items.length}} 个灵感</text>
+    <text class="tiny">{{loading && items.length ? '正在更新…' : '为自己的下一次改变'}}</text>
+  </view>
+  <text wx:if="{{note}}" class="reference-label" bindtap="load">参考灵感 · 正式模板开放后可使用</text>
+  <view wx:if="{{loading && !items.length}}" class="empty">正在寻找灵感…</view>
+  <view wx:elif="{{!items.length}}" class="empty">
+    <text class="empty-title">暂时没有匹配的灵感</text>
+    <text class="muted">试试其他关键词或分类</text>
+  </view>
+  <view wx:else class="grid">
+    <view wx:for="{{items}}" wx:key="id" class="grid-item"><template-card item="{{item}}" bind:open="open" bind:favorite="favorite" /></view>
+  </view>
+</view>
+
+</block>
